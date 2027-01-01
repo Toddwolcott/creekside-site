@@ -106,6 +106,8 @@
   .totalpanel{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
   .totalpanel .tline{display:flex;justify-content:space-between;gap:12px;font-size:.98rem;padding:2px 0}
   .totalpanel .tline span:first-child{color:var(--ink2)}
+  .totalpanel .nline{font-weight:700}
+  .totalpanel .nline span:first-child{color:var(--ink)}
   .totalpanel .grand{font-family:"Bitter",serif;font-size:1.3rem;font-weight:800;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
   .petnote{color:var(--muted);font-size:.9rem;margin:10px 0 0}
   /* Form */
@@ -349,6 +351,11 @@
     var t=rangeTotal();
     if(!t){ totalPanel.hidden=true; return; }
     totalLines.innerHTML='';
+    var nrow=document.createElement('div'); nrow.className='tline nline';
+    var na=document.createElement('span');
+    na.textContent = t.nights===1 ? '1 night — '+fmtShort(t.lines[0].date) : t.nights+' nights — '+fmtShort(t.lines[0].date)+' to '+fmtShort(t.lines[t.lines.length-1].date);
+    var nb=document.createElement('span'); nb.textContent='';
+    nrow.appendChild(na); nrow.appendChild(nb); totalLines.appendChild(nrow);
     t.lines.forEach(function(l){
       var row=document.createElement('div'); row.className='tline';
       var a=document.createElement('span'); a.textContent=fmtShort(l.date);
@@ -364,7 +371,7 @@
   }
   function updateHint(){
     if(!cabin){ pickHint.textContent='Tap an open night to pick your check-in, then tap your check-out night.'; return; }
-    if(selStart && selEnd){ pickHint.textContent=NAMES[cabin]+' — '+fmtLong(selStart)+' to '+fmtLong(selEnd)+'.'; }
+    if(selStart && selEnd){ var nn=nightsBetween(selStart,selEnd); pickHint.textContent=NAMES[cabin]+' — '+fmtLong(selStart)+' to '+fmtLong(selEnd)+'. '+nn+(nn===1?' night.':' nights.'); }
     else if(selStart){ pickHint.textContent=NAMES[cabin]+' — check-in '+fmtLong(selStart)+'. Now tap your check-out night.'; }
     else { pickHint.textContent='Tap an open night to pick your check-in, then tap your check-out night.'; }
     updateTotals();
