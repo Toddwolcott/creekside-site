@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<title>Request a stay — Creekside Rentals · Collinwood, TN</title>
+<meta name="description" content="Request a stay at The Shanty by the Creek or The Boathouse by the Creek in Collinwood, Tennessee." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,700;0,800;1,500&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f3ea; --bg2:#efe8d8; --card:#fffdf7; --ink:#1e2b22; --ink2:#435447; --muted:#4f6152;
+    --pine:#234434; --pine2:#2f5a43; --moss:#5a7d5f; --amber:#9c621c; --amber2:#e09a3a; --line:#ddd3bd;
+    --chip:#e9e1cd; --good:#2f6b3a; --shadow:0 10px 30px rgba(30,43,34,.12);
+    --radius:18px; --dim:#435447;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#121a15; --bg2:#18231c; --card:#1c2a21; --ink:#eef3ec; --ink2:#c6d2c6; --muted:#9db0a0;
+      --pine:#7fb08e; --pine2:#9cc3a6; --moss:#8fb295; --amber:#e8a94e; --amber2:#f0bc66; --line:#33443a;
+      --chip:#26372c; --good:#8fd09a; --shadow:0 10px 30px rgba(0,0,0,.35); --dim:#c6d2c6; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Karla",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  h1,h2,h3{font-family:"Bitter",Georgia,serif;line-height:1.12;margin:0}
+  a{color:var(--pine)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  /* Gate */
+  #creekside-gate{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+  html.gate-unlocked #creekside-gate{display:none}
+  .gate-card{max-width:340px;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 26px}
+  .gate-mark{font-size:2rem;color:var(--pine)}
+  @media (prefers-color-scheme: dark){ .gate-mark{color:#122016} }
+  .gate-name{font-family:"Bitter",Georgia,serif;font-weight:800;font-size:1.45rem;line-height:1.15;color:var(--ink)}
+  .gate-line{color:var(--ink2);font-size:1.02rem;margin:10px 0 20px}
+  .gate-form{display:flex;flex-direction:column;gap:12px}
+  .gate-input{width:100%;height:52px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1.1rem;text-align:center;letter-spacing:.08em}
+  .gate-input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .gate-btn{background:var(--pine);color:#fff;border:1px solid transparent;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;font-size:1rem;min-height:50px;cursor:pointer;width:100%}
+  @media (prefers-color-scheme: dark){ .gate-btn{color:#122016} }
+  .gate-error{margin:2px 0 0;color:#8a2a12;font-weight:700;font-size:.95rem}
+  @media (prefers-color-scheme: dark){ .gate-error{color:#f0bc66} }
+  /* Header */
+  .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;max-width:760px;margin:0 auto}
+  .brand{font-family:"Bitter",serif;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center}
+  .brand span.dot{width:34px;height:34px;border-radius:10px;background:var(--pine);color:#fff;display:grid;place-items:center;font-size:18px}
+  @media (prefers-color-scheme: dark){ .brand span.dot{background:var(--pine);color:#122016} }
+  .backlink{font-weight:700;color:var(--ink2);text-decoration:none;font-size:.95rem}
+  .backlink:hover{color:var(--ink)}
+  .refreshbtn{background:none;border:none;color:var(--ink2);font-size:1.25rem;cursor:pointer;padding:8px;line-height:1}
+  /* Title */
+  .titleblock{text-align:center;padding:34px 0 8px}
+  .titleblock h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:800}
+  .titleblock p{color:var(--ink2);font-size:1.05rem;margin:10px 0 0}
+  .titleblock .small{color:var(--muted);font-size:.92rem;margin-top:4px}
+  /* Cabin cards */
+  .cabq{font-weight:800;font-size:1.05rem;margin:26px 0 12px}
+  .cabins{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.cabins{grid-template-columns:1fr}}
+  .cabcard{position:relative;border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);cursor:pointer;padding:0;text-align:left;font:inherit;color:var(--ink);width:100%}
+  .cabcard img{width:100%;height:150px;object-fit:cover;display:block}
+  .cabcard .cabname{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-weight:800;font-size:1.02rem}
+  .cabcard .tick{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;font-size:1rem;background:var(--card)}
+  .cabcard.sel{border-color:var(--pine)}
+  .cabcard.sel .tick{background:var(--pine);border-color:var(--pine);color:#fff}
+  @media (prefers-color-scheme: dark){ .cabcard.sel .tick{color:#122016} }
+  /* Calendar */
+  .cal-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:18px}
+  .cal-status{color:var(--muted);font-size:.95rem;margin:0 0 14px;text-align:center}
+  .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .cal-navbtn{width:46px;height:46px;min-height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none;padding:0}
+  .cal-navbtn:disabled{opacity:.35;cursor:default}
+  .cal-month{font-family:"Bitter",serif;font-weight:800;font-size:1.2rem;text-align:center}
+  .cal-week,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cal-week span{text-align:center;font-weight:800;font-size:.78rem;color:var(--muted);padding:4px 0}
+  .day{min-height:58px;border:1px solid var(--line);border-radius:9px;padding:5px 6px;display:flex;flex-direction:column;gap:1px;background:var(--card)}
+  .day .dnum{font-weight:800;font-size:.85rem;line-height:1.15}
+  .day .dprice{font-weight:800;font-size:.92rem;color:var(--pine)}
+  .day .dmin{font-size:.68rem;color:var(--muted);font-weight:700;line-height:1.2}
+  .day.open{background:color-mix(in srgb, var(--good) 9%, var(--card))}
+  .day.booked{background:repeating-linear-gradient(-45deg, color-mix(in srgb, var(--muted) 26%, transparent) 0 7px, transparent 7px 14px), color-mix(in srgb, var(--muted) 30%, var(--card));border-color:color-mix(in srgb, var(--muted) 60%, var(--line));cursor:not-allowed}
+  .day.booked .dnum{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+  .day .dbooked{font-weight:800;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--bg);background:var(--muted);border-radius:999px;padding:2px 7px;align-self:flex-start;line-height:1.35;margin-top:2px}
+  .day.past{opacity:.45}
+  .day.today{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+  .day.blank{border-color:transparent;background:transparent}
+  @media(max-width:560px){.day{min-height:52px;padding:4px}.day .dprice{font-size:.8rem}.day .dbooked{font-size:.62rem;padding:2px 5px;letter-spacing:.03em}.day .dmin{font-size:.6rem}}
+  .day.open.selectable{cursor:pointer}
+  .day.open.selectable:hover{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+  .day.open.selectable:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .day.in-range{background:color-mix(in srgb, var(--pine) 22%, var(--card));border-color:var(--pine)}
+  .day.sel-start,.day.sel-end{background:var(--pine);border-color:var(--pine);color:#fff}
+  .day.sel-start .dprice,.day.sel-end .dprice{color:#ffd98a}
+  .day.sel-start .dmin,.day.sel-end .dmin{color:#d7e4d8}
+  @media (prefers-color-scheme: dark){ .day.sel-start,.day.sel-end{color:#122016} .day.sel-start .dprice,.day.sel-end .dprice{color:#122016} .day.sel-start .dmin,.day.sel-end .dmin{color:#2a3d2f} }
+  .day .dtag{display:block;align-self:stretch;text-align:center;font-weight:800;font-size:.6rem;line-height:1.15;background:#ffd98a;color:#234434;border-radius:6px;padding:3px 2px;margin-top:3px;overflow-wrap:break-word}
+  @media(max-width:560px){.day .dtag{font-size:.54rem;padding:2px 1px;line-height:1.1}}
+  .pick-msg{margin:14px 0 0;color:#8a2a12;background:color-mix(in srgb, var(--amber) 18%, var(--card));border:1px solid var(--amber);border-radius:10px;padding:9px 12px;font-weight:700;font-size:.94rem;text-align:center}
+  @media (prefers-color-scheme: dark){ .pick-msg{color:#f0bc66} }
+  .pick-hint{margin:14px 0 0;color:var(--muted);font-size:.92rem;font-weight:600;text-align:center}
+  /* Total panel */
+  .totalpanel{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .totalpanel .tline{display:flex;justify-content:space-between;gap:12px;font-size:.98rem;padding:2px 0}
+  .totalpanel .tline span:first-child{color:var(--ink2)}
+  .totalpanel .grand{font-family:"Bitter",serif;font-size:1.3rem;font-weight:800;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+  .petnote{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+  /* Form */
+  .formcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:18px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;min-height:50px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem}
+  .field textarea{min-height:84px;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:var(--dim);opacity:1}
+  .field .hintline{color:var(--muted);font-size:.88rem;margin-top:5px}
+  .formerr{color:#8a2a12;font-weight:700;font-size:.95rem;margin:0 0 12px}
+  @media (prefers-color-scheme: dark){ .formerr{color:#f0bc66} }
+  .sendbtn{width:100%;background:var(--pine);color:#fff;border:1px solid transparent;border-radius:999px;padding:14px 20px;font:inherit;font-weight:800;font-size:1.05rem;min-height:54px;cursor:pointer}
+  @media (prefers-color-scheme: dark){ .sendbtn{color:#122016} }
+  .sendbtn.sent{background:#ea580c;color:#fff}
+  .sendbtn:disabled{opacity:.65;cursor:default}
+  .dateboxes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.dateboxes{grid-template-columns:1fr}}
+  footer{padding:30px 0 44px;text-align:center;color:var(--muted);font-size:.9rem}
+  .stripepop{position:fixed;inset:0;z-index:9000;background:rgba(10,20,14,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+  .stripepop .popcard{background:var(--card);color:var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;max-width:340px;width:100%;text-align:center}
+  .stripepop p{font-size:1.05rem;font-weight:700;margin:0 0 16px}
+</style>
+<script>try{if(window.localStorage&&localStorage.getItem('creekside-gate-code')==='9988'){document.documentElement.classList.add('gate-unlocked');}}catch(e){}</script>
+</head>
+<body>
+
+<div id="creekside-gate" role="dialog" aria-modal="true" aria-label="Creekside Rentals">
+  <div class="gate-card">
+    <div class="gate-mark" aria-hidden="true">⌂</div>
+    <div class="gate-name">Creekside Rentals</div>
+    <p class="gate-line">Enter the code to come in</p>
+    <form class="gate-form" id="gate-form" novalidate>
+      <label for="gate-code" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Code</label>
+      <input class="gate-input" id="gate-code" name="gate-code" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code" />
+      <p class="gate-error" id="gate-error" hidden>That code didn't work — try again</p>
+      <button class="gate-btn" type="submit">Enter</button>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var gate=document.getElementById('creekside-gate');
+  if(!gate) return;
+  if(document.documentElement.classList.contains('gate-unlocked')){ gate.remove(); return; }
+  var form=document.getElementById('gate-form');
+  var input=document.getElementById('gate-code');
+  var err=document.getElementById('gate-error');
+  if(input){ try{ input.focus(); }catch(e){} }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var val=(input.value||'').trim();
+    if(val==='9988'){
+      try{ localStorage.setItem('creekside-gate-code','9988'); }catch(e){}
+      document.documentElement.classList.add('gate-unlocked');
+      gate.remove();
+    }else{
+      err.hidden=false;
+      input.value='';
+      try{ input.focus(); }catch(e){}
+    }
+  });
+})();
+</script>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/"><span class="dot">⌂</span> Creekside Rentals</a>
+    <span style="display:flex;align-items:center;gap:6px">
+      <a class="backlink" href="/">← Back to the cabins</a>
+      <button class="refreshbtn" type="button" aria-label="Refresh" onclick="location.reload()">↻</button>
+    </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="titleblock">
+    <h1>Request a stay</h1>
+    <p>Fill in the form and tap Send. That's all — nothing else to open.</p>
+    <p class="small">Creekside Rentals · Collinwood, Tennessee</p>
+  </div>
+
+  <p class="cabq" id="which-cabin">Which cabin?</p>
+  <div class="cabins">
+    <button type="button" class="cabcard" id="cab-boathouse" data-cabin="boathouse" aria-pressed="false">
+      <img src="assets/boathouse/boathouse-01.jpg" alt="The Boathouse by the Creek" />
+      <span class="cabname">The Boathouse by the Creek <span class="tick" aria-hidden="true">✓</span></span>
+    </button>
+    <button type="button" class="cabcard" id="cab-shanty" data-cabin="shanty" aria-pressed="false">
+      <img src="assets/shanty/shanty-01.jpg" alt="The Shanty by the Creek" />
+      <span class="cabname">The Shanty by the Creek <span class="tick" aria-hidden="true">✓</span></span>
+    </button>
+  </div>
+
+  <div class="cal-card" id="cal-card" hidden>
+    <p class="cal-status" id="cal-status">Loading the live calendar…</p>
+    <div id="cal-main" hidden>
+      <div class="cal-nav">
+        <button type="button" class="cal-navbtn" id="cal-prev" aria-label="Previous month">‹</button>
+        <div class="cal-month" id="cal-month"></div>
+        <button type="button" class="cal-navbtn" id="cal-next" aria-label="Next month">›</button>
+      </div>
+      <div class="cal-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="cal-days" id="cal-days"></div>
+      <p class="pick-msg" id="pick-msg" hidden></p>
+      <p class="pick-hint" id="pick-hint">Tap an open night to pick your check-in, then tap your check-out night.</p>
+      <div class="totalpanel" id="totalpanel" hidden>
+        <div id="total-lines"></div>
+        <div class="tline grand"><span>Total</span><span id="total-grand"></span></div>
+        <p class="petnote">Pet fee is $10 per pet and is not included in the total.</p>
+      </div>
+    </div>
+  </div>
+
+  <form class="formcard" id="bookform" novalidate>
+    <div id="fallback-dates" hidden>
+      <div class="dateboxes">
+        <div class="field">
+          <label for="f-checkin">Check-in</label>
+          <input type="date" id="f-checkin" />
+        </div>
+        <div class="field">
+          <label for="f-checkout">Check-out</label>
+          <input type="date" id="f-checkout" />
+        </div>
+      </div>
+      <p class="hintline" style="color:var(--muted);font-size:.88rem;margin:-6px 0 14px">Pick your dates here — John will confirm they're open.</p>
+    </div>
+    <div class="field">
+      <label for="f-name">Your name</label>
+      <input type="text" id="f-name" autocomplete="name" />
+    </div>
+    <div class="field">
+      <label for="f-phone">Phone</label>
+      <input type="tel" id="f-phone" autocomplete="tel" />
+    </div>
+    <div class="field">
+      <label for="f-email">Email</label>
+      <input type="email" id="f-email" autocomplete="email" />
+    </div>
+    <div class="field">
+      <label for="f-email2">Email again</label>
+      <input type="email" id="f-email2" autocomplete="email" />
+    </div>
+    <div class="field">
+      <label for="f-guests">Number of guests</label>
+      <select id="f-guests" disabled>
+        <option value="">Choose one…</option>
+      </select>
+      <p class="hintline" id="guests-hint">Pick a cabin above first — the choices match the cabin you pick.</p>
+    </div>
+    <div class="field">
+      <label for="f-pets">How many pets?</label>
+      <select id="f-pets">
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4 or more">4 or more</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-pay">How will you pay?</label>
+      <select id="f-pay">
+        <option value="">Choose one…</option>
+        <option>Zelle</option>
+        <option>Venmo</option>
+        <option>Cash App</option>
+        <option>Chime</option>
+        <option>Current</option>
+        <option>Google Pay</option>
+        <option>Card — Stripe</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-notes">Notes — anything we should know?</label>
+      <textarea id="f-notes" maxlength="2000"></textarea>
+    </div>
+    <p class="formerr" id="formerr" hidden></p>
+    <button type="submit" class="sendbtn" id="sendbtn">Send request</button>
+    <p class="hintline" style="color:var(--muted);font-size:.88rem;margin-top:12px;text-align:center">Questions? Text Nicole at 513-602-0096 or John at 615-924-7088.</p>
+  </form>
+
+  <footer>
+    <p>Creekside Rentals · Collinwood, Tennessee</p>
+    <p>Built January 1, 2027</p>
+  </footer>
+</main>
+
+<div class="stripepop" id="stripepop" hidden>
+  <div class="popcard">
+    <p>Check your email for Stripe payments.</p>
+    <button type="button" class="sendbtn" id="stripepop-ok">OK</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var FEED_URLS=['https://calendar.bookcreekside.com/availability.json','https://cdn.jsdelivr.net/gh/Toddwolcott/creekside-calendar@main/availability.json','https://raw.githubusercontent.com/Toddwolcott/creekside-calendar/main/availability.json'];
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var MONTHS_S=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var WDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var NAMES={boathouse:'The Boathouse by the Creek', shanty:'The Shanty by the Creek'};
+  var CAPS={boathouse:5, shanty:4};
+  function dstr(y,m,d){ return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'); }
+  function parseD(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+  function fmtLong(s){ var dt=parseD(s); return WDAYS[dt.getDay()]+', '+MONTHS_S[dt.getMonth()]+' '+dt.getDate()+', '+dt.getFullYear(); }
+  function fmtShort(s){ var dt=parseD(s); return MONTHS_S[dt.getMonth()]+' '+dt.getDate(); }
+  function fmtPrice(p){ var n=Number(p); if(isNaN(n)) return ''; return '$'+(n%1===0 ? String(Math.round(n)) : n.toFixed(2)); }
+  function nightsBetween(a,b){ return Math.round((parseD(b)-parseD(a))/86400000); }
+
+  var nowD=new Date(), baseY=nowD.getFullYear(), baseM=nowD.getMonth();
+  var todayStr=dstr(baseY, baseM, nowD.getDate());
+  var dayMaps={}, feedOK=false;
+  var cabin=null, selStart=null, selEnd=null, monthOffset=0;
+
+  var calCard=document.getElementById('cal-card'), calStatus=document.getElementById('cal-status'),
+      calMain=document.getElementById('cal-main'), calDays=document.getElementById('cal-days'),
+      calMonthEl=document.getElementById('cal-month'), prevBtn=document.getElementById('cal-prev'),
+      nextBtn=document.getElementById('cal-next'), pickMsg=document.getElementById('pick-msg'),
+      pickHint=document.getElementById('pick-hint'), totalPanel=document.getElementById('totalpanel'),
+      totalLines=document.getElementById('total-lines'), totalGrand=document.getElementById('total-grand'),
+      fallbackDates=document.getElementById('fallback-dates');
+
+  function isOpenNight(s){ var dy=cabin&&dayMaps[cabin]?dayMaps[cabin][s]:null; return !!(dy && dy.available && s>=todayStr); }
+  function showMsg(txt){ if(txt){ pickMsg.textContent=txt; pickMsg.hidden=false; } else { pickMsg.textContent=''; pickMsg.hidden=true; } }
+
+  function rangeTotal(){
+    if(!selStart||!selEnd||!cabin) return null;
+    var sum=0, cur=selStart, guard=0, lines=[];
+    while(cur<selEnd && guard<400){
+      var dy=dayMaps[cabin]?dayMaps[cabin][cur]:null; var p=dy?Number(dy.price):NaN;
+      if(isNaN(p)) return null;
+      sum+=p; lines.push({date:cur, price:p});
+      var nd=parseD(cur); nd.setDate(nd.getDate()+1); cur=dstr(nd.getFullYear(), nd.getMonth(), nd.getDate()); guard++;
+    }
+    return {nights:nightsBetween(selStart,selEnd), sum:sum, total:sum+50, lines:lines};
+  }
+  function updateTotals(){
+    var t=rangeTotal();
+    if(!t){ totalPanel.hidden=true; return; }
+    totalLines.innerHTML='';
+    t.lines.forEach(function(l){
+      var row=document.createElement('div'); row.className='tline';
+      var a=document.createElement('span'); a.textContent=fmtShort(l.date);
+      var b=document.createElement('span'); b.textContent=fmtPrice(l.price);
+      row.appendChild(a); row.appendChild(b); totalLines.appendChild(row);
+    });
+    var crow=document.createElement('div'); crow.className='tline';
+    var ca=document.createElement('span'); ca.textContent='Cleaning fee (one time)';
+    var cb=document.createElement('span'); cb.textContent='$50';
+    crow.appendChild(ca); crow.appendChild(cb); totalLines.appendChild(crow);
+    totalGrand.textContent=fmtPrice(t.total);
+    totalPanel.hidden=false;
+  }
+  function updateHint(){
+    if(!cabin){ pickHint.textContent='Tap an open night to pick your check-in, then tap your check-out night.'; return; }
+    if(selStart && selEnd){ pickHint.textContent=NAMES[cabin]+' — '+fmtLong(selStart)+' to '+fmtLong(selEnd)+'.'; }
+    else if(selStart){ pickHint.textContent=NAMES[cabin]+' — check-in '+fmtLong(selStart)+'. Now tap your check-out night.'; }
+    else { pickHint.textContent='Tap an open night to pick your check-in, then tap your check-out night.'; }
+    updateTotals();
+  }
+  function renderCal(){
+    if(!cabin) return;
+    var t=new Date(baseY, baseM+monthOffset, 1), y=t.getFullYear(), m=t.getMonth();
+    calMonthEl.textContent=MONTHS[m]+' '+y;
+    prevBtn.disabled = monthOffset<=0;
+    nextBtn.disabled = monthOffset>=5;
+    calDays.innerHTML='';
+    var startDay=new Date(y,m,1).getDay(), dim=new Date(y,m+1,0).getDate(), i, d;
+    for(i=0;i<startDay;i++){ var b=document.createElement('div'); b.className='day blank'; b.setAttribute('aria-hidden','true'); calDays.appendChild(b); }
+    for(d=1; d<=dim; d++){
+      var s=dstr(y,m,d), cell=document.createElement('div'), day=dayMaps[cabin]?dayMaps[cabin][s]:null;
+      cell.className='day';
+      var num=document.createElement('span'); num.className='dnum'; num.textContent=d; cell.appendChild(num);
+      if(s===todayStr) cell.classList.add('today');
+      if(s<todayStr){ cell.classList.add('past'); }
+      else if(day){
+        if(day.available){
+          cell.classList.add('open','selectable');
+          cell.setAttribute('data-date',s);
+          cell.setAttribute('role','button'); cell.setAttribute('tabindex','0');
+          var isStart=!!(selStart && s===selStart), isEnd=!!(selEnd && s===selEnd);
+          if(isStart) cell.classList.add('sel-start');
+          if(isEnd) cell.classList.add('sel-end');
+          if(selStart && selEnd && s>selStart && s<selEnd) cell.classList.add('in-range');
+          var pr=document.createElement('span'); pr.className='dprice'; pr.textContent=fmtPrice(day.price); cell.appendChild(pr);
+          if(day.min_stay && +day.min_stay>1){ var ms=document.createElement('span'); ms.className='dmin'; ms.textContent='Min '+day.min_stay+' nights'; cell.appendChild(ms); }
+          var note='';
+          if(isStart){ var ta=document.createElement('span'); ta.className='dtag'; ta.textContent='Arriving on this day'; cell.appendChild(ta); note=' Arriving on this day.'; }
+          if(isEnd){ var tl=document.createElement('span'); tl.className='dtag'; tl.textContent='Leaving on this day'; cell.appendChild(tl); note=' Leaving on this day.'; }
+          cell.title=fmtLong(s)+' — open, '+fmtPrice(day.price)+' per night.'+note+' Tap to pick this night.';
+          cell.setAttribute('aria-label', cell.title);
+        } else {
+          cell.classList.add('booked');
+          var bk=document.createElement('span'); bk.className='dbooked'; bk.textContent='Booked'; cell.appendChild(bk);
+          cell.title=fmtLong(s)+' — booked, not available';
+          cell.setAttribute('aria-label', cell.title);
+        }
+      }
+      calDays.appendChild(cell);
+    }
+  }
+  function handleDayTap(s){
+    if(!isOpenNight(s)) return;
+    showMsg('');
+    if(selStart && selEnd){ selStart=s; selEnd=null; updateHint(); renderCal(); return; }
+    if(!selStart){ selStart=s; selEnd=null; updateHint(); renderCal(); return; }
+    if(s===selStart){ selStart=null; selEnd=null; updateHint(); renderCal(); return; }
+    if(s<selStart){ selStart=s; selEnd=null; updateHint(); renderCal(); return; }
+    var cur=selStart, blocked=false, guard=0;
+    while(cur<s && guard<400){ if(!isOpenNight(cur)){ blocked=true; break; } var nd=parseD(cur); nd.setDate(nd.getDate()+1); cur=dstr(nd.getFullYear(), nd.getMonth(), nd.getDate()); guard++; }
+    if(blocked){
+      selStart=null; selEnd=null;
+      updateHint(); renderCal();
+      showMsg('Those dates cross a booked night — please pick dates that are all open');
+      return;
+    }
+    selEnd=s; updateHint(); renderCal();
+  }
+  calDays.addEventListener('click',function(e){
+    var cell=e.target.closest ? e.target.closest('.day.selectable') : null;
+    if(!cell || !calDays.contains(cell)) return;
+    var s=cell.getAttribute('data-date'); if(s) handleDayTap(s);
+  });
+  calDays.addEventListener('keydown',function(e){
+    if(e.key!=='Enter' && e.key!==' ' && e.key!=='Spacebar') return;
+    var cell=e.target.closest ? e.target.closest('.day.selectable') : null;
+    if(!cell) return;
+    e.preventDefault();
+    var s=cell.getAttribute('data-date'); if(s) handleDayTap(s);
+  });
+  prevBtn.addEventListener('click',function(){ if(monthOffset>0){ monthOffset--; renderCal(); } });
+  nextBtn.addEventListener('click',function(){ if(monthOffset<5){ monthOffset++; renderCal(); } });
+
+  var guestsSel=document.getElementById('f-guests'), guestsHint=document.getElementById('guests-hint');
+  function rebuildGuests(){
+    var keep=guestsSel.value;
+    guestsSel.innerHTML='';
+    var first=document.createElement('option'); first.value=''; first.textContent='Choose one…'; guestsSel.appendChild(first);
+    if(!cabin){ guestsSel.disabled=true; guestsHint.hidden=false; return; }
+    guestsSel.disabled=false; guestsHint.hidden=true;
+    for(var i=1;i<=CAPS[cabin];i++){
+      var o=document.createElement('option'); o.value=String(i);
+      o.textContent = (cabin==='boathouse' && i===5) ? '5 — fifth sleeps on the couch' : String(i);
+      guestsSel.appendChild(o);
+    }
+    if(keep && +keep<=CAPS[cabin]) guestsSel.value=keep;
+  }
+  function selectCabin(key, keepDates){
+    cabin=key;
+    if(!keepDates){ selStart=null; selEnd=null; }
+    document.querySelectorAll('.cabcard').forEach(function(c){
+      var on=c.getAttribute('data-cabin')===key;
+      c.classList.toggle('sel', on);
+      c.setAttribute('aria-pressed', on?'true':'false');
+    });
+    rebuildGuests();
+    calCard.hidden=false;
+    if(feedOK){ calStatus.hidden=true; calMain.hidden=false; renderCal(); }
+    updateHint();
+  }
+  document.querySelectorAll('.cabcard').forEach(function(c){
+    c.addEventListener('click',function(){ selectCabin(c.getAttribute('data-cabin'), false); });
+  });
+
+  // Carried dates from the main site's link
+  var params=new URLSearchParams(location.search);
+  var pCabin=params.get('cabin'), pIn=params.get('checkin'), pOut=params.get('checkout');
+  function applyParams(){
+    if(pCabin!=='boathouse' && pCabin!=='shanty') return;
+    selectCabin(pCabin, true);
+    if(pIn && pOut && /^\d{4}-\d{2}-\d{2}$/.test(pIn) && /^\d{4}-\d{2}-\d{2}$/.test(pOut) && pOut>pIn){
+      var ok=true, cur=pIn, guard=0;
+      while(cur<=pOut && guard<400){ if(!isOpenNight(cur)){ ok=false; break; } var nd=parseD(cur); nd.setDate(nd.getDate()+1); cur=dstr(nd.getFullYear(), nd.getMonth(), nd.getDate()); guard++; }
+      if(ok){
+        selStart=pIn; selEnd=pOut;
+        var cd=parseD(pIn);
+        monthOffset=(cd.getFullYear()-baseY)*12+(cd.getMonth()-baseM);
+        if(monthOffset<0) monthOffset=0; if(monthOffset>5) monthOffset=5;
+        renderCal(); updateHint();
+      } else {
+        selStart=null; selEnd=null; renderCal(); updateHint();
+        showMsg('Those nights are no longer open — please pick fresh dates.');
+      }
+    }
+  }
+
+  function fetchFeed(i){
+    return fetch(FEED_URLS[i]).then(function(r){ if(!r.ok) throw new Error('feed '+r.status); return r.json(); })
+      .catch(function(err){ if(i+1<FEED_URLS.length) return fetchFeed(i+1); throw err; });
+  }
+  fetchFeed(0).then(function(data){
+    if(!data || !data.cabins) throw new Error('feed shape');
+    ['shanty','boathouse'].forEach(function(key){
+      dayMaps[key]={};
+      var c=data.cabins[key];
+      if(c && c.days){ c.days.forEach(function(dy){ dayMaps[key][dy.date]=dy; }); }
+    });
+    feedOK=true;
+    if(cabin){ calStatus.hidden=true; calMain.hidden=false; renderCal(); updateHint(); }
+    applyParams();
+  }).catch(function(){
+    feedOK=false;
+    calStatus.textContent='The live calendar couldn\'t load.';
+    fallbackDates.hidden=false;
+  });
+
+  // Send
+  var form=document.getElementById('bookform'), sendBtn=document.getElementById('sendbtn'), formErr=document.getElementById('formerr');
+  function showErr(txt){ if(txt){ formErr.textContent=txt; formErr.hidden=false; } else { formErr.textContent=''; formErr.hidden=true; } }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    showErr('');
+    var name=document.getElementById('f-name').value.trim(),
+        phone=document.getElementById('f-phone').value.trim(),
+        email=document.getElementById('f-email').value.trim(),
+        email2=document.getElementById('f-email2').value.trim(),
+        guests=guestsSel.value,
+        pets=document.getElementById('f-pets').value,
+        pay=document.getElementById('f-pay').value,
+        notes=document.getElementById('f-notes').value.trim();
+    var ci='', co='';
+    if(feedOK){
+      if(!selStart || !selEnd){ showErr('Please pick your check-in and check-out nights on the calendar.'); return; }
+      ci=selStart; co=selEnd;
+    } else {
+      ci=document.getElementById('f-checkin').value;
+      co=document.getElementById('f-checkout').value;
+      if(!ci || !co){ showErr('Please pick your check-in and check-out dates.'); return; }
+    }
+    if(!cabin){ showErr('Please pick a cabin above.'); document.getElementById('which-cabin').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    if(!name){ showErr('Please put your name.'); return; }
+    if(!phone){ showErr('Please put your phone number.'); return; }
+    if(!email || !email2){ showErr('Please type your email in both boxes.'); return; }
+    if(email.toLowerCase()!==email2.toLowerCase()){ showErr('The two emails don\'t match. Please type the same email in both boxes.'); return; }
+    if(!guests){ showErr('Please pick the number of guests.'); return; }
+    if(!pay){ showErr('Please pick how you will pay.'); return; }
+    var t=feedOK?rangeTotal():null;
+    var payload={
+      '_subject':'Creekside booking request',
+      '_template':'table',
+      '_captcha':'false',
+      '_honey':'',
+      'Cabin':NAMES[cabin],
+      'Check-in':ci,
+      'Check-out':co,
+      'Nights': t? String(t.nights) : String(nightsBetween(ci,co)),
+      'Estimated total': t? fmtPrice(t.total) : 'John will confirm',
+      'Name':name,
+      'Phone':phone,
+      'Email':email,
+      'Guests':guests,
+      'Pets':pets,
+      'Payment':pay,
+      'Notes':notes
+    };
+    sendBtn.disabled=true; sendBtn.textContent='Sending…';
+    fetch('https://formsubmit.co/ajax/johnwolcott@muse.ai',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload)
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok, j:j}; }); })
+    .then(function(res){
+      if(!res.ok || (res.j && res.j.success!==undefined && String(res.j.success)!=='true')) throw new Error('send failed');
+      sendBtn.textContent='Sent'; sendBtn.classList.add('sent');
+      if(pay==='Card — Stripe'){ document.getElementById('stripepop').hidden=false; }
+    }).catch(function(){
+      sendBtn.disabled=false; sendBtn.textContent='Send request';
+      showErr('That didn\'t go through — please try again, or text John at 615-924-7088.');
+    });
+  });
+  document.getElementById('stripepop-ok').addEventListener('click',function(){ document.getElementById('stripepop').hidden=true; });
+})();
+</script>
+</body>
+</html>
