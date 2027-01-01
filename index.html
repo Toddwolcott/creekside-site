@@ -121,8 +121,9 @@
   .step p{margin:0;color:var(--ink2);font-size:.95rem}
   .step-list{margin:0 0 8px;padding-left:0;list-style:none;color:var(--ink2);font-size:.95rem;line-height:1.55;text-align:center}
   /* Ways to pay — slim list: name left, handle right, thin dividers, no boxes */
-  .pay-list{margin-top:12px;border-top:1px solid var(--line)}
-  .pay-row{display:flex;flex-direction:column;align-items:center;gap:8px;padding:13px 2px;border-bottom:1px solid var(--line);text-align:center}
+  .pay-list{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pay-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 8px;border:1px solid var(--line);border-radius:14px;text-align:center}
+  .pay-row.wide{grid-column:1/-1}
   .pay-main{min-width:0;text-align:center}
   .pay-name{font-family:"Bitter",serif;font-size:1.08rem;font-weight:700;display:block;line-height:1.25}
   .pay-desc{display:block;color:var(--ink2);font-size:.92rem;margin-top:2px}
@@ -130,7 +131,7 @@
   .pay-handle:hover{background:var(--line)}
   .pay-handle:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
   .pay-handle.copied{background:var(--good);color:var(--bg);font-weight:700}
-  @media(max-width:520px){.pay-row{gap:5px}}
+  @media(max-width:520px){.pay-list{gap:8px}.pay-row{gap:6px;padding:12px 4px}.pay-name{font-size:1rem}.pay-handle{font-size:.78rem;padding:3px 6px}}
   /* Area strip */
   .area{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
   @media(max-width:820px){.area{grid-template-columns:1fr}}
@@ -228,11 +229,11 @@
   .day.open{background:color-mix(in srgb, var(--good) 9%, var(--card))}
   .day.booked{background:repeating-linear-gradient(-45deg, color-mix(in srgb, var(--muted) 26%, transparent) 0 7px, transparent 7px 14px), color-mix(in srgb, var(--muted) 30%, var(--card));border-color:color-mix(in srgb, var(--muted) 60%, var(--line))}
   .day.booked .dnum{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
-  .day .dbooked{font-weight:800;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--bg);background:var(--muted);border-radius:999px;padding:2px 7px;align-self:flex-start;line-height:1.35;margin-top:2px}
+  .day .dbooked{font-weight:800;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--bg);background:var(--muted);border-radius:999px;padding:2px 7px;align-self:stretch;text-align:center;line-height:1.35;margin-top:2px}
   .day.past{opacity:.45}
   .day.today{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
   .day.blank{border-color:transparent;background:transparent}
-  @media(max-width:560px){.day{min-height:52px;padding:4px}.day .dprice{font-size:.8rem}.day .dbooked{font-size:.56rem;padding:1px 4px;letter-spacing:.02em}.day .dmin{font-size:.6rem}}
+  @media(max-width:560px){.day{min-height:52px;padding:4px}.day .dprice{font-size:.8rem}.day .dbooked{font-size:.52rem;padding:1px 2px;letter-spacing:0}.day .dmin{font-size:.6rem}}
   .cal-fallback{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
   .cal-fallback p{margin:0;font-size:1.02rem;text-align:center}
   /* Selectable calendar days */
@@ -739,14 +740,15 @@
     <h3 style="font-size:1.45rem;font-weight:800;margin:34px 0 0;text-align:center">Ways to Pay</h3>
     <p style="color:var(--ink2);font-weight:700;margin:6px 0 0;text-align:center">Tap a handle to copy it, then paste it in your app.</p>
     <p style="color:var(--ink2);margin:8px auto 0;max-width:720px;text-align:center">Seven ways to pay John for a direct booking — use whichever you already have. Put your cabin and dates in the note so we can match your payment to your stay.</p>
+    <p style="color:var(--ink2);margin:6px auto 0;max-width:720px;text-align:center">Whatever way you pay, please put your cabin and your dates in the note.</p>
     <div class="pay-list">
-      <div class="pay-row"><div class="pay-main"><b class="pay-name">Venmo</b><span class="pay-desc">Send to John's Venmo — put your cabin and dates in the note.</span></div><button type="button" class="pay-handle" data-copy="@John-Wolcott-9" aria-label="Copy Venmo handle @John-Wolcott-9">@John-Wolcott-9</button></div>
-      <div class="pay-row"><div class="pay-main"><b class="pay-name">Cash App</b><span class="pay-desc">Send to John's Cash App cashtag — same note: cabin + dates.</span></div><button type="button" class="pay-handle" data-copy="$ToddWolcott" aria-label="Copy Cash App handle $ToddWolcott">$ToddWolcott</button></div>
-      <div class="pay-row"><div class="pay-main"><b class="pay-name">Zelle</b><span class="pay-desc">Zelle to John's mobile number, enrolled at Old National Bank.</span></div><button type="button" class="pay-handle" data-copy="615-924-7088" aria-label="Copy Zelle number 615-924-7088">615-924-7088</button></div>
-      <div class="pay-row"><div class="pay-main"><b class="pay-name">Chime</b><span class="pay-desc">Send to John's Chime — same note: cabin + dates.</span></div><button type="button" class="pay-handle" data-copy="$John-Wolcott-5" aria-label="Copy Chime handle $John-Wolcott-5">$John-Wolcott-5</button></div>
-      <div class="pay-row"><div class="pay-main"><b class="pay-name">Google Pay</b><span class="pay-desc">Google Pay to John's cell number — same note: cabin + dates.</span></div><button type="button" class="pay-handle" data-copy="615-924-7088" aria-label="Copy Google Pay number 615-924-7088">615-924-7088</button></div>
-      <div class="pay-row"><div class="pay-main"><b class="pay-name">Current</b><span class="pay-desc">Send to John's Current tag — same note: cabin + dates.</span></div><button type="button" class="pay-handle" data-copy="~JohnWolcott4135" aria-label="Copy Current handle ~JohnWolcott4135">~JohnWolcott4135</button></div>
-      <div class="pay-row"><div class="pay-main"><b class="pay-name">Stripe — pay by card</b><span class="pay-desc">Pay by debit or credit card through a secure Stripe payment link that John sends for your exact total.</span></div></div>
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Venmo</b></div><button type="button" class="pay-handle" data-copy="@John-Wolcott-9" aria-label="Copy Venmo handle @John-Wolcott-9">@John-Wolcott-9</button></div>
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Cash App</b></div><button type="button" class="pay-handle" data-copy="$ToddWolcott" aria-label="Copy Cash App handle $ToddWolcott">$ToddWolcott</button></div>
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Zelle</b></div><button type="button" class="pay-handle" data-copy="615-924-7088" aria-label="Copy Zelle number 615-924-7088">615-924-7088</button></div>
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Chime</b></div><button type="button" class="pay-handle" data-copy="$John-Wolcott-5" aria-label="Copy Chime handle $John-Wolcott-5">$John-Wolcott-5</button></div>
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Google Pay</b></div><button type="button" class="pay-handle" data-copy="615-924-7088" aria-label="Copy Google Pay number 615-924-7088">615-924-7088</button></div>
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Current</b></div><button type="button" class="pay-handle" data-copy="~JohnWolcott4135" aria-label="Copy Current handle ~JohnWolcott4135">~JohnWolcott4135</button></div>
+      <div class="pay-row wide"><div class="pay-main"><b class="pay-name">Stripe — pay by card</b><span class="pay-desc">John sends you a secure link for your exact total.</span></div></div>
     </div>
 
   </div>
