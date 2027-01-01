@@ -1,8 +1,0 @@
-{
-  "runtime": "static",
-  "platformVersion": 15,
-  "entry": "index.html",
-  "name": "Creekside Rentals",
-  "slug": "creekside-rentals",
-  "managedCronJobs": []
-}
