@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/svg+xml" href="assets/a-af94e1b22a201036.svg" />
+<title>Creekside Rentals — The Shanty & The Boathouse by the Creek · Collinwood, TN</title>
+<meta name="description" content="Two creekside vacation rentals in Collinwood, Tennessee — The Shanty by the Creek and The Boathouse by the Creek. Book direct and save the platform fees." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,700;0,800;1,500&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f3ea; --bg2:#efe8d8; --card:#fffdf7; --ink:#1e2b22; --ink2:#435447; --muted:#4f6152;
+    --pine:#234434; --pine2:#2f5a43; --moss:#5a7d5f; --amber:#9c621c; --amber2:#e09a3a; --line:#ddd3bd;
+    --chip:#e9e1cd; --good:#2f6b3a; --shadow:0 10px 30px rgba(30,43,34,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#121a15; --bg2:#18231c; --card:#1c2a21; --ink:#eef3ec; --ink2:#c6d2c6; --muted:#9db0a0;
+      --pine:#7fb08e; --pine2:#9cc3a6; --moss:#8fb295; --amber:#e8a94e; --amber2:#f0bc66; --line:#33443a;
+      --chip:#26372c; --good:#8fd09a; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Karla",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  h1,h2,h3{font-family:"Bitter",Georgia,serif;line-height:1.12;margin:0}
+  a{color:var(--pine)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px}
+  .brand{font-family:"Bitter",serif;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center}
+  .brand span.dot{width:34px;height:34px;border-radius:10px;background:var(--pine);color:#fff;display:grid;place-items:center;font-size:18px}
+  @media (prefers-color-scheme: dark){ .brand span.dot{background:var(--pine);color:#122016} }
+  .nav-links{display:flex;gap:6px;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;color:var(--ink2);font-weight:700;font-size:.92rem;padding:9px 12px;border-radius:999px}
+  .nav-break{display:none;flex-basis:100%;height:0}
+  .nav-links a:hover{background:var(--chip);color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 20px;border:1px solid transparent;cursor:pointer;font-size:1rem;min-height:48px;text-align:center}
+  .btn-primary{background:#fdfaf0;color:#234434;border-color:#e7dec6}
+  .btn-primary:hover{background:#f8f1dc}
+  .btn-pine{background:var(--pine);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-pine{color:#122016} }
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--moss)}
+  /* Hero */
+  .hero{position:relative;color:#fff;overflow:hidden}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,14,.28) 0%,rgba(10,20,14,.55) 55%,rgba(10,20,14,.82) 100%)}
+  .hero-in{position:relative;z-index:2;padding:72px 20px 56px;max-width:760px;margin:0 auto}
+  .hero .loc{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:#ffd98a;text-align:center;text-shadow:0 1px 14px rgba(0,0,0,.65),0 0 3px rgba(0,0,0,.5)}
+  .hero h1{font-size:clamp(2.2rem,6vw,3.9rem);font-weight:800;margin:14px 0 14px;text-shadow:0 2px 18px rgba(0,0,0,.35);text-align:center}
+  .hero p.lede{font-size:clamp(1.05rem,2.4vw,1.3rem);color:#eef3ec;max-width:620px;margin:0 auto 26px;text-align:center;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .hero-in>p,.hero-petline{text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+  .hero-ctas .btn{background:#fff;color:#234434;border-color:#fff}
+  .hero-ctas .btn:hover{background:#eef3ec;border-color:#eef3ec}
+  .hero-facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;justify-content:center}
+  .hero-facts span,.hero-facts a{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:8px 14px;border-radius:999px;font-weight:700;font-size:.9rem;backdrop-filter:blur(4px)}
+  .hero-facts a{color:#fff;text-decoration:none;display:inline-block}
+  .hero-petline{margin:16px auto 0;color:#eef3ec;font-weight:700;font-size:.95rem;text-align:center;max-width:560px}
+  /* Sections */
+  section{padding:56px 0}
+  /* Anchor jumps land below the sticky header, never hidden under it */
+  section[id],.photo-drop[id],.req[id]{scroll-margin-top:92px}
+  @media(max-width:640px){ section[id],.photo-drop[id],.req[id]{scroll-margin-top:154px} }
+  .sec-head{max-width:720px;margin:0 auto 28px;text-align:center}
+  .sec-head h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin-bottom:10px}
+  .sec-head p{color:var(--ink2);font-size:1.06rem;margin:0}
+  /* Cabins */
+  .cabins{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cabins{grid-template-columns:1fr}}
+  .cabin{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .cabin img{width:100%;height:260px;object-fit:cover;display:block}
+  /* Pulled-back framing: show the WHOLE portrait photo, blurred fill behind */
+  .cabin .pullback{position:relative;height:440px;overflow:hidden;background:#16211a;flex:none}
+  .cabin .pullback .pb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(20px) brightness(.68);transform:scale(1.2)}
+  .cabin .pullback .pb-fg{position:relative;width:100%;height:100%;object-fit:contain}
+  @media(max-width:560px){.cabin .pullback{height:400px}}
+  .cabin-body{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
+  .cabin h3{font-size:1.55rem;font-weight:800;text-align:center}
+  .cabin .tagline{color:var(--ink2);margin:0;text-align:center}
+  .rate-box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .rate-row{display:flex;justify-content:center;gap:10px;padding:5px 0;font-size:.98rem;text-align:center}
+  .rate-row b{font-size:1.05rem}
+  .rate-row + .rate-row{border-top:1px dashed var(--line)}
+  .feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+  .feats li{display:flex;gap:8px;align-items:flex-start;justify-content:center;text-align:center;font-size:.95rem;color:var(--ink2)}
+  .feats li::before{content:"✓";color:var(--good);font-weight:800}
+  .cabin .btn{margin-top:auto;align-self:center;margin-left:auto;margin-right:auto;text-align:center;justify-content:center;width:100%}
+  .note{font-size:.9rem;color:var(--muted);text-align:center}
+  /* Estimator */
+  .calc{background:var(--pine);color:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  @media (prefers-color-scheme: dark){ .calc{background:#1e3327} }
+  .calc h3{font-size:1.5rem;margin-bottom:6px;text-align:center}
+  .calc p.sub{color:#d7e4d8;margin:0 0 20px;text-align:center}
+  .calc-grid{display:grid;grid-template-columns:2.4fr .85fr .85fr 1.2fr;gap:14px}
+  @media(max-width:820px){.calc-grid{grid-template-columns:1fr 1fr}.calc-grid>div:first-child{grid-column:1/-1}}
+  @media(max-width:460px){.calc-grid{grid-template-columns:1fr}.calc-grid>div:first-child{grid-column:auto}}
+  .calc label{font-weight:700;font-size:.88rem;display:block;margin-bottom:6px;color:#eaf1ea;text-align:center}
+  .calc select,.calc input{width:100%;height:50px;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:inherit;text-align:center}
+  .calc-grid>div{display:flex;flex-direction:column}
+  .calc-grid select,.calc-grid input{margin-top:auto}
+  .calc select option{color:#111}
+  .calc-out{margin-top:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:16px 18px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;align-items:center;text-align:center}
+  .calc-out .total{font-family:"Bitter",serif;font-size:2rem;font-weight:800}
+  .calc-out .break{color:#d7e4d8;font-size:.94rem}
+  .petline{max-width:160px;margin:14px auto 0}
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+  .step .n{width:36px;height:36px;border-radius:50%;background:var(--amber);color:#fff;font-weight:800;display:grid;place-items:center;font-family:"Bitter",serif;margin:0 auto 12px}
+  @media (prefers-color-scheme: dark){ .step .n,.g-item .cover-badge{color:#122016} }
+  .step h3{font-size:1.08rem;margin-bottom:6px}
+  .step p{margin:0;color:var(--ink2);font-size:.95rem}
+  .step-list{margin:0 0 8px;padding-left:0;list-style:none;color:var(--ink2);font-size:.95rem;line-height:1.55;text-align:center}
+  /* Ways to pay — slim list: name left, handle right, thin dividers, no boxes */
+  .pay-list{margin-top:12px;border-top:1px solid var(--line)}
+  .pay-row{display:flex;flex-direction:column;align-items:center;gap:8px;padding:13px 2px;border-bottom:1px solid var(--line);text-align:center}
+  .pay-main{min-width:0;text-align:center}
+  .pay-name{font-family:"Bitter",serif;font-size:1.08rem;font-weight:700;display:block;line-height:1.25}
+  .pay-desc{display:block;color:var(--ink2);font-size:.92rem;margin-top:2px}
+  .pay-handle{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1rem;background:var(--chip);color:var(--ink);border:0;padding:3px 10px;border-radius:7px;white-space:nowrap;flex:none;cursor:pointer}
+  .pay-handle:hover{background:var(--line)}
+  .pay-handle:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .pay-handle.copied{background:var(--good);color:var(--bg);font-weight:700}
+  @media(max-width:520px){.pay-row{gap:5px}}
+  /* Area strip */
+  .area{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+  @media(max-width:820px){.area{grid-template-columns:1fr}}
+  .area img{width:100%;height:100%;min-height:280px;object-fit:cover;border-radius:var(--radius);display:block}
+  .area-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:center}
+  .area-card h3{font-size:1.4rem;margin-bottom:10px}
+  .area-card ul{margin:0;padding-left:0;list-style-position:inside;color:var(--ink2)}
+  .area-card li{margin:7px 0}
+  /* FAQ */
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin-bottom:10px}
+  summary{font-weight:800;cursor:pointer;padding:12px 0;font-size:1.02rem;text-align:center}
+  details p{color:var(--ink2);margin:0 0 14px;text-align:center}
+  /* Footer CTA */
+  .cta{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+  .cta-in{display:flex;flex-direction:column;justify-content:center;gap:20px;align-items:center;flex-wrap:wrap;text-align:center}
+  .cta-in>div{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .cta-in>div:last-child{flex-direction:row;justify-content:center}
+  .cta h2{font-size:1.8rem;margin-bottom:8px;text-align:center}
+  .cta p{color:var(--ink2);margin:0 auto;max-width:560px;text-align:center}
+  footer{padding:30px 0 44px;color:var(--muted);font-size:.92rem;text-align:center}
+  footer a{color:var(--ink2)}
+  /* Photo galleries */
+  .gallery-head{display:flex;justify-content:center;gap:14px;align-items:baseline;flex-wrap:wrap;margin:34px 0 14px;text-align:center}
+  .gallery-head h3{font-size:1.45rem;font-weight:800}
+  .gallery-head .count{font-weight:800;color:var(--muted);font-size:.95rem}
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:900px){.gal{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:560px){.gal{grid-template-columns:repeat(2,1fr)}}
+  .g-item{position:relative;border:0;padding:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden;min-height:0;display:block;width:100%}
+  .g-item img{width:100%;height:170px;object-fit:cover;display:block}
+  @media(max-width:560px){.g-item img{height:130px}}
+  .g-item:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .g-item .cover-badge{position:absolute;top:8px;left:8px;background:var(--amber);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+  .g-item .num{position:absolute;bottom:8px;right:8px;background:rgba(10,20,14,.72);color:#fff;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:999px}
+  /* Photo drop-downs — one toggle button per cabin, grids start folded away */
+  .photo-drop{margin-top:18px}
+  .photo-toggle{display:flex;align-items:center;justify-content:center;gap:8px 14px;flex-wrap:wrap;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--shadow)}
+  .photo-toggle:hover{border-color:var(--moss)}
+  .photo-toggle:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .pt-name{font-family:"Bitter",serif;font-weight:800;font-size:1.3rem;line-height:1.25;min-width:0}
+  .pt-count{font-weight:800;color:var(--muted);font-size:.95rem}
+  .pt-chev{margin-left:0;font-size:1.15rem;color:var(--pine);transition:transform .25s ease;flex:none}
+  .photo-toggle[aria-expanded="true"] .pt-chev{transform:rotate(180deg)}
+  @media (prefers-reduced-motion: reduce){ .pt-chev{transition:none} }
+  .gal-panel{padding-top:14px}
+  .gal-panel[hidden]{display:none}
+  /* Amenity drop-downs — same folded buttons as the photos, plain list inside */
+  .amen-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 24px;margin-top:14px}
+  .amen-panel[hidden]{display:none}
+  .amen-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 24px}
+  @media(max-width:640px){.amen-list{grid-template-columns:1fr}}
+  .amen-list li{display:flex;gap:8px;align-items:flex-start;font-size:.98rem;color:var(--ink2)}
+  .amen-list li::before{content:"✓";color:var(--good);font-weight:800;flex:none}
+  /* Lightbox */
+  .lb{position:fixed;inset:0;z-index:80;background:rgba(8,14,10,.94);display:none;flex-direction:column}
+  .lb.open{display:flex}
+  .lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;color:#fff}
+  .lb-top .lb-title{font-weight:800;font-family:"Bitter",serif;font-size:1.05rem}
+  .lb-top .lb-count{color:#cfdccf;font-weight:700;font-size:.92rem}
+  .lb-close{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;width:44px;height:44px;font-size:1.25rem;cursor:pointer;flex:none}
+  .lb-stage{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;min-height:0}
+  .lb-stage img{max-width:100%;max-height:100%;min-width:0;flex:1 1 auto;object-fit:contain;border-radius:10px}
+  .lb-nav{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;width:48px;height:48px;font-size:1.4rem;cursor:pointer;flex:none}
+  .lb-nav:hover,.lb-close:hover{background:rgba(255,255,255,.28)}
+  .lb-cap{color:#d7e4d8;text-align:center;padding:12px 18px 20px;font-size:.95rem}
+  .text-note{font-weight:700;color:var(--ink2)}
+  /* Refresh symbol — lives inside the header, beside the FAQ link; bare glyph, no box */
+  .refresh-btn{display:grid;place-items:center;width:44px;height:44px;min-height:44px;background:none;border:0;border-radius:0;padding:0;color:var(--pine);font-family:inherit;font-size:1.7rem;font-weight:800;line-height:1;cursor:pointer;flex:none;align-self:center}
+  .refresh-btn:hover{color:var(--pine2)}
+  .refresh-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  @media(max-width:640px){
+    /* On phones the header is centered; the symbol sits in flow beside FAQ
+       in the centered second nav row */
+    .refresh-btn{position:static;transform:none;width:48px;height:48px;min-height:48px;font-size:1.9rem}
+  }
+  /* Availability calendars */
+  .cal-status{color:var(--muted);font-size:.95rem;margin:0 0 14px;text-align:center}
+  .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .cal-navbtn{width:46px;height:46px;min-height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none;padding:0}
+  .cal-navbtn:hover:not(:disabled){border-color:var(--moss)}
+  .cal-navbtn:disabled{opacity:.35;cursor:default}
+  .cal-month{font-family:"Bitter",serif;font-weight:800;font-size:1.35rem;text-align:center}
+  .cal-card .cal-nav{margin-bottom:12px}
+  .cal-card .cal-month{font-size:1.2rem}
+  .cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.cal-grid{grid-template-columns:1fr}}
+  .cal-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .cal-card h3{font-size:1.3rem;font-weight:800;margin-bottom:14px;text-align:center}
+  .cal-week,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cal-week span{text-align:center;font-weight:800;font-size:.78rem;color:var(--muted);padding:4px 0}
+  .day{min-height:58px;border:1px solid var(--line);border-radius:9px;padding:5px 6px;display:flex;flex-direction:column;gap:1px;background:var(--card)}
+  .day .dnum{font-weight:800;font-size:.85rem;line-height:1.15}
+  .day .dprice{font-weight:800;font-size:.92rem;color:var(--pine)}
+  .day .dmin{font-size:.68rem;color:var(--muted);font-weight:700;line-height:1.2}
+  .day.open{background:color-mix(in srgb, var(--good) 9%, var(--card))}
+  .day.booked{background:repeating-linear-gradient(-45deg, color-mix(in srgb, var(--muted) 26%, transparent) 0 7px, transparent 7px 14px), color-mix(in srgb, var(--muted) 30%, var(--card));border-color:color-mix(in srgb, var(--muted) 60%, var(--line))}
+  .day.booked .dnum{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+  .day .dbooked{font-weight:800;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--bg);background:var(--muted);border-radius:999px;padding:2px 7px;align-self:flex-start;line-height:1.35;margin-top:2px}
+  .day.past{opacity:.45}
+  .day.today{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+  .day.blank{border-color:transparent;background:transparent}
+  @media(max-width:560px){.day{min-height:52px;padding:4px}.day .dprice{font-size:.8rem}.day .dbooked{font-size:.62rem;padding:2px 5px;letter-spacing:.03em}.day .dmin{font-size:.6rem}}
+  .cal-fallback{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .cal-fallback p{margin:0;font-size:1.02rem;text-align:center}
+  /* Selectable calendar days */
+  .day.open.selectable{cursor:pointer}
+  .day.open.selectable:hover{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+  .day.open.selectable:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .day.in-range{background:color-mix(in srgb, var(--pine) 22%, var(--card));border-color:var(--pine)}
+  .day.sel-start,.day.sel-end{background:var(--pine);border-color:var(--pine);color:#fff}
+  .day.sel-start .dprice,.day.sel-end .dprice{color:#ffd98a}
+  .day.sel-start .dmin,.day.sel-end .dmin{color:#d7e4d8}
+  @media (prefers-color-scheme: dark){ .day.sel-start,.day.sel-end{color:#122016} .day.sel-start .dprice,.day.sel-end .dprice{color:#122016} .day.sel-start .dmin,.day.sel-end .dmin{color:#2a3d2f} }
+  .day .dtag{display:block;align-self:stretch;text-align:center;font-weight:800;font-size:.6rem;line-height:1.15;background:#ffd98a;color:#234434;border-radius:6px;padding:3px 2px;margin-top:3px;overflow-wrap:break-word}
+  @media(max-width:560px){.day .dtag{font-size:.54rem;padding:2px 1px;line-height:1.1}.day.sel-start,.day.sel-end{padding-left:2px;padding-right:2px}}
+  .day.booked{cursor:not-allowed}
+  /* Pick summary under each calendar */
+  .cal-pick{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px;text-align:center}
+  .pick-hint{margin:0;color:var(--muted);font-size:.92rem;font-weight:600}
+  .pick-msg{margin:0 0 10px;color:#8a2a12;background:color-mix(in srgb, var(--amber) 18%, var(--card));border:1px solid var(--amber);border-radius:10px;padding:9px 12px;font-weight:700;font-size:.94rem}
+  @media (prefers-color-scheme: dark){ .pick-msg{color:#f0bc66} }
+  .pick-summary{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .pick-line{margin:0;font-weight:700;font-size:1rem;color:var(--ink);line-height:1.45}
+  .pick-line b{color:var(--pine)}
+  .pick-total{font-family:"Bitter",serif;font-size:1.25rem;font-weight:800}
+  .pick-book{margin-top:2px}
+  /* Booking request section */
+  .req{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;margin-top:26px;text-align:center}
+  .req h3{font-size:1.45rem;font-weight:800;margin-bottom:6px;text-align:center}
+  .req p.sub{color:var(--ink2);margin:0 auto 18px;text-align:center}
+  .req-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;margin-top:18px}
+  @media(max-width:640px){
+    .nav-in{flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 0;text-align:center}
+    .brand{font-size:1.05rem;justify-content:center;text-align:center}
+    .brand span.dot{width:30px;height:30px}
+    .nav-links{gap:2px;justify-content:center;align-items:center;text-align:center;width:100%}
+    .nav-links a{font-size:.85rem;padding:7px 9px}
+    .nav-break{display:block}
+    .hero-in{padding:48px 20px 42px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="dot">⌂</span> Creekside Rentals</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#cabins">The Cabins</a>
+      <a href="#photos">Photos</a>
+      <a href="#prices">Prices</a>
+      <span class="nav-break" aria-hidden="true"></span>
+      <a href="#book">Book Direct</a>
+      <a href="#availability">Availability</a>
+      <a href="#faq">FAQ</a>
+      <button class="refresh-btn" type="button" onclick="window.location.reload()" aria-label="Refresh this page to see the newest version">↻</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <img class="bg" src="assets/a-490cef3b466d637996.jpg" alt="The Boathouse by the Creek at dusk — the real cover photo from its Vrbo and Expedia listings, string lights reflecting on the creek beside the glowing deck" />
+  <div class="wrap hero-in">
+    <div class="loc">Collinwood · Tennessee · On the Creek</div>
+    <h1>Two Cabins by a Year-Round Creek</h1>
+    <p class="lede">Two cozy cabins by the creek. Boathouse by the Creek and Shanty by the Creek.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="sms:+15136020096">💬 Text Nicole — 513-602-0096</a>
+      <a class="btn btn-primary" href="sms:+16159247088">💬 Text John — 615-924-7088</a>
+      <a class="btn btn-primary" href="#cabins">See the cabins ↓</a>
+    </div>
+    <p style="margin:16px 0 0;color:#eef3ec;font-weight:700;text-align:center">Text please — we get a lot of robocalls, so a text gets you the fastest reply. John (owner) or Nicole (co-host) will text you back.</p>
+    <div class="hero-facts">
+      <span>🏡 2 creekside cabins</span>
+      <span>🐾 Pets welcome — $10 per pet</span>
+      <span id="hero-from">💲 From $99 / night</span>
+      <a href="https://share.google/jUMi7SO4XzPHBfWPm" target="_blank" rel="noopener">📖 Local guidebook included</a>
+    </div>
+    <p class="hero-petline">Bringing more than two pets? Please let us know in the notes when you book.</p>
+  </div>
+</div>
+
+<!-- CABINS -->
+<section id="cabins">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The cabins</h2>
+      <p>Both cabins sit on the same creek in Collinwood — close enough to book together for a bigger group, private enough to enjoy on their own. Rent one, or take both.</p>
+    </div>
+    <div class="cabins">
+      <article class="cabin">
+        <div class="pullback">
+          <img class="pb-bg" src="assets/a-29703b899b09588372.jpg" alt="" aria-hidden="true" />
+          <img class="pb-fg" src="assets/a-29703b899b09588372.jpg" alt="The Shanty by the Creek — its real cover photo from Vrbo and Expedia, shown pulled back so the whole picture fits: the cabin glowing with string lights at dusk, seen from the lower deck with its colorful mosaic table and chairs" />
+        </div>
+        <div class="cabin-body">
+          <h3>The Shanty by the Creek</h3>
+          <p class="tagline">The sunny one — lower deck right down by the water, and the creek close enough to hear from the porch.</p>
+          <div class="rate-box" aria-label="Shanty rates">
+            <div class="rate-row"><span>Weeknights (Sun–Thu)</span><b id="rate-shanty-week">$109 / night</b></div>
+            <div class="rate-row"><span>Weekends (Fri–Sat)</span><b id="rate-shanty-wknd">$119 / night</b></div>
+            <div class="rate-row"><span>Cleaning fee</span><b>$50</b></div>
+            <div class="rate-row"><span>Pet fee</span><b>$10 per pet</b></div>
+          </div>
+          <ul class="feats">
+            <li>Right on the creek</li>
+            <li>Lower deck by the water</li>
+            <li>Pet friendly</li>
+            <li>Full kitchen</li>
+            <li>Fast fiber Wi-Fi</li>
+          </ul>
+          <a class="btn btn-ghost" href="#photos-shanty">See all 32 Shanty photos ↓</a>
+          <div class="photo-drop" style="margin-top:0">
+            <button class="photo-toggle" type="button" aria-expanded="false" aria-controls="amen-shanty">
+              <span class="pt-name">The Shanty by the Creek — what's there</span>
+              <span class="pt-chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="amen-panel" id="amen-shanty" hidden>
+              <ul class="amen-list">
+                <li>Wi-Fi</li>
+                <li>Air conditioning and heat</li>
+                <li>Kitchenette — fridge, microwave, coffee maker, toaster, dishes and silverware, children's dinnerware</li>
+                <li>Lower deck right down by the water</li>
+                <li>Upper deck</li>
+                <li>Fire pit</li>
+                <li>BBQ with utensils</li>
+                <li>Hammock</li>
+                <li>Sun loungers</li>
+                <li>Patio with outdoor seating</li>
+                <li>TV</li>
+                <li>Free parking on the premises</li>
+                <li>Private entrance</li>
+                <li>Bed linens</li>
+                <li>Bath essentials — soap, shampoo, conditioner, shower gel</li>
+                <li>Hair dryer</li>
+                <li>Ceiling and portable fans</li>
+                <li>Wine glasses</li>
+                <li>Waterfront on the creek</li>
+                <li>Check-in 4:00 PM, check-out 10:00 AM</li>
+                <li>Loft</li>
+                <li>Sleeps 4</li>
+              </ul>
+            </div>
+          </div>
+          <a class="btn btn-pine" href="#book">Book the Shanty direct</a>
+        </div>
+      </article>
+
+      <article class="cabin">
+        <img src="assets/a-490cef3b466d637996.jpg" alt="The Boathouse by the Creek — its real cover photo from Vrbo and Expedia: the deck glowing at dusk with string lights reflecting on the creek" style="height:320px" />
+        <div class="cabin-body">
+          <h3>The Boathouse by the Creek</h3>
+          <p class="tagline">The cozy one — warm wood, a loft bed up top, and evenings that end around the fire with the creek running right past the deck.</p>
+          <div class="rate-box" aria-label="Boathouse rates">
+            <div class="rate-row"><span>Weeknights (Sun–Thu)</span><b id="rate-boathouse-week">$99 / night</b></div>
+            <div class="rate-row"><span>Weekends (Fri–Sat)</span><b id="rate-boathouse-wknd">$129 / night</b></div>
+            <div class="rate-row"><span>Cleaning fee</span><b>$50</b></div>
+            <div class="rate-row"><span>Pet fee</span><b>$10 per pet</b></div>
+          </div>
+          <ul class="feats">
+            <li>Right on the creek</li>
+            <li>Loft sleeping space</li>
+            <li>Deck over the water</li>
+            <li>Pet friendly</li>
+            <li>Full kitchen</li>
+            <li>Fast fiber Wi-Fi</li>
+          </ul>
+          <a class="btn btn-ghost" href="#photos-boathouse">See all 42 Boathouse photos ↓</a>
+          <div class="photo-drop" style="margin-top:0">
+            <button class="photo-toggle" type="button" aria-expanded="false" aria-controls="amen-boathouse">
+              <span class="pt-name">The Boathouse by the Creek — what's there</span>
+              <span class="pt-chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="amen-panel" id="amen-boathouse" hidden>
+              <ul class="amen-list">
+                <li>Wi-Fi</li>
+                <li>Air conditioning and heat</li>
+                <li>Full kitchen — stove, oven, fridge and freezer, microwave, blender, coffee maker, toaster, cooking basics, dishes and silverware, dining table</li>
+                <li>Hillbilly hot tub</li>
+                <li>Deck over the water</li>
+                <li>Nice sitting area by the creek</li>
+                <li>Fire pit</li>
+                <li>BBQ with utensils</li>
+                <li>Hammock</li>
+                <li>Sun loungers</li>
+                <li>Patio with outdoor seating</li>
+                <li>TV</li>
+                <li>Sound system</li>
+                <li>Free parking on the premises</li>
+                <li>Private entrance</li>
+                <li>Bed linens</li>
+                <li>Bath essentials — soap, shampoo, conditioner, shower gel</li>
+                <li>Hair dryer</li>
+                <li>Ceiling and portable fans</li>
+                <li>Wine glasses</li>
+                <li>Waterfront on the creek</li>
+                <li>Check-in 4:00 PM, check-out 10:00 AM</li>
+                <li>Sleeps 5 (fifth on the couch)</li>
+              </ul>
+            </div>
+          </div>
+          <a class="btn btn-pine" href="#book">Book the Boathouse direct</a>
+        </div>
+      </article>
+    </div>
+    <p class="note" style="margin-top:16px">From February 14, 2027 the Shanty goes to $110 / $119 and the Boathouse to $120 / $139.</p>
+  </div>
+</section>
+
+
+<!-- PHOTO GALLERIES -->
+<section id="photos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>All the photos.</h2>
+    </div>
+
+    <div class="photo-drop" id="photos-boathouse">
+      <button class="photo-toggle" type="button" aria-expanded="false" aria-controls="gal-boathouse">
+        <span class="pt-name">The Boathouse by the Creek</span>
+        <span class="pt-count">42 photos · cover photo first</span>
+        <span class="pt-chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="gal-panel" id="gal-boathouse" hidden>
+      <div class="gal" aria-label="All photos of The Boathouse by the Creek">
+        <button class="g-item" type="button" data-group="boathouse" data-idx="0" aria-label="Enlarge photo 1 of 42 — The Boathouse by the Creek"><img src="assets/a-490cef3b466d637996.jpg" alt="The Boathouse by the Creek — listing photo 1 of 42 (the cover photo)" loading="lazy" /><span class="cover-badge">★ Cover photo</span><span class="num">1 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="1" aria-label="Enlarge photo 2 of 42 — The Boathouse by the Creek"><img src="assets/a-75c83a21ea21144608.jpg" alt="The Boathouse by the Creek — listing photo 2 of 42" loading="lazy" /><span class="num">2 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="2" aria-label="Enlarge photo 3 of 42 — The Boathouse by the Creek"><img src="assets/a-cb46de29c5c0477944.jpg" alt="The Boathouse by the Creek — listing photo 3 of 42" loading="lazy" /><span class="num">3 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="3" aria-label="Enlarge photo 4 of 42 — The Boathouse by the Creek"><img src="assets/a-9accb5e39de6293760.jpg" alt="The Boathouse by the Creek — listing photo 4 of 42" loading="lazy" /><span class="num">4 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="4" aria-label="Enlarge photo 5 of 42 — The Boathouse by the Creek"><img src="assets/a-fe3fac363f7d601872.jpg" alt="The Boathouse by the Creek — listing photo 5 of 42" loading="lazy" /><span class="num">5 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="5" aria-label="Enlarge photo 6 of 42 — The Boathouse by the Creek"><img src="assets/a-1c187c0c9211801840.jpg" alt="The Boathouse by the Creek — listing photo 6 of 42" loading="lazy" /><span class="num">6 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="6" aria-label="Enlarge photo 7 of 42 — The Boathouse by the Creek"><img src="assets/a-ccfc766ea1e8258864.jpg" alt="The Boathouse by the Creek — listing photo 7 of 42" loading="lazy" /><span class="num">7 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="7" aria-label="Enlarge photo 8 of 42 — The Boathouse by the Creek"><img src="assets/a-aec62e241835460444.jpg" alt="The Boathouse by the Creek — listing photo 8 of 42" loading="lazy" /><span class="num">8 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="8" aria-label="Enlarge photo 9 of 42 — The Boathouse by the Creek"><img src="assets/a-d2593f471878888392.jpg" alt="The Boathouse by the Creek — listing photo 9 of 42" loading="lazy" /><span class="num">9 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="9" aria-label="Enlarge photo 10 of 42 — The Boathouse by the Creek"><img src="assets/a-9aed9f961f0e340400.jpg" alt="The Boathouse by the Creek — listing photo 10 of 42" loading="lazy" /><span class="num">10 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="10" aria-label="Enlarge photo 11 of 42 — The Boathouse by the Creek"><img src="assets/a-e80dd6721e89579920.jpg" alt="The Boathouse by the Creek — listing photo 11 of 42" loading="lazy" /><span class="num">11 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="11" aria-label="Enlarge photo 12 of 42 — The Boathouse by the Creek"><img src="assets/a-010af3c3164c749372.jpg" alt="The Boathouse by the Creek — listing photo 12 of 42" loading="lazy" /><span class="num">12 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="12" aria-label="Enlarge photo 13 of 42 — The Boathouse by the Creek"><img src="assets/a-84a7f2978ec2486404.jpg" alt="The Boathouse by the Creek — listing photo 13 of 42" loading="lazy" /><span class="num">13 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="13" aria-label="Enlarge photo 14 of 42 — The Boathouse by the Creek"><img src="assets/a-fa14ba483263663016.jpg" alt="The Boathouse by the Creek — listing photo 14 of 42" loading="lazy" /><span class="num">14 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="14" aria-label="Enlarge photo 15 of 42 — The Boathouse by the Creek"><img src="assets/a-d18987aa5145558256.jpg" alt="The Boathouse by the Creek — listing photo 15 of 42" loading="lazy" /><span class="num">15 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="15" aria-label="Enlarge photo 16 of 42 — The Boathouse by the Creek"><img src="assets/a-f0e0776eb0c7396480.jpg" alt="The Boathouse by the Creek — listing photo 16 of 42" loading="lazy" /><span class="num">16 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="16" aria-label="Enlarge photo 17 of 42 — The Boathouse by the Creek"><img src="assets/a-93f4d9f7c83f604720.jpg" alt="The Boathouse by the Creek — listing photo 17 of 42" loading="lazy" /><span class="num">17 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="17" aria-label="Enlarge photo 18 of 42 — The Boathouse by the Creek"><img src="assets/a-e85677619f8c680688.jpg" alt="The Boathouse by the Creek — listing photo 18 of 42" loading="lazy" /><span class="num">18 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="18" aria-label="Enlarge photo 19 of 42 — The Boathouse by the Creek"><img src="assets/a-01c8d66187db582176.jpg" alt="The Boathouse by the Creek — listing photo 19 of 42" loading="lazy" /><span class="num">19 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="19" aria-label="Enlarge photo 20 of 42 — The Boathouse by the Creek"><img src="assets/a-1cf64df7fa95751576.jpg" alt="The Boathouse by the Creek — listing photo 20 of 42" loading="lazy" /><span class="num">20 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="20" aria-label="Enlarge photo 21 of 42 — The Boathouse by the Creek"><img src="assets/a-0a3d7ead2d73709740.jpg" alt="The Boathouse by the Creek — listing photo 21 of 42" loading="lazy" /><span class="num">21 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="21" aria-label="Enlarge photo 22 of 42 — The Boathouse by the Creek"><img src="assets/a-83ce2414c836121668.jpg" alt="The Boathouse by the Creek — listing photo 22 of 42" loading="lazy" /><span class="num">22 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="22" aria-label="Enlarge photo 23 of 42 — The Boathouse by the Creek"><img src="assets/a-8d7c8175f851449592.jpg" alt="The Boathouse by the Creek — listing photo 23 of 42" loading="lazy" /><span class="num">23 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="23" aria-label="Enlarge photo 24 of 42 — The Boathouse by the Creek"><img src="assets/a-be034365416f659360.jpg" alt="The Boathouse by the Creek — listing photo 24 of 42" loading="lazy" /><span class="num">24 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="24" aria-label="Enlarge photo 25 of 42 — The Boathouse by the Creek"><img src="assets/a-804201e2eef5777116.jpg" alt="The Boathouse by the Creek — listing photo 25 of 42" loading="lazy" /><span class="num">25 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="25" aria-label="Enlarge photo 26 of 42 — The Boathouse by the Creek"><img src="assets/a-cd1912a4ea09822452.jpg" alt="The Boathouse by the Creek — listing photo 26 of 42" loading="lazy" /><span class="num">26 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="26" aria-label="Enlarge photo 27 of 42 — The Boathouse by the Creek"><img src="assets/a-5643d0032ef41056956.jpg" alt="The Boathouse by the Creek — listing photo 27 of 42" loading="lazy" /><span class="num">27 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="27" aria-label="Enlarge photo 28 of 42 — The Boathouse by the Creek"><img src="assets/a-d8de4374487f586552.jpg" alt="The Boathouse by the Creek — listing photo 28 of 42" loading="lazy" /><span class="num">28 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="28" aria-label="Enlarge photo 29 of 42 — The Boathouse by the Creek"><img src="assets/a-85d786f0d1bb551552.jpg" alt="The Boathouse by the Creek — listing photo 29 of 42" loading="lazy" /><span class="num">29 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="29" aria-label="Enlarge photo 30 of 42 — The Boathouse by the Creek"><img src="assets/a-9de7d4d9aba1880084.jpg" alt="The Boathouse by the Creek — listing photo 30 of 42" loading="lazy" /><span class="num">30 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="30" aria-label="Enlarge photo 31 of 42 — The Boathouse by the Creek"><img src="assets/a-37aa8d598fc91029144.jpg" alt="The Boathouse by the Creek — listing photo 31 of 42" loading="lazy" /><span class="num">31 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="31" aria-label="Enlarge photo 32 of 42 — The Boathouse by the Creek"><img src="assets/a-73fbb27b1f4b743764.jpg" alt="The Boathouse by the Creek — listing photo 32 of 42" loading="lazy" /><span class="num">32 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="32" aria-label="Enlarge photo 33 of 42 — The Boathouse by the Creek"><img src="assets/a-66f55441dfa5756352.jpg" alt="The Boathouse by the Creek — listing photo 33 of 42" loading="lazy" /><span class="num">33 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="33" aria-label="Enlarge photo 34 of 42 — The Boathouse by the Creek"><img src="assets/a-d0dc8c2bf9ff422164.jpg" alt="The Boathouse by the Creek — listing photo 34 of 42" loading="lazy" /><span class="num">34 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="34" aria-label="Enlarge photo 35 of 42 — The Boathouse by the Creek"><img src="assets/a-b874e5d529f0701008.jpg" alt="The Boathouse by the Creek — listing photo 35 of 42" loading="lazy" /><span class="num">35 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="35" aria-label="Enlarge photo 36 of 42 — The Boathouse by the Creek"><img src="assets/a-5702ccf913d0191124.jpg" alt="The Boathouse by the Creek — listing photo 36 of 42" loading="lazy" /><span class="num">36 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="36" aria-label="Enlarge photo 37 of 42 — The Boathouse by the Creek"><img src="assets/a-3d0430047017378452.jpg" alt="The Boathouse by the Creek — listing photo 37 of 42" loading="lazy" /><span class="num">37 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="37" aria-label="Enlarge photo 38 of 42 — The Boathouse by the Creek"><img src="assets/a-7db8fd31324a626524.jpg" alt="The Boathouse by the Creek — listing photo 38 of 42" loading="lazy" /><span class="num">38 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="38" aria-label="Enlarge photo 39 of 42 — The Boathouse by the Creek"><img src="assets/a-dd956ca0a7c51094616.jpg" alt="The Boathouse by the Creek — listing photo 39 of 42" loading="lazy" /><span class="num">39 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="39" aria-label="Enlarge photo 40 of 42 — The Boathouse by the Creek"><img src="assets/a-523e38c304ab1115672.jpg" alt="The Boathouse by the Creek — listing photo 40 of 42" loading="lazy" /><span class="num">40 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="40" aria-label="Enlarge photo 41 of 42 — The Boathouse by the Creek"><img src="assets/a-9722c3dc2d9a1240892.jpg" alt="The Boathouse by the Creek — listing photo 41 of 42" loading="lazy" /><span class="num">41 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="41" aria-label="Enlarge photo 42 of 42 — The Boathouse by the Creek"><img src="assets/a-6afed350c050554184.jpg" alt="The Boathouse by the Creek — listing photo 42 of 42" loading="lazy" /><span class="num">42 / 42</span></button>
+      </div>
+      </div>
+    </div>
+
+    <div class="photo-drop" id="photos-shanty">
+      <button class="photo-toggle" type="button" aria-expanded="false" aria-controls="gal-shanty">
+        <span class="pt-name">The Shanty by the Creek</span>
+        <span class="pt-count">32 photos · cover photo first</span>
+        <span class="pt-chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="gal-panel" id="gal-shanty" hidden>
+      <div class="gal" aria-label="All photos of The Shanty by the Creek">
+        <button class="g-item" type="button" data-group="shanty" data-idx="0" aria-label="Enlarge photo 1 of 32 — The Shanty by the Creek"><img src="assets/a-29703b899b09588372.jpg" alt="The Shanty by the Creek — listing photo 1 of 32 (the cover photo)" loading="lazy" /><span class="cover-badge">★ Cover photo</span><span class="num">1 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="1" aria-label="Enlarge photo 2 of 32 — The Shanty by the Creek"><img src="assets/a-46fc2783bc55224496.jpg" alt="The Shanty by the Creek — listing photo 2 of 32" loading="lazy" /><span class="num">2 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="2" aria-label="Enlarge photo 3 of 32 — The Shanty by the Creek"><img src="assets/a-9ec5061d4f36244968.jpg" alt="The Shanty by the Creek — listing photo 3 of 32" loading="lazy" /><span class="num">3 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="3" aria-label="Enlarge photo 4 of 32 — The Shanty by the Creek"><img src="assets/a-e2f1f2f4f0ac131928.jpg" alt="The Shanty by the Creek — listing photo 4 of 32" loading="lazy" /><span class="num">4 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="4" aria-label="Enlarge photo 5 of 32 — The Shanty by the Creek"><img src="assets/a-e774cd22720962144.jpg" alt="The Shanty by the Creek — listing photo 5 of 32" loading="lazy" /><span class="num">5 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="5" aria-label="Enlarge photo 6 of 32 — The Shanty by the Creek"><img src="assets/a-9b2fb040d12f178732.jpg" alt="The Shanty by the Creek — listing photo 6 of 32" loading="lazy" /><span class="num">6 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="6" aria-label="Enlarge photo 7 of 32 — The Shanty by the Creek"><img src="assets/a-8470cf17dc64270216.jpg" alt="The Shanty by the Creek — listing photo 7 of 32" loading="lazy" /><span class="num">7 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="7" aria-label="Enlarge photo 8 of 32 — The Shanty by the Creek"><img src="assets/a-e531daa87e7e651044.jpg" alt="The Shanty by the Creek — listing photo 8 of 32" loading="lazy" /><span class="num">8 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="8" aria-label="Enlarge photo 9 of 32 — The Shanty by the Creek"><img src="assets/a-1452992f1630684544.jpg" alt="The Shanty by the Creek — listing photo 9 of 32" loading="lazy" /><span class="num">9 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="9" aria-label="Enlarge photo 10 of 32 — The Shanty by the Creek"><img src="assets/a-2081260a8a6a474888.jpg" alt="The Shanty by the Creek — listing photo 10 of 32" loading="lazy" /><span class="num">10 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="10" aria-label="Enlarge photo 11 of 32 — The Shanty by the Creek"><img src="assets/a-16b2432fd9e7644304.jpg" alt="The Shanty by the Creek — listing photo 11 of 32" loading="lazy" /><span class="num">11 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="11" aria-label="Enlarge photo 12 of 32 — The Shanty by the Creek"><img src="assets/a-1d235e36579d416888.jpg" alt="The Shanty by the Creek — listing photo 12 of 32" loading="lazy" /><span class="num">12 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="12" aria-label="Enlarge photo 13 of 32 — The Shanty by the Creek"><img src="assets/a-bb17e506ea71422608.jpg" alt="The Shanty by the Creek — listing photo 13 of 32" loading="lazy" /><span class="num">13 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="13" aria-label="Enlarge photo 14 of 32 — The Shanty by the Creek"><img src="assets/a-6cb573d663fa388180.jpg" alt="The Shanty by the Creek — listing photo 14 of 32" loading="lazy" /><span class="num">14 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="14" aria-label="Enlarge photo 15 of 32 — The Shanty by the Creek"><img src="assets/a-d52d12081ed0574240.jpg" alt="The Shanty by the Creek — listing photo 15 of 32" loading="lazy" /><span class="num">15 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="15" aria-label="Enlarge photo 16 of 32 — The Shanty by the Creek"><img src="assets/a-443e49b9292b387388.jpg" alt="The Shanty by the Creek — listing photo 16 of 32" loading="lazy" /><span class="num">16 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="16" aria-label="Enlarge photo 17 of 32 — The Shanty by the Creek"><img src="assets/a-bf9925a920e9650780.jpg" alt="The Shanty by the Creek — listing photo 17 of 32" loading="lazy" /><span class="num">17 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="17" aria-label="Enlarge photo 18 of 32 — The Shanty by the Creek"><img src="assets/a-2db922b712f1771436.jpg" alt="The Shanty by the Creek — listing photo 18 of 32" loading="lazy" /><span class="num">18 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="18" aria-label="Enlarge photo 19 of 32 — The Shanty by the Creek"><img src="assets/a-c3aaa33850ab669816.jpg" alt="The Shanty by the Creek — listing photo 19 of 32" loading="lazy" /><span class="num">19 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="19" aria-label="Enlarge photo 20 of 32 — The Shanty by the Creek"><img src="assets/a-0c51455d4a3e495700.jpg" alt="The Shanty by the Creek — listing photo 20 of 32" loading="lazy" /><span class="num">20 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="20" aria-label="Enlarge photo 21 of 32 — The Shanty by the Creek"><img src="assets/a-c7a2416bd8c3929424.jpg" alt="The Shanty by the Creek — listing photo 21 of 32" loading="lazy" /><span class="num">21 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="21" aria-label="Enlarge photo 22 of 32 — The Shanty by the Creek"><img src="assets/a-92594175b7f7859152.jpg" alt="The Shanty by the Creek — listing photo 22 of 32" loading="lazy" /><span class="num">22 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="22" aria-label="Enlarge photo 23 of 32 — The Shanty by the Creek"><img src="assets/a-c6e238b8a8ca499700.jpg" alt="The Shanty by the Creek — listing photo 23 of 32" loading="lazy" /><span class="num">23 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="23" aria-label="Enlarge photo 24 of 32 — The Shanty by the Creek"><img src="assets/a-768ccb10f513555996.jpg" alt="The Shanty by the Creek — listing photo 24 of 32" loading="lazy" /><span class="num">24 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="24" aria-label="Enlarge photo 25 of 32 — The Shanty by the Creek"><img src="assets/a-0309e16546fb994324.jpg" alt="The Shanty by the Creek — listing photo 25 of 32" loading="lazy" /><span class="num">25 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="25" aria-label="Enlarge photo 26 of 32 — The Shanty by the Creek"><img src="assets/a-c13ec11f019e851280.jpg" alt="The Shanty by the Creek — listing photo 26 of 32" loading="lazy" /><span class="num">26 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="26" aria-label="Enlarge photo 27 of 32 — The Shanty by the Creek"><img src="assets/a-e98b1d0aab09503472.jpg" alt="The Shanty by the Creek — listing photo 27 of 32" loading="lazy" /><span class="num">27 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="27" aria-label="Enlarge photo 28 of 32 — The Shanty by the Creek"><img src="assets/a-9b902a56ae65589112.jpg" alt="The Shanty by the Creek — listing photo 28 of 32" loading="lazy" /><span class="num">28 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="28" aria-label="Enlarge photo 29 of 32 — The Shanty by the Creek"><img src="assets/a-63804f4074e9795264.jpg" alt="The Shanty by the Creek — listing photo 29 of 32" loading="lazy" /><span class="num">29 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="29" aria-label="Enlarge photo 30 of 32 — The Shanty by the Creek"><img src="assets/a-03ff509f4210580932.jpg" alt="The Shanty by the Creek — listing photo 30 of 32" loading="lazy" /><span class="num">30 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="30" aria-label="Enlarge photo 31 of 32 — The Shanty by the Creek"><img src="assets/a-8124c385477f492112.jpg" alt="The Shanty by the Creek — listing photo 31 of 32" loading="lazy" /><span class="num">31 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="31" aria-label="Enlarge photo 32 of 32 — The Shanty by the Creek"><img src="assets/a-9badab1fad07648944.jpg" alt="The Shanty by the Creek — listing photo 32 of 32" loading="lazy" /><span class="num">32 / 32</span></button>
+      </div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px"><a href="https://www.vrbo.com/3535212" target="_blank" rel="noopener">Vrbo (Shanty)</a> · <a href="https://www.vrbo.com/3535214" target="_blank" rel="noopener">Vrbo (Boathouse)</a></p>
+  </div>
+</section>
+
+<!-- ESTIMATOR -->
+<section id="prices" style="padding-top:0">
+  <div class="wrap">
+    <div class="calc">
+      <h3>What would your stay cost?</h3>
+      <p class="sub">Straight math, no surprises — the same numbers you'd pay booking direct. No platform service fees on top.</p>
+      <div class="calc-grid">
+        <div>
+          <label for="c-cabin">Cabin</label>
+          <select id="c-cabin">
+            <option value="shanty">The Shanty by the Creek</option>
+            <option value="boathouse">The Boathouse by the Creek</option>
+            <option value="both">Both cabins</option>
+          </select>
+        </div>
+        <div>
+          <label for="c-week">Weeknights (Sun–Thu)</label>
+          <input id="c-week" type="number" min="0" max="60" value="2" inputmode="numeric" />
+        </div>
+        <div>
+          <label for="c-wknd">Weekend nights (Fri–Sat)</label>
+          <input id="c-wknd" type="number" min="0" max="60" value="1" inputmode="numeric" />
+        </div>
+        <div>
+          <label for="c-clean">Cleaning</label>
+          <input id="c-clean" value="$50 — one time" disabled aria-label="Cleaning fee is 50 dollars one time" />
+        </div>
+      </div>
+      <div class="petline">
+        <label for="c-pet">How many pets?</label>
+        <select id="c-pet">
+          <option value="0" selected>0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4 or more</option>
+        </select>
+      </div>
+      <div class="calc-out">
+        <div>
+          <div class="break" id="c-break">2 weeknights × $109 + 1 weekend night × $119 + $50 cleaning</div>
+          <div class="note" style="color:#cfe0d0">Estimate only — John or Nicole confirms the final total when you book.</div>
+        </div>
+        <div class="total" id="c-total">$387</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVAILABILITY -->
+<section id="availability">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Live availability calendar</h2>
+      <p>Straight from our booking calendar, for both cabins. Open nights show that night's price; nights marked <b>Booked</b> are taken. Tap an open night for check-in, then tap your check-out night — your total shows right under that cabin's calendar. Page through the next six months, then send a request for the dates you want.</p>
+    </div>
+
+    <p class="cal-status" id="cal-status">Loading the live calendar…</p>
+
+    <div id="cal-main" hidden>
+      <div class="cal-grid">
+        <div class="cal-card">
+          <h3>The Shanty by the Creek</h3>
+          <div class="cal-nav">
+            <button class="cal-navbtn" id="cal-prev-shanty" type="button" aria-label="Previous month — The Shanty by the Creek">‹</button>
+            <div class="cal-month" id="cal-month-shanty" aria-live="polite"></div>
+            <button class="cal-navbtn" id="cal-next-shanty" type="button" aria-label="Next month — The Shanty by the Creek">›</button>
+          </div>
+          <div class="cal-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="cal-days" id="cal-shanty"></div>
+          <div class="cal-pick" id="pick-shanty" aria-live="polite">
+            <p class="pick-hint" id="pick-hint-shanty">Tap an open night to pick your check-in, then tap your check-out night.</p>
+            <p class="pick-msg" id="pick-msg-shanty" hidden></p>
+            <div class="pick-summary" id="pick-summary-shanty" hidden>
+              <p class="pick-line" id="pick-line-shanty"></p>
+              <a class="btn btn-pine pick-book" id="pick-book-shanty" href="#request">Book these dates</a>
+            </div>
+          </div>
+        </div>
+        <div class="cal-card">
+          <h3>The Boathouse by the Creek</h3>
+          <div class="cal-nav">
+            <button class="cal-navbtn" id="cal-prev-boathouse" type="button" aria-label="Previous month — The Boathouse by the Creek">‹</button>
+            <div class="cal-month" id="cal-month-boathouse" aria-live="polite"></div>
+            <button class="cal-navbtn" id="cal-next-boathouse" type="button" aria-label="Next month — The Boathouse by the Creek">›</button>
+          </div>
+          <div class="cal-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="cal-days" id="cal-boathouse"></div>
+          <div class="cal-pick" id="pick-boathouse" aria-live="polite">
+            <p class="pick-hint" id="pick-hint-boathouse">Tap an open night to pick your check-in, then tap your check-out night.</p>
+            <p class="pick-msg" id="pick-msg-boathouse" hidden></p>
+            <div class="pick-summary" id="pick-summary-boathouse" hidden>
+              <p class="pick-line" id="pick-line-boathouse"></p>
+              <a class="btn btn-pine pick-book" id="pick-book-boathouse" href="#request">Book these dates</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">Prices are per night, before the one-time $50 cleaning fee (and $10 per pet if a pet comes along). “Min 2” on a night means a two-night minimum stay starting that night.</p>
+    </div>
+
+    <div class="cal-fallback" id="cal-fallback" hidden>
+      <p>The live calendar couldn't load just now, so for availability and prices please call or text John at <a href="sms:+16159247088"><b>615-924-7088</b></a> — text please, we get a lot of robocalls — and he'll tell you straight away what's open at both cabins.</p>
+    </div>
+
+    <div class="req" id="request">
+      <h3>Request these dates</h3>
+      <p class="sub">Ready to book your dates? Send your request on our booking page — the button joins this page as soon as the booking page is published.</p>
+      <div class="req-actions">
+        <a class="btn btn-ghost" href="sms:+15136020096">Text Nicole — 513-602-0096</a>
+        <a class="btn btn-ghost" href="sms:+16159247088">Text John — 615-924-7088</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BOOK DIRECT -->
+<section id="book" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Book direct — how it works</h2>
+      <p>Follow the steps below to book your stay.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Pick your dates</h3><p>Choose the Shanty, the Boathouse, or both — and the nights you want.</p><p style="margin-top:8px"><a href="#availability">Check the availability calendar</a> to see which nights are open.</p></div>
+      <div class="step"><div class="n">2</div><h3>Book your dates</h3><p><a href="#request" style="font-weight:800;font-size:1.25rem">Click here to book your dates</a> — fill out the request form and we'll confirm it's open and lock in your total.</p><p style="margin-top:8px">Please check the <a href="#availability">availability calendar</a> above to make sure your nights are open.</p></div>
+      <div class="step"><div class="n">3</div><h3>Pay the easy way</h3><ul class="step-list"><li>Zelle</li><li>Venmo</li><li>Cash App</li><li>Chime</li><li>Current</li><li>Google Pay</li><li>Card through Stripe</li></ul><p>Whatever you already use. Details just below.</p></div>
+      <div class="step"><div class="n">4</div><h3>Get the guidebook</h3><p>You'll get the <a href="https://share.google/jUMi7SO4XzPHBfWPm" target="_blank" rel="noopener">Creekside Guidebook</a> and check-in instructions the day before you arrive.</p></div>
+    </div>
+
+    <h3 style="font-size:1.45rem;font-weight:800;margin:34px 0 0;text-align:center">Ways to Pay</h3>
+    <p style="color:var(--ink2);font-weight:700;margin:6px 0 0;text-align:center">Tap a handle to copy it, then paste it in your app.</p>
+    <p style="color:var(--ink2);margin:8px auto 0;max-width:720px;text-align:center">Seven ways to pay John for a direct booking — use whichever you already have. Put your cabin and dates in the note so we can match your payment to your stay.</p>
+    <div class="pay-list">
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Venmo</b><span class="pay-desc">Send to John's Venmo — put your cabin and dates in the note.</span></div><button type="button" class="pay-handle" data-copy="@John-Wolcott-9" aria-label="Copy Venmo handle @John-Wolcott-9">@John-Wolcott-9</button></div>
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Cash App</b><span class="pay-desc">Send to John's Cash App cashtag — same note: cabin + dates.</span></div><button type="button" class="pay-handle" data-copy="$ToddWolcott" aria-label="Copy Cash App handle $ToddWolcott">$ToddWolcott</button></div>
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Zelle</b><span class="pay-desc">Zelle to John's mobile number, enrolled at Old National Bank.</span></div><button type="button" class="pay-handle" data-copy="615-924-7088" aria-label="Copy Zelle number 615-924-7088">615-924-7088</button></div>
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Chime</b><span class="pay-desc">Send to John's Chime — same note: cabin + dates.</span></div><button type="button" class="pay-handle" data-copy="$John-Wolcott-5" aria-label="Copy Chime handle $John-Wolcott-5">$John-Wolcott-5</button></div>
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Google Pay</b><span class="pay-desc">Google Pay to John's cell number — same note: cabin + dates.</span></div><button type="button" class="pay-handle" data-copy="615-924-7088" aria-label="Copy Google Pay number 615-924-7088">615-924-7088</button></div>
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Current</b><span class="pay-desc">Send to John's Current tag — same note: cabin + dates.</span></div><button type="button" class="pay-handle" data-copy="~JohnWolcott4135" aria-label="Copy Current handle ~JohnWolcott4135">~JohnWolcott4135</button></div>
+      <div class="pay-row"><div class="pay-main"><b class="pay-name">Stripe — pay by card</b><span class="pay-desc">Pay by debit or credit card through a secure Stripe payment link that John sends for your exact total.</span></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AREA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="area">
+      <img src="assets/a-490cef3b466d637996.jpg" alt="The Boathouse by the Creek at dusk — its cover photo from Vrbo and Expedia: the glowing deck with string lights reflecting on the creek" />
+      <div class="area-card">
+        <h3>Collinwood, Tennessee</h3>
+        <p style="color:var(--ink2);margin-top:0">A small town in Wayne County, in the hills of southern Middle Tennessee — the kind of place people come to slow down.</p>
+        <ul>
+          <li><b>On the creek</b> — sit on the deck, wade, or just listen to the water</li>
+          <li><b>Near the Natchez Trace Parkway</b> — scenic drives, trails, and history</li>
+          <li><b>Quiet country roads</b> — stars at night, no city noise</li>
+          <li><b>Day-trip range</b> — Florence, Alabama and the Tennessee River country</li>
+          <li><b>Before you arrive</b> — the <a href="https://share.google/jUMi7SO4XzPHBfWPm" target="_blank" rel="noopener">Creekside Guidebook</a> covers where to eat, shop, and explore</li>
+        </ul>
+        <a class="btn btn-primary" href="https://share.google/jUMi7SO4XzPHBfWPm" target="_blank" rel="noopener" style="margin-top:10px">Open the Creekside Guidebook ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap" style="max-width:820px">
+    <div class="sec-head"><h2>Guest questions</h2></div>
+    <details><summary>How do I book?</summary><p>Text please — we get a lot of robocalls. Text <a href="sms:+16159247088">John at 615-924-7088</a> or <a href="sms:+15136020096">Nicole (co-host) at 513-602-0096</a> with the cabin and your dates. One of us confirms availability and your total, you pay by Venmo, Cash App, or Zelle, and your check-in instructions and the Creekside Guidebook arrive the day before check-in.</p></details>
+    <details><summary>Can I bring my dog?</summary><p>Yes — both cabins are pet friendly for a $10 pet fee per pet, per stay. Just mention your pet when you book.</p></details>
+    <details><summary>What are the fees?</summary><p>Just the nightly rate plus a one-time $50 cleaning fee (and $10 per pet if a pet comes along). Booking direct, there's no platform service fee — that's the saving versus booking the same cabins on Vrbo or Expedia.</p></details>
+    <details><summary>Can I rent both cabins together?</summary><p>Yes — the Shanty and the Boathouse sit on the same creek, so groups often take both. Text John or Nicole and we'll put a combined quote together.</p></details>
+    <details><summary>Where exactly are the cabins?</summary><p>In Collinwood, Tennessee (Wayne County), on a creek off Double Branch Road. The exact address and directions come with your check-in instructions after booking.</p></details>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="wrap cta-in" style="padding-top:36px;padding-bottom:36px">
+    <div>
+      <h2>Ready to sit by the creek?</h2>
+      <p>Text John or Nicole with your dates — text please, we get a lot of robocalls — and we'll tell you straight away what's open at the Shanty and the Boathouse.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center">
+      <a class="btn btn-primary" href="sms:+15136020096">💬 Text Nicole — 513-602-0096</a>
+      <a class="btn btn-primary" href="sms:+16159247088">💬 Text John — 615-924-7088</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink)">Creekside Rentals</b> — BookCreekside.com · The Shanty by the Creek · The Boathouse by the Creek · Collinwood, TN 38450<br>
+    Book direct — text please (robocalls!): <a href="sms:+16159247088">John 615-924-7088</a> · <a href="sms:+15136020096">Nicole (co-host) 513-602-0096</a> · Venmo @John-Wolcott-9 · Cash App $ToddWolcott · Zelle 615-924-7088<br>
+    <a href="https://share.google/jUMi7SO4XzPHBfWPm" target="_blank" rel="noopener">Creekside Guidebook ↗</a> · Also on Vrbo &amp; Expedia<br>
+    <span>Draft preview built Dec 31, 2026, 10:36 PM — rates and details to be confirmed with John before going live.</span></p>
+  </div>
+</footer>
+
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-top">
+    <div><span class="lb-title" id="lb-title">Photo</span> &nbsp;<span class="lb-count" id="lb-count"></span></div>
+    <button class="lb-close" id="lb-close" type="button" aria-label="Close photo viewer">✕</button>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-nav" id="lb-prev" type="button" aria-label="Previous photo">‹</button>
+    <img id="lb-img" alt="" />
+    <button class="lb-nav" id="lb-next" type="button" aria-label="Next photo">›</button>
+  </div>
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<script>
+(function(){
+  // Price estimator
+  var rates = { shanty:{week:109, wknd:119, name:"The Shanty"}, boathouse:{week:99, wknd:129, name:"The Boathouse"} };
+  var cabinEl=document.getElementById('c-cabin'), weekEl=document.getElementById('c-week'),
+      wkndEl=document.getElementById('c-wknd'), petEl=document.getElementById('c-pet'),
+      cleanEl=document.getElementById('c-clean'),
+      totalEl=document.getElementById('c-total'), breakEl=document.getElementById('c-break');
+  function num(el){ var v=parseInt(el.value,10); if(isNaN(v)||v<0)v=0; if(v>60)v=60; return v; }
+  function calc(){
+    var both=cabinEl.value==='both';
+    var wRate, eRate, cleanFee;
+    if(both){
+      // Both cabins: each night costs the two cabins' rates added together,
+      // and the cleaning fee is the two $50 cleanings together.
+      wRate=rates.shanty.week+rates.boathouse.week;
+      eRate=rates.shanty.wknd+rates.boathouse.wknd;
+      cleanFee=100;
+    } else {
+      var r=rates[cabinEl.value];
+      wRate=r.week; eRate=r.wknd; cleanFee=50;
+    }
+    var w=num(weekEl), e=num(wkndEl), pets=parseInt(petEl.value,10);
+    if(isNaN(pets)||pets<0)pets=0;
+    var pet=pets*10;
+    var total=w*wRate + e*eRate + cleanFee + pet;
+    cleanEl.value="$"+cleanFee+" — one time";
+    cleanEl.setAttribute('aria-label',"Cleaning fee is "+cleanFee+" dollars one time");
+    var parts=[];
+    if(w>0) parts.push(w+" weeknight"+(w===1?"":"s")+" × $"+wRate+(both ? " ($"+rates.shanty.week+" Shanty + $"+rates.boathouse.week+" Boathouse)" : ""));
+    if(e>0) parts.push(e+" weekend night"+(e===1?"":"s")+" × $"+eRate+(both ? " ($"+rates.shanty.wknd+" Shanty + $"+rates.boathouse.wknd+" Boathouse)" : ""));
+    parts.push("$"+cleanFee+" cleaning");
+    if(pet) parts.push("$"+pet+" pet fee — "+pets+" pet"+(pets===1?"":"s")+" × $10");
+    breakEl.textContent = (w+e===0) ? "Add some nights to see your total — cleaning is $"+cleanFee+" one time." : parts.join(" + ");
+    totalEl.textContent = "$"+total.toLocaleString();
+  }
+  [cabinEl,weekEl,wkndEl,petEl].forEach(function(el){ el.addEventListener('input',calc); el.addEventListener('change',calc); });
+  calc();
+
+  // Photo lightbox
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lb-img'),
+      lbTitle=document.getElementById('lb-title'), lbCount=document.getElementById('lb-count'), lbCap=document.getElementById('lb-cap');
+  var lbGroups={}, lbGroup=null, lbIdx=0, lastFocus=null;
+  document.querySelectorAll('.g-item').forEach(function(b){
+    var g=b.getAttribute('data-group');
+    if(!lbGroups[g]) lbGroups[g]=[];
+    lbGroups[g].push(b.querySelector('img'));
+  });
+  var cabinNames={shanty:'The Shanty by the Creek', boathouse:'The Boathouse by the Creek'};
+  function lbShow(){
+    var arr=lbGroups[lbGroup], img=arr[lbIdx];
+    lbImg.src=img.src; lbImg.alt=img.alt;
+    lbTitle.textContent=cabinNames[lbGroup]||'Photo';
+    lbCount.textContent=(lbIdx+1)+' of '+arr.length;
+    lbCap.textContent=img.alt+(lbIdx===0?' — this is the cover photo on Vrbo and Expedia.':'');
+  }
+  function lbOpen(g,i){ lbGroup=g; lbIdx=i; lastFocus=document.activeElement; lb.classList.add('open'); document.body.style.overflow='hidden'; lbShow(); document.getElementById('lb-close').focus(); }
+  function lbCloseFn(){ lb.classList.remove('open'); document.body.style.overflow=''; lbImg.removeAttribute('src'); if(lastFocus) lastFocus.focus(); }
+  function lbStep(d){ var arr=lbGroups[lbGroup]; lbIdx=(lbIdx+d+arr.length)%arr.length; lbShow(); }
+  document.querySelectorAll('.g-item').forEach(function(b){
+    b.addEventListener('click',function(){ lbOpen(b.getAttribute('data-group'), parseInt(b.getAttribute('data-idx'),10)); });
+  });
+  document.getElementById('lb-close').addEventListener('click',lbCloseFn);
+  document.getElementById('lb-prev').addEventListener('click',function(){lbStep(-1)});
+  document.getElementById('lb-next').addEventListener('click',function(){lbStep(1)});
+  lb.addEventListener('click',function(e){ if(e.target===lb) lbCloseFn(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') lbCloseFn();
+    if(e.key==='ArrowLeft') lbStep(-1);
+    if(e.key==='ArrowRight') lbStep(1);
+  });
+
+  // Photo drop-downs — both grids start closed; each button opens/closes its own cabin's grid
+  function setPhotoPanel(btn, open){
+    var panel=document.getElementById(btn.getAttribute('aria-controls'));
+    if(!panel) return;
+    panel.hidden=!open;
+    btn.setAttribute('aria-expanded', open?'true':'false');
+  }
+  document.querySelectorAll('.photo-toggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      setPhotoPanel(btn, btn.getAttribute('aria-expanded')!=='true');
+    });
+  });
+  // The cabin cards' "See all photos" links point at a gallery — unfold it when one is followed
+  function openGalleryFromHash(){
+    var h=window.location.hash;
+    if(h==='#photos-shanty' || h==='#photos-boathouse'){
+      var wrap=document.querySelector(h);
+      if(wrap){ var b=wrap.querySelector('.photo-toggle'); if(b) setPhotoPanel(b,true); }
+    }
+  }
+  window.addEventListener('hashchange',openGalleryFromHash);
+  openGalleryFromHash();
+
+  // Ways to Pay — tap a handle to copy it; the chip turns green and reads
+  // "Copied" for a full two seconds before switching back to the handle
+  function copyText(t){
+    function fallback(){
+      return new Promise(function(res,rej){
+        var ta=document.createElement('textarea');
+        ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ if(document.execCommand('copy')) res(); else rej(new Error('copy failed')); }
+        catch(err){ rej(err); }
+        document.body.removeChild(ta);
+      });
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(t).catch(function(){ return fallback(); });
+    }
+    return fallback();
+  }
+  document.querySelectorAll('.pay-handle[data-copy]').forEach(function(btn){
+    var original=btn.textContent, timer=null;
+    btn.addEventListener('click',function(){
+      copyText(btn.getAttribute('data-copy')).then(function(){
+        btn.textContent='Copied'; btn.classList.add('copied');
+        if(timer) clearTimeout(timer);
+        timer=setTimeout(function(){ btn.textContent=original; btn.classList.remove('copied'); },2000);
+      }).catch(function(){});
+    });
+  });
+
+  // Live availability calendars (feed synced from Hospitable)
+  var FEED_URLS=['https://calendar.bookcreekside.com/availability.json','https://cdn.jsdelivr.net/gh/Toddwolcott/creekside-calendar@main/availability.json','https://raw.githubusercontent.com/Toddwolcott/creekside-calendar/main/availability.json'];
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var MONTHS_S=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var WDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function dstr(y,m,d){ return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'); }
+  function parseD(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+  function fmtLong(s){ var dt=parseD(s); return WDAYS[dt.getDay()]+', '+MONTHS_S[dt.getMonth()]+' '+dt.getDate()+', '+dt.getFullYear(); }
+  function fmtPrice(p){ var n=Number(p); if(isNaN(n)) return ''; return '$'+(n%1===0 ? String(n) : n.toFixed(2)); }
+  var calStatus=document.getElementById('cal-status'), calMain=document.getElementById('cal-main'),
+      calFallback=document.getElementById('cal-fallback');
+  var calMonthEls={}, calPrevs={}, calNexts={};
+  ['shanty','boathouse'].forEach(function(k){
+    calMonthEls[k]=document.getElementById('cal-month-'+k);
+    calPrevs[k]=document.getElementById('cal-prev-'+k);
+    calNexts[k]=document.getElementById('cal-next-'+k);
+  });
+  var nowD=new Date(), baseY=nowD.getFullYear(), baseM=nowD.getMonth();
+  var todayStr=dstr(baseY, baseM, nowD.getDate());
+  var dayMaps={}, monthOffsets={shanty:0, boathouse:0};
+  var cabinFullNames={shanty:'The Shanty by the Creek', boathouse:'The Boathouse by the Creek'};
+  var selections={shanty:{start:null,end:null}, boathouse:{start:null,end:null}};
+  function isOpenNight(key,s){ var dy=dayMaps[key]?dayMaps[key][s]:null; return !!(dy && dy.available && s>=todayStr); }
+  function nightsBetween(a,b){ return Math.round((parseD(b)-parseD(a))/86400000); }
+  function showPickMsg(key,txt){
+    var msg=document.getElementById('pick-msg-'+key);
+    if(!msg) return;
+    if(txt){ msg.textContent=txt; msg.hidden=false; } else { msg.textContent=''; msg.hidden=true; }
+  }
+  function updatePickUI(key){
+    var sel=selections[key];
+    var hint=document.getElementById('pick-hint-'+key),
+        summary=document.getElementById('pick-summary-'+key),
+        line=document.getElementById('pick-line-'+key);
+    if(!hint||!summary||!line) return;
+    if(sel.start && sel.end){
+      var n=nightsBetween(sel.start, sel.end), sum=0, cur=sel.start, guard=0;
+      while(cur<sel.end && guard<400){ var dy=dayMaps[key]?dayMaps[key][cur]:null; var p=dy?Number(dy.price):NaN; if(!isNaN(p)) sum+=p; var nd=parseD(cur); nd.setDate(nd.getDate()+1); cur=dstr(nd.getFullYear(), nd.getMonth(), nd.getDate()); guard++; }
+      var total=sum+50;
+      hint.hidden=true;
+      line.innerHTML='';
+      var strong=document.createElement('b'); strong.textContent=cabinFullNames[key]; line.appendChild(strong);
+      line.appendChild(document.createTextNode(' — '+fmtLong(sel.start)+' to '+fmtLong(sel.end)+' · '+n+' night'+(n===1?'':'s')+' · '));
+      var tot=document.createElement('span'); tot.className='pick-total'; tot.textContent=fmtPrice(total); line.appendChild(tot);
+      line.appendChild(document.createTextNode(' total ('+fmtPrice(sum)+' for the nights + $50 cleaning)'));
+      summary.hidden=false;
+    } else if(sel.start){
+      hint.hidden=false;
+      hint.textContent=cabinFullNames[key]+' — check-in '+fmtLong(sel.start)+'. Now tap your check-out night.';
+      summary.hidden=true;
+    } else {
+      hint.hidden=false;
+      hint.textContent='Tap an open night to pick your check-in, then tap your check-out night.';
+      summary.hidden=true;
+    }
+  }
+  function handleDayTap(key,s){
+    if(!isOpenNight(key,s)) return;
+    var sel=selections[key];
+    showPickMsg(key,'');
+    // A complete range is showing: any new tap clears it and restarts the pick here.
+    if(sel.start && sel.end){ sel.start=s; sel.end=null; updatePickUI(key); renderCabin(key); return; }
+    if(!sel.start){ sel.start=s; sel.end=null; updatePickUI(key); renderCabin(key); return; }
+    // One tap in so far
+    if(s===sel.start){ sel.start=null; sel.end=null; updatePickUI(key); renderCabin(key); return; }
+    if(s<sel.start){ sel.start=s; sel.end=null; updatePickUI(key); renderCabin(key); return; }
+    // s is after start: check every night stayed (start up to, not including, check-out) is open
+    var cur=sel.start, blocked=false, guard=0;
+    while(cur<s && guard<400){ if(!isOpenNight(key,cur)){ blocked=true; break; } var nd=parseD(cur); nd.setDate(nd.getDate()+1); cur=dstr(nd.getFullYear(), nd.getMonth(), nd.getDate()); guard++; }
+    if(blocked){
+      sel.start=null; sel.end=null;
+      showPickMsg(key,'Those dates cross a booked night — please pick dates that are all open.');
+      updatePickUI(key); renderCabin(key);
+      // updatePickUI does not touch the message, but re-show it after render for safety
+      showPickMsg(key,'Those dates cross a booked night — please pick dates that are all open.');
+      return;
+    }
+    sel.end=s; updatePickUI(key); renderCabin(key);
+  }
+  function renderCabin(key){
+    var offset=monthOffsets[key]||0;
+    var t=new Date(baseY, baseM+offset, 1), y=t.getFullYear(), m=t.getMonth();
+    if(calMonthEls[key]) calMonthEls[key].textContent=MONTHS[m]+' '+y;
+    if(calPrevs[key]) calPrevs[key].disabled = offset<=0;
+    if(calNexts[key]) calNexts[key].disabled = offset>=5;
+    (function(key){
+      var box=document.getElementById('cal-'+key); if(!box) return;
+      box.innerHTML='';
+      var startDay=new Date(y,m,1).getDay(), dim=new Date(y,m+1,0).getDate(), i, d;
+      for(i=0;i<startDay;i++){ var b=document.createElement('div'); b.className='day blank'; b.setAttribute('aria-hidden','true'); box.appendChild(b); }
+      for(d=1; d<=dim; d++){
+        var s=dstr(y,m,d), cell=document.createElement('div'), day=dayMaps[key]?dayMaps[key][s]:null;
+        cell.className='day';
+        var num=document.createElement('span'); num.className='dnum'; num.textContent=d; cell.appendChild(num);
+        if(s===todayStr) cell.classList.add('today');
+        if(s<todayStr){ cell.classList.add('past'); }
+        else if(day){
+          if(day.available){
+            cell.classList.add('open','selectable');
+            cell.setAttribute('data-date',s);
+            cell.setAttribute('data-cabin',key);
+            cell.setAttribute('role','button');
+            cell.setAttribute('tabindex','0');
+            var sel=selections[key];
+            var isStart=!!(sel.start && s===sel.start);
+            var isEnd=!!(sel.end && s===sel.end);
+            if(isStart) cell.classList.add('sel-start');
+            if(isEnd) cell.classList.add('sel-end');
+            if(sel.start && sel.end && s>sel.start && s<sel.end) cell.classList.add('in-range');
+            var pr=document.createElement('span'); pr.className='dprice'; pr.textContent=fmtPrice(day.price); cell.appendChild(pr);
+            if(day.min_stay && +day.min_stay>1){ var ms=document.createElement('span'); ms.className='dmin'; ms.textContent='Min '+day.min_stay+' nights'; cell.appendChild(ms); }
+            var selNote='';
+            if(isStart){ var tagA=document.createElement('span'); tagA.className='dtag dtag-arrive'; tagA.textContent='Arriving on this day'; cell.appendChild(tagA); selNote=' Arriving on this day.'; }
+            if(isEnd){ var tagL=document.createElement('span'); tagL.className='dtag dtag-leave'; tagL.textContent='Leaving on this day'; cell.appendChild(tagL); selNote=' Leaving on this day.'; }
+            cell.title=fmtLong(s)+' — open, '+fmtPrice(day.price)+' per night.'+selNote+' Tap to pick this night.';
+            cell.setAttribute('aria-label', fmtLong(s)+' — open, '+fmtPrice(day.price)+' per night.'+selNote+' Tap to pick this night.');
+          } else {
+            cell.classList.add('booked');
+            var bk=document.createElement('span'); bk.className='dbooked'; bk.textContent='Booked'; cell.appendChild(bk);
+            cell.title=fmtLong(s)+' — booked, not available';
+            cell.setAttribute('aria-label', fmtLong(s)+' — booked, not available');
+          }
+        }
+        box.appendChild(cell);
+      }
+    })(key);
+  }
+  function renderMonth(){ ['shanty','boathouse'].forEach(function(k){ renderCabin(k); }); }
+  ['shanty','boathouse'].forEach(function(key){
+    if(calPrevs[key]) calPrevs[key].addEventListener('click',function(){ if(monthOffsets[key]>0){ monthOffsets[key]--; renderCabin(key); } });
+    if(calNexts[key]) calNexts[key].addEventListener('click',function(){ if(monthOffsets[key]<5){ monthOffsets[key]++; renderCabin(key); } });
+  });
+  ['shanty','boathouse'].forEach(function(key){
+    var box=document.getElementById('cal-'+key);
+    if(!box) return;
+    box.addEventListener('click',function(e){
+      var cell=e.target.closest ? e.target.closest('.day.selectable') : null;
+      if(!cell || !box.contains(cell)) return;
+      var s=cell.getAttribute('data-date'); if(s) handleDayTap(key,s);
+    });
+    box.addEventListener('keydown',function(e){
+      if(e.key!=='Enter' && e.key!==' ' && e.key!=='Spacebar') return;
+      var cell=e.target.closest ? e.target.closest('.day.selectable') : null;
+      if(!cell) return;
+      e.preventDefault();
+      var s=cell.getAttribute('data-date'); if(s) handleDayTap(key,s);
+    });
+  });
+  // Nightly rates from the same feed: each cabin's weeknight/weekend rate is the
+  // price most nights carry in the feed over the next month (the rates a guest
+  // booking now would pay; they roll forward on their own as the calendar moves).
+  // If a cabin has no nights of one kind in that month, the whole feed window is
+  // used for that kind. The hero figure is the lowest open-night price across both
+  // cabins. If the feed fails, the typed numbers stay.
+  function applyFeedRates(){
+    var heroMin=null;
+    var endD=new Date(baseY, baseM, nowD.getDate()+30), nearEnd=dstr(endD.getFullYear(), endD.getMonth(), endD.getDate());
+    ['shanty','boathouse'].forEach(function(key){
+      var near={week:{},wknd:{}}, nearFirst={week:{},wknd:{}},
+          full={week:{},wknd:{}}, fullFirst={week:{},wknd:{}};
+      var map=dayMaps[key]||{};
+      Object.keys(map).sort().forEach(function(s){
+        if(s<todayStr) return;
+        var dy=map[s]; if(!dy) return;
+        var p=Number(dy.price); if(isNaN(p)||p<=0) return;
+        if(dy.available && (heroMin===null||p<heroMin)) heroMin=p;
+        var dow=parseD(s).getDay(), bucket=(dow===5||dow===6)?'wknd':'week';
+        full[bucket][p]=(full[bucket][p]||0)+1;
+        if(!(p in fullFirst[bucket])) fullFirst[bucket][p]=s;
+        if(s<=nearEnd){
+          near[bucket][p]=(near[bucket][p]||0)+1;
+          if(!(p in nearFirst[bucket])) nearFirst[bucket][p]=s;
+        }
+      });
+      function pick(counts, firstSeen){
+        var best=null, bestCount=-1, bestDate='';
+        Object.keys(counts).forEach(function(p){
+          var c=counts[p], fd=firstSeen[p];
+          if(c>bestCount||(c===bestCount&&fd<bestDate)){ best=+p; bestCount=c; bestDate=fd; }
+        });
+        return best;
+      }
+      function rateFor(bucket){
+        var v=pick(near[bucket], nearFirst[bucket]);
+        return v!==null ? v : pick(full[bucket], fullFirst[bucket]);
+      }
+      var w=rateFor('week'), e=rateFor('wknd');
+      if(w!==null){ rates[key].week=w; var elW=document.getElementById('rate-'+key+'-week'); if(elW) elW.textContent=fmtPrice(w)+' / night'; }
+      if(e!==null){ rates[key].wknd=e; var elE=document.getElementById('rate-'+key+'-wknd'); if(elE) elE.textContent=fmtPrice(e)+' / night'; }
+    });
+    if(heroMin!==null){ var h=document.getElementById('hero-from'); if(h) h.textContent='💲 From '+fmtPrice(heroMin)+' / night'; }
+    calc();
+  }
+  function fetchFeed(i){ return fetch(FEED_URLS[i]).then(function(r){ if(!r.ok) throw new Error('feed '+r.status); return r.json(); }).catch(function(err){ if(i+1<FEED_URLS.length) return fetchFeed(i+1); throw err; }); }
+  fetchFeed(0)
+    .then(function(data){
+      if(!data || !data.cabins) throw new Error('feed shape');
+      ['shanty','boathouse'].forEach(function(key){
+        dayMaps[key]={};
+        var c=data.cabins[key];
+        if(c && c.days){ c.days.forEach(function(dy){ dayMaps[key][dy.date]=dy; }); }
+      });
+      calStatus.textContent = data.updated ? ('Calendar updated '+fmtLong(data.updated)+' — prices and availability are live.') : '';
+      applyFeedRates();
+      calMain.hidden=false;
+      renderMonth();
+    })
+    .catch(function(){
+      calStatus.hidden=true;
+      calFallback.hidden=false;
+    });
+})();
+</script>
+</body>
+</html>
