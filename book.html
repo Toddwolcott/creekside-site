@@ -495,7 +495,7 @@
         monthOffset=(cd.getFullYear()-baseY)*12+(cd.getMonth()-baseM);
         if(monthOffset<0) monthOffset=0; if(monthOffset>5) monthOffset=5;
         renderCal(); updateHint();
-        var landOnTotal=function(){ var y=pickHint.getBoundingClientRect().top+window.scrollY-14; window.scrollTo({top:y, behavior:'instant'}); };
+        var landOnTotal=function(){ var y=pickHint.getBoundingClientRect().top+window.scrollY-78; window.scrollTo({top:y, behavior:'instant'}); };
         setTimeout(landOnTotal, 60); setTimeout(landOnTotal, 600);
         if(document.readyState==='complete'){ setTimeout(landOnTotal, 300); } else { window.addEventListener('load', function(){ setTimeout(landOnTotal, 300); }); }
       } else {
