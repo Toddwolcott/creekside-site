@@ -132,7 +132,6 @@
   .stripepop .popcard{background:var(--card);color:var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;max-width:340px;width:100%;text-align:center}
   .stripepop p{font-size:1.05rem;font-weight:700;margin:0 0 16px}
 </style>
-<script>try{if(window.localStorage&&localStorage.getItem('creekside-gate-code')==='9988'){document.documentElement.classList.add('gate-unlocked');}}catch(e){}</script>
 
 <style>
   .gp-head{padding:34px 0 6px;text-align:center}
@@ -160,43 +159,6 @@
 <body>
 
 
-<div id="creekside-gate" role="dialog" aria-modal="true" aria-label="Creekside Rentals">
-  <div class="gate-card">
-    <div class="gate-mark" aria-hidden="true">⌂</div>
-    <div class="gate-name">Creekside Rentals</div>
-    <p class="gate-line">Enter the code to come in</p>
-    <form class="gate-form" id="gate-form" novalidate>
-      <label for="gate-code" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Code</label>
-      <input class="gate-input" id="gate-code" name="gate-code" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code" />
-      <p class="gate-error" id="gate-error" hidden>That code didn't work — try again</p>
-      <button class="gate-btn" type="submit">Enter</button>
-    </form>
-  </div>
-</div>
-<script>
-(function(){
-  var gate=document.getElementById('creekside-gate');
-  if(!gate) return;
-  if(document.documentElement.classList.contains('gate-unlocked')){ gate.remove(); return; }
-  var form=document.getElementById('gate-form');
-  var input=document.getElementById('gate-code');
-  var err=document.getElementById('gate-error');
-  if(input){ try{ input.focus(); }catch(e){} }
-  form.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var val=(input.value||'').trim();
-    if(val==='9988'){
-      try{ localStorage.setItem('creekside-gate-code','9988'); }catch(e){}
-      document.documentElement.classList.add('gate-unlocked');
-      gate.remove();
-    }else{
-      err.hidden=false;
-      input.value='';
-      try{ input.focus(); }catch(e){}
-    }
-  });
-})();
-</script>
 
 
 <header class="nav">

@@ -272,42 +272,10 @@
     .nav-break{display:block}
     .hero-in{padding:48px 20px 42px}
   }
-  /* Password gate — covers everything from first paint until the code is entered */
-  #creekside-gate{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px 20px;overflow:auto}
-  html.gate-unlocked #creekside-gate{display:none}
-  html:not(.gate-unlocked) body{overflow:hidden}
-  .gate-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);max-width:380px;width:100%;padding:34px 28px 30px;text-align:center}
-  .gate-mark{width:52px;height:52px;border-radius:14px;background:var(--pine);color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
-  @media (prefers-color-scheme: dark){ .gate-mark{color:#122016} }
-  .gate-name{font-family:"Bitter",Georgia,serif;font-weight:800;font-size:1.45rem;line-height:1.15;color:var(--ink)}
-  .gate-line{color:var(--ink2);font-size:1.02rem;margin:10px 0 20px}
-  .gate-form{display:flex;flex-direction:column;gap:12px}
-  .gate-input{width:100%;height:52px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1.1rem;text-align:center;letter-spacing:.08em}
-  .gate-input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-  .gate-btn{background:var(--pine);color:#fff;border:1px solid transparent;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;font-size:1rem;min-height:50px;cursor:pointer;width:100%}
-  @media (prefers-color-scheme: dark){ .gate-btn{color:#122016} }
-  .gate-error{margin:2px 0 0;color:#8a2a12;font-weight:700;font-size:.95rem}
-  @media (prefers-color-scheme: dark){ .gate-error{color:#f0bc66} }
 </style>
-
   <style data-hatch-cvm-bundle></style>
 </head>
 <body>
-
-<div id="creekside-gate" role="dialog" aria-modal="true" aria-label="Creekside Rentals">
-  <div class="gate-card">
-    <div class="gate-mark" aria-hidden="true">⌂</div>
-    <div class="gate-name">Creekside Rentals</div>
-    <p class="gate-line">Enter the code to come in</p>
-    <form class="gate-form" id="gate-form" novalidate>
-      <label for="gate-code" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Code</label>
-      <input class="gate-input" id="gate-code" name="gate-code" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code" />
-      <p class="gate-error" id="gate-error" hidden>That code didn't work — try again</p>
-      <button class="gate-btn" type="submit">Enter</button>
-    </form>
-  </div>
-</div>
-
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -2369,46 +2337,6 @@ ${v}`;
   })();
 })();
 
-;
-try {
-  if (window.localStorage && localStorage.getItem('creekside-gate-code') === '9988') {
-    document.documentElement.classList.add('gate-unlocked');
-  }
-} catch (e) {}
-;
-(function () {
-  var gate = document.getElementById('creekside-gate');
-  if (!gate) return;
-  if (document.documentElement.classList.contains('gate-unlocked')) {
-    gate.remove();
-    return;
-  }
-  var form = document.getElementById('gate-form');
-  var input = document.getElementById('gate-code');
-  var err = document.getElementById('gate-error');
-  if (input) {
-    try {
-      input.focus();
-    } catch (e) {}
-  }
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var val = (input.value || '').trim();
-    if (val === '9988') {
-      try {
-        localStorage.setItem('creekside-gate-code', '9988');
-      } catch (e) {}
-      document.documentElement.classList.add('gate-unlocked');
-      gate.remove();
-    } else {
-      err.hidden = false;
-      input.value = '';
-      try {
-        input.focus();
-      } catch (e) {}
-    }
-  });
-})();
 ;
 (function () {
   var rates = {
