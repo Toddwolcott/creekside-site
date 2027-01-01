@@ -101,7 +101,7 @@
   @media(max-width:560px){.day .dtag{font-size:.54rem;padding:2px 1px;line-height:1.1}}
   .pick-msg{margin:14px 0 0;color:#8a2a12;background:color-mix(in srgb, var(--amber) 18%, var(--card));border:1px solid var(--amber);border-radius:10px;padding:9px 12px;font-weight:700;font-size:.94rem;text-align:center}
   @media (prefers-color-scheme: dark){ .pick-msg{color:#f0bc66} }
-  .pick-hint{margin:14px 0 0;color:var(--muted);font-size:.92rem;font-weight:600;text-align:center}
+  .pick-hint{margin:14px 0 0;color:var(--muted);font-size:.92rem;font-weight:600;text-align:center;scroll-margin-top:84px}
   /* Total panel */
   .totalpanel{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
   .totalpanel .tline{display:flex;justify-content:space-between;gap:12px;font-size:.98rem;padding:2px 0}
@@ -488,6 +488,7 @@
         monthOffset=(cd.getFullYear()-baseY)*12+(cd.getMonth()-baseM);
         if(monthOffset<0) monthOffset=0; if(monthOffset>5) monthOffset=5;
         renderCal(); updateHint();
+        setTimeout(function(){ pickHint.scrollIntoView({block:'start'}); window.scrollBy(0,70); }, 60);
       } else {
         selStart=null; selEnd=null; renderCal(); updateHint();
         showMsg('Those nights are no longer open — please pick fresh dates.');
