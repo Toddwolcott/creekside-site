@@ -49,7 +49,7 @@
   .brand{font-family:"Bitter",serif;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center}
   .brand span.dot{width:34px;height:34px;border-radius:10px;background:var(--pine);color:#fff;display:grid;place-items:center;font-size:18px}
   @media (prefers-color-scheme: dark){ .brand span.dot{background:var(--pine);color:#122016} }
-  .backlink{font-weight:700;color:var(--ink2);text-decoration:none;font-size:.95rem}
+  .backlink{font-weight:700;color:var(--ink2);text-decoration:none;font-size:1.15rem;padding:8px 4px}
   .backlink:hover{color:var(--ink)}
   .refreshbtn{background:none;border:none;color:var(--ink2);font-size:1.25rem;cursor:pointer;padding:8px;line-height:1}
   /* Title */
@@ -495,9 +495,9 @@
         monthOffset=(cd.getFullYear()-baseY)*12+(cd.getMonth()-baseM);
         if(monthOffset<0) monthOffset=0; if(monthOffset>5) monthOffset=5;
         renderCal(); updateHint();
-        var landOnTotal=function(){ pickHint.scrollIntoView({block:'start'}); window.scrollBy(0,70); };
-        setTimeout(landOnTotal, 60); setTimeout(landOnTotal, 500); setTimeout(landOnTotal, 1200);
-        if(document.readyState==='complete'){ setTimeout(landOnTotal, 250); } else { window.addEventListener('load', function(){ setTimeout(landOnTotal, 250); }); }
+        var landOnTotal=function(){ var y=pickHint.getBoundingClientRect().top+window.scrollY-14; window.scrollTo({top:y, behavior:'instant'}); };
+        setTimeout(landOnTotal, 60); setTimeout(landOnTotal, 600);
+        if(document.readyState==='complete'){ setTimeout(landOnTotal, 300); } else { window.addEventListener('load', function(){ setTimeout(landOnTotal, 300); }); }
       } else {
         selStart=null; selEnd=null; renderCal(); updateHint();
         showMsg('Those nights are no longer open — please pick fresh dates.');
