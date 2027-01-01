@@ -1,0 +1,8 @@
+{
+  "schema_version": "hatch.probe_ui_session.v1",
+  "socket": "/home/hatch/workspace/ts-spaces/creekside-rentals/.harness/probe-ui/sock",
+  "slug": "creekside-rentals",
+  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-80155c0a-11bb-4980-82ca-6ff865db8852/",
+  "audit_session_id": "09d21df6-997f-437f-96be-0e2c6bed21ff",
+  "pid": 3700
+}

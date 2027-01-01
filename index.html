@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" type="image/svg+xml" href="assets/a-af94e1b22a201036.svg" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <title>Creekside Rentals — The Shanty & The Boathouse by the Creek · Collinwood, TN</title>
 <meta name="description" content="Two creekside vacation rentals in Collinwood, Tennessee — The Shanty by the Creek and The Boathouse by the Creek. Book direct and save the platform fees." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -271,9 +271,64 @@
     .nav-break{display:block}
     .hero-in{padding:48px 20px 42px}
   }
+  /* Password gate — covers everything from first paint until the code is entered */
+  #creekside-gate{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px 20px;overflow:auto}
+  html.gate-unlocked #creekside-gate{display:none}
+  html:not(.gate-unlocked) body{overflow:hidden}
+  .gate-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);max-width:380px;width:100%;padding:34px 28px 30px;text-align:center}
+  .gate-mark{width:52px;height:52px;border-radius:14px;background:var(--pine);color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
+  @media (prefers-color-scheme: dark){ .gate-mark{color:#122016} }
+  .gate-name{font-family:"Bitter",Georgia,serif;font-weight:800;font-size:1.45rem;line-height:1.15;color:var(--ink)}
+  .gate-line{color:var(--ink2);font-size:1.02rem;margin:10px 0 20px}
+  .gate-form{display:flex;flex-direction:column;gap:12px}
+  .gate-input{width:100%;height:52px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1.1rem;text-align:center;letter-spacing:.08em}
+  .gate-input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .gate-btn{background:var(--pine);color:#fff;border:1px solid transparent;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;font-size:1rem;min-height:50px;cursor:pointer;width:100%}
+  @media (prefers-color-scheme: dark){ .gate-btn{color:#122016} }
+  .gate-error{margin:2px 0 0;color:#8a2a12;font-weight:700;font-size:.95rem}
+  @media (prefers-color-scheme: dark){ .gate-error{color:#f0bc66} }
 </style>
+<script>try{if(window.localStorage&&localStorage.getItem('creekside-gate-code')==='9988'){document.documentElement.classList.add('gate-unlocked');}}catch(e){}</script>
 </head>
 <body>
+
+<div id="creekside-gate" role="dialog" aria-modal="true" aria-label="Creekside Rentals">
+  <div class="gate-card">
+    <div class="gate-mark" aria-hidden="true">⌂</div>
+    <div class="gate-name">Creekside Rentals</div>
+    <p class="gate-line">Enter the code to come in</p>
+    <form class="gate-form" id="gate-form" novalidate>
+      <label for="gate-code" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Code</label>
+      <input class="gate-input" id="gate-code" name="gate-code" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code" />
+      <p class="gate-error" id="gate-error" hidden>That code didn't work — try again</p>
+      <button class="gate-btn" type="submit">Enter</button>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var gate=document.getElementById('creekside-gate');
+  if(!gate) return;
+  if(document.documentElement.classList.contains('gate-unlocked')){ gate.remove(); return; }
+  var form=document.getElementById('gate-form');
+  var input=document.getElementById('gate-code');
+  var err=document.getElementById('gate-error');
+  if(input){ try{ input.focus(); }catch(e){} }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var val=(input.value||'').trim();
+    if(val==='9988'){
+      try{ localStorage.setItem('creekside-gate-code','9988'); }catch(e){}
+      document.documentElement.classList.add('gate-unlocked');
+      gate.remove();
+    }else{
+      err.hidden=false;
+      input.value='';
+      try{ input.focus(); }catch(e){}
+    }
+  });
+})();
+</script>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -292,7 +347,7 @@
 </header>
 
 <div class="hero" id="top">
-  <img class="bg" src="assets/a-490cef3b466d637996.jpg" alt="The Boathouse by the Creek at dusk — the real cover photo from its Vrbo and Expedia listings, string lights reflecting on the creek beside the glowing deck" />
+  <img class="bg" src="assets/boathouse/boathouse-01.jpg" alt="The Boathouse by the Creek at dusk — the real cover photo from its Vrbo and Expedia listings, string lights reflecting on the creek beside the glowing deck" />
   <div class="wrap hero-in">
     <div class="loc">Collinwood · Tennessee · On the Creek</div>
     <h1>Two Cabins by a Year-Round Creek</h1>
@@ -323,8 +378,8 @@
     <div class="cabins">
       <article class="cabin">
         <div class="pullback">
-          <img class="pb-bg" src="assets/a-29703b899b09588372.jpg" alt="" aria-hidden="true" />
-          <img class="pb-fg" src="assets/a-29703b899b09588372.jpg" alt="The Shanty by the Creek — its real cover photo from Vrbo and Expedia, shown pulled back so the whole picture fits: the cabin glowing with string lights at dusk, seen from the lower deck with its colorful mosaic table and chairs" />
+          <img class="pb-bg" src="assets/shanty/shanty-01.jpg" alt="" aria-hidden="true" />
+          <img class="pb-fg" src="assets/shanty/shanty-01.jpg" alt="The Shanty by the Creek — its real cover photo from Vrbo and Expedia, shown pulled back so the whole picture fits: the cabin glowing with string lights at dusk, seen from the lower deck with its colorful mosaic table and chairs" />
         </div>
         <div class="cabin-body">
           <h3>The Shanty by the Creek</h3>
@@ -380,7 +435,7 @@
       </article>
 
       <article class="cabin">
-        <img src="assets/a-490cef3b466d637996.jpg" alt="The Boathouse by the Creek — its real cover photo from Vrbo and Expedia: the deck glowing at dusk with string lights reflecting on the creek" style="height:320px" />
+        <img src="assets/boathouse/boathouse-01.jpg" alt="The Boathouse by the Creek — its real cover photo from Vrbo and Expedia: the deck glowing at dusk with string lights reflecting on the creek" style="height:320px" />
         <div class="cabin-body">
           <h3>The Boathouse by the Creek</h3>
           <p class="tagline">The cozy one — warm wood, a loft bed up top, and evenings that end around the fire with the creek running right past the deck.</p>
@@ -456,48 +511,48 @@
       </button>
       <div class="gal-panel" id="gal-boathouse" hidden>
       <div class="gal" aria-label="All photos of The Boathouse by the Creek">
-        <button class="g-item" type="button" data-group="boathouse" data-idx="0" aria-label="Enlarge photo 1 of 42 — The Boathouse by the Creek"><img src="assets/a-490cef3b466d637996.jpg" alt="The Boathouse by the Creek — listing photo 1 of 42 (the cover photo)" loading="lazy" /><span class="cover-badge">★ Cover photo</span><span class="num">1 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="1" aria-label="Enlarge photo 2 of 42 — The Boathouse by the Creek"><img src="assets/a-75c83a21ea21144608.jpg" alt="The Boathouse by the Creek — listing photo 2 of 42" loading="lazy" /><span class="num">2 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="2" aria-label="Enlarge photo 3 of 42 — The Boathouse by the Creek"><img src="assets/a-cb46de29c5c0477944.jpg" alt="The Boathouse by the Creek — listing photo 3 of 42" loading="lazy" /><span class="num">3 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="3" aria-label="Enlarge photo 4 of 42 — The Boathouse by the Creek"><img src="assets/a-9accb5e39de6293760.jpg" alt="The Boathouse by the Creek — listing photo 4 of 42" loading="lazy" /><span class="num">4 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="4" aria-label="Enlarge photo 5 of 42 — The Boathouse by the Creek"><img src="assets/a-fe3fac363f7d601872.jpg" alt="The Boathouse by the Creek — listing photo 5 of 42" loading="lazy" /><span class="num">5 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="5" aria-label="Enlarge photo 6 of 42 — The Boathouse by the Creek"><img src="assets/a-1c187c0c9211801840.jpg" alt="The Boathouse by the Creek — listing photo 6 of 42" loading="lazy" /><span class="num">6 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="6" aria-label="Enlarge photo 7 of 42 — The Boathouse by the Creek"><img src="assets/a-ccfc766ea1e8258864.jpg" alt="The Boathouse by the Creek — listing photo 7 of 42" loading="lazy" /><span class="num">7 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="7" aria-label="Enlarge photo 8 of 42 — The Boathouse by the Creek"><img src="assets/a-aec62e241835460444.jpg" alt="The Boathouse by the Creek — listing photo 8 of 42" loading="lazy" /><span class="num">8 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="8" aria-label="Enlarge photo 9 of 42 — The Boathouse by the Creek"><img src="assets/a-d2593f471878888392.jpg" alt="The Boathouse by the Creek — listing photo 9 of 42" loading="lazy" /><span class="num">9 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="9" aria-label="Enlarge photo 10 of 42 — The Boathouse by the Creek"><img src="assets/a-9aed9f961f0e340400.jpg" alt="The Boathouse by the Creek — listing photo 10 of 42" loading="lazy" /><span class="num">10 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="10" aria-label="Enlarge photo 11 of 42 — The Boathouse by the Creek"><img src="assets/a-e80dd6721e89579920.jpg" alt="The Boathouse by the Creek — listing photo 11 of 42" loading="lazy" /><span class="num">11 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="11" aria-label="Enlarge photo 12 of 42 — The Boathouse by the Creek"><img src="assets/a-010af3c3164c749372.jpg" alt="The Boathouse by the Creek — listing photo 12 of 42" loading="lazy" /><span class="num">12 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="12" aria-label="Enlarge photo 13 of 42 — The Boathouse by the Creek"><img src="assets/a-84a7f2978ec2486404.jpg" alt="The Boathouse by the Creek — listing photo 13 of 42" loading="lazy" /><span class="num">13 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="13" aria-label="Enlarge photo 14 of 42 — The Boathouse by the Creek"><img src="assets/a-fa14ba483263663016.jpg" alt="The Boathouse by the Creek — listing photo 14 of 42" loading="lazy" /><span class="num">14 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="14" aria-label="Enlarge photo 15 of 42 — The Boathouse by the Creek"><img src="assets/a-d18987aa5145558256.jpg" alt="The Boathouse by the Creek — listing photo 15 of 42" loading="lazy" /><span class="num">15 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="15" aria-label="Enlarge photo 16 of 42 — The Boathouse by the Creek"><img src="assets/a-f0e0776eb0c7396480.jpg" alt="The Boathouse by the Creek — listing photo 16 of 42" loading="lazy" /><span class="num">16 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="16" aria-label="Enlarge photo 17 of 42 — The Boathouse by the Creek"><img src="assets/a-93f4d9f7c83f604720.jpg" alt="The Boathouse by the Creek — listing photo 17 of 42" loading="lazy" /><span class="num">17 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="17" aria-label="Enlarge photo 18 of 42 — The Boathouse by the Creek"><img src="assets/a-e85677619f8c680688.jpg" alt="The Boathouse by the Creek — listing photo 18 of 42" loading="lazy" /><span class="num">18 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="18" aria-label="Enlarge photo 19 of 42 — The Boathouse by the Creek"><img src="assets/a-01c8d66187db582176.jpg" alt="The Boathouse by the Creek — listing photo 19 of 42" loading="lazy" /><span class="num">19 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="19" aria-label="Enlarge photo 20 of 42 — The Boathouse by the Creek"><img src="assets/a-1cf64df7fa95751576.jpg" alt="The Boathouse by the Creek — listing photo 20 of 42" loading="lazy" /><span class="num">20 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="20" aria-label="Enlarge photo 21 of 42 — The Boathouse by the Creek"><img src="assets/a-0a3d7ead2d73709740.jpg" alt="The Boathouse by the Creek — listing photo 21 of 42" loading="lazy" /><span class="num">21 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="21" aria-label="Enlarge photo 22 of 42 — The Boathouse by the Creek"><img src="assets/a-83ce2414c836121668.jpg" alt="The Boathouse by the Creek — listing photo 22 of 42" loading="lazy" /><span class="num">22 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="22" aria-label="Enlarge photo 23 of 42 — The Boathouse by the Creek"><img src="assets/a-8d7c8175f851449592.jpg" alt="The Boathouse by the Creek — listing photo 23 of 42" loading="lazy" /><span class="num">23 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="23" aria-label="Enlarge photo 24 of 42 — The Boathouse by the Creek"><img src="assets/a-be034365416f659360.jpg" alt="The Boathouse by the Creek — listing photo 24 of 42" loading="lazy" /><span class="num">24 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="24" aria-label="Enlarge photo 25 of 42 — The Boathouse by the Creek"><img src="assets/a-804201e2eef5777116.jpg" alt="The Boathouse by the Creek — listing photo 25 of 42" loading="lazy" /><span class="num">25 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="25" aria-label="Enlarge photo 26 of 42 — The Boathouse by the Creek"><img src="assets/a-cd1912a4ea09822452.jpg" alt="The Boathouse by the Creek — listing photo 26 of 42" loading="lazy" /><span class="num">26 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="26" aria-label="Enlarge photo 27 of 42 — The Boathouse by the Creek"><img src="assets/a-5643d0032ef41056956.jpg" alt="The Boathouse by the Creek — listing photo 27 of 42" loading="lazy" /><span class="num">27 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="27" aria-label="Enlarge photo 28 of 42 — The Boathouse by the Creek"><img src="assets/a-d8de4374487f586552.jpg" alt="The Boathouse by the Creek — listing photo 28 of 42" loading="lazy" /><span class="num">28 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="28" aria-label="Enlarge photo 29 of 42 — The Boathouse by the Creek"><img src="assets/a-85d786f0d1bb551552.jpg" alt="The Boathouse by the Creek — listing photo 29 of 42" loading="lazy" /><span class="num">29 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="29" aria-label="Enlarge photo 30 of 42 — The Boathouse by the Creek"><img src="assets/a-9de7d4d9aba1880084.jpg" alt="The Boathouse by the Creek — listing photo 30 of 42" loading="lazy" /><span class="num">30 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="30" aria-label="Enlarge photo 31 of 42 — The Boathouse by the Creek"><img src="assets/a-37aa8d598fc91029144.jpg" alt="The Boathouse by the Creek — listing photo 31 of 42" loading="lazy" /><span class="num">31 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="31" aria-label="Enlarge photo 32 of 42 — The Boathouse by the Creek"><img src="assets/a-73fbb27b1f4b743764.jpg" alt="The Boathouse by the Creek — listing photo 32 of 42" loading="lazy" /><span class="num">32 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="32" aria-label="Enlarge photo 33 of 42 — The Boathouse by the Creek"><img src="assets/a-66f55441dfa5756352.jpg" alt="The Boathouse by the Creek — listing photo 33 of 42" loading="lazy" /><span class="num">33 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="33" aria-label="Enlarge photo 34 of 42 — The Boathouse by the Creek"><img src="assets/a-d0dc8c2bf9ff422164.jpg" alt="The Boathouse by the Creek — listing photo 34 of 42" loading="lazy" /><span class="num">34 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="34" aria-label="Enlarge photo 35 of 42 — The Boathouse by the Creek"><img src="assets/a-b874e5d529f0701008.jpg" alt="The Boathouse by the Creek — listing photo 35 of 42" loading="lazy" /><span class="num">35 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="35" aria-label="Enlarge photo 36 of 42 — The Boathouse by the Creek"><img src="assets/a-5702ccf913d0191124.jpg" alt="The Boathouse by the Creek — listing photo 36 of 42" loading="lazy" /><span class="num">36 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="36" aria-label="Enlarge photo 37 of 42 — The Boathouse by the Creek"><img src="assets/a-3d0430047017378452.jpg" alt="The Boathouse by the Creek — listing photo 37 of 42" loading="lazy" /><span class="num">37 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="37" aria-label="Enlarge photo 38 of 42 — The Boathouse by the Creek"><img src="assets/a-7db8fd31324a626524.jpg" alt="The Boathouse by the Creek — listing photo 38 of 42" loading="lazy" /><span class="num">38 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="38" aria-label="Enlarge photo 39 of 42 — The Boathouse by the Creek"><img src="assets/a-dd956ca0a7c51094616.jpg" alt="The Boathouse by the Creek — listing photo 39 of 42" loading="lazy" /><span class="num">39 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="39" aria-label="Enlarge photo 40 of 42 — The Boathouse by the Creek"><img src="assets/a-523e38c304ab1115672.jpg" alt="The Boathouse by the Creek — listing photo 40 of 42" loading="lazy" /><span class="num">40 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="40" aria-label="Enlarge photo 41 of 42 — The Boathouse by the Creek"><img src="assets/a-9722c3dc2d9a1240892.jpg" alt="The Boathouse by the Creek — listing photo 41 of 42" loading="lazy" /><span class="num">41 / 42</span></button>
-        <button class="g-item" type="button" data-group="boathouse" data-idx="41" aria-label="Enlarge photo 42 of 42 — The Boathouse by the Creek"><img src="assets/a-6afed350c050554184.jpg" alt="The Boathouse by the Creek — listing photo 42 of 42" loading="lazy" /><span class="num">42 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="0" aria-label="Enlarge photo 1 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-01.jpg" alt="The Boathouse by the Creek — listing photo 1 of 42 (the cover photo)" loading="lazy" /><span class="cover-badge">★ Cover photo</span><span class="num">1 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="1" aria-label="Enlarge photo 2 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-02.jpg" alt="The Boathouse by the Creek — listing photo 2 of 42" loading="lazy" /><span class="num">2 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="2" aria-label="Enlarge photo 3 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-03.jpg" alt="The Boathouse by the Creek — listing photo 3 of 42" loading="lazy" /><span class="num">3 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="3" aria-label="Enlarge photo 4 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-04.jpg" alt="The Boathouse by the Creek — listing photo 4 of 42" loading="lazy" /><span class="num">4 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="4" aria-label="Enlarge photo 5 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-05.jpg" alt="The Boathouse by the Creek — listing photo 5 of 42" loading="lazy" /><span class="num">5 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="5" aria-label="Enlarge photo 6 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-06.jpg" alt="The Boathouse by the Creek — listing photo 6 of 42" loading="lazy" /><span class="num">6 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="6" aria-label="Enlarge photo 7 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-07.jpg" alt="The Boathouse by the Creek — listing photo 7 of 42" loading="lazy" /><span class="num">7 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="7" aria-label="Enlarge photo 8 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-08.jpg" alt="The Boathouse by the Creek — listing photo 8 of 42" loading="lazy" /><span class="num">8 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="8" aria-label="Enlarge photo 9 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-09.jpg" alt="The Boathouse by the Creek — listing photo 9 of 42" loading="lazy" /><span class="num">9 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="9" aria-label="Enlarge photo 10 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-10.jpg" alt="The Boathouse by the Creek — listing photo 10 of 42" loading="lazy" /><span class="num">10 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="10" aria-label="Enlarge photo 11 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-11.jpg" alt="The Boathouse by the Creek — listing photo 11 of 42" loading="lazy" /><span class="num">11 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="11" aria-label="Enlarge photo 12 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-12.jpg" alt="The Boathouse by the Creek — listing photo 12 of 42" loading="lazy" /><span class="num">12 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="12" aria-label="Enlarge photo 13 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-13.jpg" alt="The Boathouse by the Creek — listing photo 13 of 42" loading="lazy" /><span class="num">13 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="13" aria-label="Enlarge photo 14 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-14.jpg" alt="The Boathouse by the Creek — listing photo 14 of 42" loading="lazy" /><span class="num">14 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="14" aria-label="Enlarge photo 15 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-15.jpg" alt="The Boathouse by the Creek — listing photo 15 of 42" loading="lazy" /><span class="num">15 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="15" aria-label="Enlarge photo 16 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-16.jpg" alt="The Boathouse by the Creek — listing photo 16 of 42" loading="lazy" /><span class="num">16 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="16" aria-label="Enlarge photo 17 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-17.jpg" alt="The Boathouse by the Creek — listing photo 17 of 42" loading="lazy" /><span class="num">17 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="17" aria-label="Enlarge photo 18 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-18.jpg" alt="The Boathouse by the Creek — listing photo 18 of 42" loading="lazy" /><span class="num">18 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="18" aria-label="Enlarge photo 19 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-19.jpg" alt="The Boathouse by the Creek — listing photo 19 of 42" loading="lazy" /><span class="num">19 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="19" aria-label="Enlarge photo 20 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-20.jpg" alt="The Boathouse by the Creek — listing photo 20 of 42" loading="lazy" /><span class="num">20 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="20" aria-label="Enlarge photo 21 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-21.jpg" alt="The Boathouse by the Creek — listing photo 21 of 42" loading="lazy" /><span class="num">21 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="21" aria-label="Enlarge photo 22 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-22.jpg" alt="The Boathouse by the Creek — listing photo 22 of 42" loading="lazy" /><span class="num">22 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="22" aria-label="Enlarge photo 23 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-23.jpg" alt="The Boathouse by the Creek — listing photo 23 of 42" loading="lazy" /><span class="num">23 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="23" aria-label="Enlarge photo 24 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-24.jpg" alt="The Boathouse by the Creek — listing photo 24 of 42" loading="lazy" /><span class="num">24 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="24" aria-label="Enlarge photo 25 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-25.jpg" alt="The Boathouse by the Creek — listing photo 25 of 42" loading="lazy" /><span class="num">25 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="25" aria-label="Enlarge photo 26 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-26.jpg" alt="The Boathouse by the Creek — listing photo 26 of 42" loading="lazy" /><span class="num">26 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="26" aria-label="Enlarge photo 27 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-27.jpg" alt="The Boathouse by the Creek — listing photo 27 of 42" loading="lazy" /><span class="num">27 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="27" aria-label="Enlarge photo 28 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-28.jpg" alt="The Boathouse by the Creek — listing photo 28 of 42" loading="lazy" /><span class="num">28 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="28" aria-label="Enlarge photo 29 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-29.jpg" alt="The Boathouse by the Creek — listing photo 29 of 42" loading="lazy" /><span class="num">29 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="29" aria-label="Enlarge photo 30 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-30.jpg" alt="The Boathouse by the Creek — listing photo 30 of 42" loading="lazy" /><span class="num">30 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="30" aria-label="Enlarge photo 31 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-31.jpg" alt="The Boathouse by the Creek — listing photo 31 of 42" loading="lazy" /><span class="num">31 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="31" aria-label="Enlarge photo 32 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-32.jpg" alt="The Boathouse by the Creek — listing photo 32 of 42" loading="lazy" /><span class="num">32 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="32" aria-label="Enlarge photo 33 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-33.jpg" alt="The Boathouse by the Creek — listing photo 33 of 42" loading="lazy" /><span class="num">33 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="33" aria-label="Enlarge photo 34 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-34.jpg" alt="The Boathouse by the Creek — listing photo 34 of 42" loading="lazy" /><span class="num">34 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="34" aria-label="Enlarge photo 35 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-35.jpg" alt="The Boathouse by the Creek — listing photo 35 of 42" loading="lazy" /><span class="num">35 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="35" aria-label="Enlarge photo 36 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-36.jpg" alt="The Boathouse by the Creek — listing photo 36 of 42" loading="lazy" /><span class="num">36 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="36" aria-label="Enlarge photo 37 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-37.jpg" alt="The Boathouse by the Creek — listing photo 37 of 42" loading="lazy" /><span class="num">37 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="37" aria-label="Enlarge photo 38 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-38.jpg" alt="The Boathouse by the Creek — listing photo 38 of 42" loading="lazy" /><span class="num">38 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="38" aria-label="Enlarge photo 39 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-39.jpg" alt="The Boathouse by the Creek — listing photo 39 of 42" loading="lazy" /><span class="num">39 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="39" aria-label="Enlarge photo 40 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-40.jpg" alt="The Boathouse by the Creek — listing photo 40 of 42" loading="lazy" /><span class="num">40 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="40" aria-label="Enlarge photo 41 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-41.jpg" alt="The Boathouse by the Creek — listing photo 41 of 42" loading="lazy" /><span class="num">41 / 42</span></button>
+        <button class="g-item" type="button" data-group="boathouse" data-idx="41" aria-label="Enlarge photo 42 of 42 — The Boathouse by the Creek"><img src="assets/boathouse/boathouse-42.jpg" alt="The Boathouse by the Creek — listing photo 42 of 42" loading="lazy" /><span class="num">42 / 42</span></button>
       </div>
       </div>
     </div>
@@ -510,38 +565,38 @@
       </button>
       <div class="gal-panel" id="gal-shanty" hidden>
       <div class="gal" aria-label="All photos of The Shanty by the Creek">
-        <button class="g-item" type="button" data-group="shanty" data-idx="0" aria-label="Enlarge photo 1 of 32 — The Shanty by the Creek"><img src="assets/a-29703b899b09588372.jpg" alt="The Shanty by the Creek — listing photo 1 of 32 (the cover photo)" loading="lazy" /><span class="cover-badge">★ Cover photo</span><span class="num">1 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="1" aria-label="Enlarge photo 2 of 32 — The Shanty by the Creek"><img src="assets/a-46fc2783bc55224496.jpg" alt="The Shanty by the Creek — listing photo 2 of 32" loading="lazy" /><span class="num">2 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="2" aria-label="Enlarge photo 3 of 32 — The Shanty by the Creek"><img src="assets/a-9ec5061d4f36244968.jpg" alt="The Shanty by the Creek — listing photo 3 of 32" loading="lazy" /><span class="num">3 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="3" aria-label="Enlarge photo 4 of 32 — The Shanty by the Creek"><img src="assets/a-e2f1f2f4f0ac131928.jpg" alt="The Shanty by the Creek — listing photo 4 of 32" loading="lazy" /><span class="num">4 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="4" aria-label="Enlarge photo 5 of 32 — The Shanty by the Creek"><img src="assets/a-e774cd22720962144.jpg" alt="The Shanty by the Creek — listing photo 5 of 32" loading="lazy" /><span class="num">5 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="5" aria-label="Enlarge photo 6 of 32 — The Shanty by the Creek"><img src="assets/a-9b2fb040d12f178732.jpg" alt="The Shanty by the Creek — listing photo 6 of 32" loading="lazy" /><span class="num">6 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="6" aria-label="Enlarge photo 7 of 32 — The Shanty by the Creek"><img src="assets/a-8470cf17dc64270216.jpg" alt="The Shanty by the Creek — listing photo 7 of 32" loading="lazy" /><span class="num">7 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="7" aria-label="Enlarge photo 8 of 32 — The Shanty by the Creek"><img src="assets/a-e531daa87e7e651044.jpg" alt="The Shanty by the Creek — listing photo 8 of 32" loading="lazy" /><span class="num">8 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="8" aria-label="Enlarge photo 9 of 32 — The Shanty by the Creek"><img src="assets/a-1452992f1630684544.jpg" alt="The Shanty by the Creek — listing photo 9 of 32" loading="lazy" /><span class="num">9 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="9" aria-label="Enlarge photo 10 of 32 — The Shanty by the Creek"><img src="assets/a-2081260a8a6a474888.jpg" alt="The Shanty by the Creek — listing photo 10 of 32" loading="lazy" /><span class="num">10 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="10" aria-label="Enlarge photo 11 of 32 — The Shanty by the Creek"><img src="assets/a-16b2432fd9e7644304.jpg" alt="The Shanty by the Creek — listing photo 11 of 32" loading="lazy" /><span class="num">11 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="11" aria-label="Enlarge photo 12 of 32 — The Shanty by the Creek"><img src="assets/a-1d235e36579d416888.jpg" alt="The Shanty by the Creek — listing photo 12 of 32" loading="lazy" /><span class="num">12 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="12" aria-label="Enlarge photo 13 of 32 — The Shanty by the Creek"><img src="assets/a-bb17e506ea71422608.jpg" alt="The Shanty by the Creek — listing photo 13 of 32" loading="lazy" /><span class="num">13 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="13" aria-label="Enlarge photo 14 of 32 — The Shanty by the Creek"><img src="assets/a-6cb573d663fa388180.jpg" alt="The Shanty by the Creek — listing photo 14 of 32" loading="lazy" /><span class="num">14 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="14" aria-label="Enlarge photo 15 of 32 — The Shanty by the Creek"><img src="assets/a-d52d12081ed0574240.jpg" alt="The Shanty by the Creek — listing photo 15 of 32" loading="lazy" /><span class="num">15 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="15" aria-label="Enlarge photo 16 of 32 — The Shanty by the Creek"><img src="assets/a-443e49b9292b387388.jpg" alt="The Shanty by the Creek — listing photo 16 of 32" loading="lazy" /><span class="num">16 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="16" aria-label="Enlarge photo 17 of 32 — The Shanty by the Creek"><img src="assets/a-bf9925a920e9650780.jpg" alt="The Shanty by the Creek — listing photo 17 of 32" loading="lazy" /><span class="num">17 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="17" aria-label="Enlarge photo 18 of 32 — The Shanty by the Creek"><img src="assets/a-2db922b712f1771436.jpg" alt="The Shanty by the Creek — listing photo 18 of 32" loading="lazy" /><span class="num">18 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="18" aria-label="Enlarge photo 19 of 32 — The Shanty by the Creek"><img src="assets/a-c3aaa33850ab669816.jpg" alt="The Shanty by the Creek — listing photo 19 of 32" loading="lazy" /><span class="num">19 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="19" aria-label="Enlarge photo 20 of 32 — The Shanty by the Creek"><img src="assets/a-0c51455d4a3e495700.jpg" alt="The Shanty by the Creek — listing photo 20 of 32" loading="lazy" /><span class="num">20 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="20" aria-label="Enlarge photo 21 of 32 — The Shanty by the Creek"><img src="assets/a-c7a2416bd8c3929424.jpg" alt="The Shanty by the Creek — listing photo 21 of 32" loading="lazy" /><span class="num">21 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="21" aria-label="Enlarge photo 22 of 32 — The Shanty by the Creek"><img src="assets/a-92594175b7f7859152.jpg" alt="The Shanty by the Creek — listing photo 22 of 32" loading="lazy" /><span class="num">22 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="22" aria-label="Enlarge photo 23 of 32 — The Shanty by the Creek"><img src="assets/a-c6e238b8a8ca499700.jpg" alt="The Shanty by the Creek — listing photo 23 of 32" loading="lazy" /><span class="num">23 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="23" aria-label="Enlarge photo 24 of 32 — The Shanty by the Creek"><img src="assets/a-768ccb10f513555996.jpg" alt="The Shanty by the Creek — listing photo 24 of 32" loading="lazy" /><span class="num">24 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="24" aria-label="Enlarge photo 25 of 32 — The Shanty by the Creek"><img src="assets/a-0309e16546fb994324.jpg" alt="The Shanty by the Creek — listing photo 25 of 32" loading="lazy" /><span class="num">25 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="25" aria-label="Enlarge photo 26 of 32 — The Shanty by the Creek"><img src="assets/a-c13ec11f019e851280.jpg" alt="The Shanty by the Creek — listing photo 26 of 32" loading="lazy" /><span class="num">26 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="26" aria-label="Enlarge photo 27 of 32 — The Shanty by the Creek"><img src="assets/a-e98b1d0aab09503472.jpg" alt="The Shanty by the Creek — listing photo 27 of 32" loading="lazy" /><span class="num">27 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="27" aria-label="Enlarge photo 28 of 32 — The Shanty by the Creek"><img src="assets/a-9b902a56ae65589112.jpg" alt="The Shanty by the Creek — listing photo 28 of 32" loading="lazy" /><span class="num">28 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="28" aria-label="Enlarge photo 29 of 32 — The Shanty by the Creek"><img src="assets/a-63804f4074e9795264.jpg" alt="The Shanty by the Creek — listing photo 29 of 32" loading="lazy" /><span class="num">29 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="29" aria-label="Enlarge photo 30 of 32 — The Shanty by the Creek"><img src="assets/a-03ff509f4210580932.jpg" alt="The Shanty by the Creek — listing photo 30 of 32" loading="lazy" /><span class="num">30 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="30" aria-label="Enlarge photo 31 of 32 — The Shanty by the Creek"><img src="assets/a-8124c385477f492112.jpg" alt="The Shanty by the Creek — listing photo 31 of 32" loading="lazy" /><span class="num">31 / 32</span></button>
-        <button class="g-item" type="button" data-group="shanty" data-idx="31" aria-label="Enlarge photo 32 of 32 — The Shanty by the Creek"><img src="assets/a-9badab1fad07648944.jpg" alt="The Shanty by the Creek — listing photo 32 of 32" loading="lazy" /><span class="num">32 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="0" aria-label="Enlarge photo 1 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-01.jpg" alt="The Shanty by the Creek — listing photo 1 of 32 (the cover photo)" loading="lazy" /><span class="cover-badge">★ Cover photo</span><span class="num">1 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="1" aria-label="Enlarge photo 2 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-02.jpg" alt="The Shanty by the Creek — listing photo 2 of 32" loading="lazy" /><span class="num">2 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="2" aria-label="Enlarge photo 3 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-03.jpg" alt="The Shanty by the Creek — listing photo 3 of 32" loading="lazy" /><span class="num">3 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="3" aria-label="Enlarge photo 4 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-04.jpg" alt="The Shanty by the Creek — listing photo 4 of 32" loading="lazy" /><span class="num">4 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="4" aria-label="Enlarge photo 5 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-05.jpg" alt="The Shanty by the Creek — listing photo 5 of 32" loading="lazy" /><span class="num">5 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="5" aria-label="Enlarge photo 6 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-06.jpg" alt="The Shanty by the Creek — listing photo 6 of 32" loading="lazy" /><span class="num">6 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="6" aria-label="Enlarge photo 7 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-07.jpg" alt="The Shanty by the Creek — listing photo 7 of 32" loading="lazy" /><span class="num">7 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="7" aria-label="Enlarge photo 8 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-08.jpg" alt="The Shanty by the Creek — listing photo 8 of 32" loading="lazy" /><span class="num">8 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="8" aria-label="Enlarge photo 9 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-09.jpg" alt="The Shanty by the Creek — listing photo 9 of 32" loading="lazy" /><span class="num">9 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="9" aria-label="Enlarge photo 10 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-10.jpg" alt="The Shanty by the Creek — listing photo 10 of 32" loading="lazy" /><span class="num">10 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="10" aria-label="Enlarge photo 11 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-11.jpg" alt="The Shanty by the Creek — listing photo 11 of 32" loading="lazy" /><span class="num">11 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="11" aria-label="Enlarge photo 12 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-12.jpg" alt="The Shanty by the Creek — listing photo 12 of 32" loading="lazy" /><span class="num">12 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="12" aria-label="Enlarge photo 13 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-13.jpg" alt="The Shanty by the Creek — listing photo 13 of 32" loading="lazy" /><span class="num">13 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="13" aria-label="Enlarge photo 14 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-14.jpg" alt="The Shanty by the Creek — listing photo 14 of 32" loading="lazy" /><span class="num">14 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="14" aria-label="Enlarge photo 15 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-15.jpg" alt="The Shanty by the Creek — listing photo 15 of 32" loading="lazy" /><span class="num">15 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="15" aria-label="Enlarge photo 16 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-16.jpg" alt="The Shanty by the Creek — listing photo 16 of 32" loading="lazy" /><span class="num">16 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="16" aria-label="Enlarge photo 17 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-17.jpg" alt="The Shanty by the Creek — listing photo 17 of 32" loading="lazy" /><span class="num">17 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="17" aria-label="Enlarge photo 18 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-18.jpg" alt="The Shanty by the Creek — listing photo 18 of 32" loading="lazy" /><span class="num">18 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="18" aria-label="Enlarge photo 19 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-19.jpg" alt="The Shanty by the Creek — listing photo 19 of 32" loading="lazy" /><span class="num">19 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="19" aria-label="Enlarge photo 20 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-20.jpg" alt="The Shanty by the Creek — listing photo 20 of 32" loading="lazy" /><span class="num">20 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="20" aria-label="Enlarge photo 21 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-21.jpg" alt="The Shanty by the Creek — listing photo 21 of 32" loading="lazy" /><span class="num">21 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="21" aria-label="Enlarge photo 22 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-22.jpg" alt="The Shanty by the Creek — listing photo 22 of 32" loading="lazy" /><span class="num">22 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="22" aria-label="Enlarge photo 23 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-23.jpg" alt="The Shanty by the Creek — listing photo 23 of 32" loading="lazy" /><span class="num">23 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="23" aria-label="Enlarge photo 24 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-24.jpg" alt="The Shanty by the Creek — listing photo 24 of 32" loading="lazy" /><span class="num">24 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="24" aria-label="Enlarge photo 25 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-25.jpg" alt="The Shanty by the Creek — listing photo 25 of 32" loading="lazy" /><span class="num">25 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="25" aria-label="Enlarge photo 26 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-26.jpg" alt="The Shanty by the Creek — listing photo 26 of 32" loading="lazy" /><span class="num">26 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="26" aria-label="Enlarge photo 27 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-27.jpg" alt="The Shanty by the Creek — listing photo 27 of 32" loading="lazy" /><span class="num">27 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="27" aria-label="Enlarge photo 28 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-28.jpg" alt="The Shanty by the Creek — listing photo 28 of 32" loading="lazy" /><span class="num">28 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="28" aria-label="Enlarge photo 29 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-29.jpg" alt="The Shanty by the Creek — listing photo 29 of 32" loading="lazy" /><span class="num">29 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="29" aria-label="Enlarge photo 30 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-30.jpg" alt="The Shanty by the Creek — listing photo 30 of 32" loading="lazy" /><span class="num">30 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="30" aria-label="Enlarge photo 31 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-31.jpg" alt="The Shanty by the Creek — listing photo 31 of 32" loading="lazy" /><span class="num">31 / 32</span></button>
+        <button class="g-item" type="button" data-group="shanty" data-idx="31" aria-label="Enlarge photo 32 of 32 — The Shanty by the Creek"><img src="assets/shanty/shanty-32.jpg" alt="The Shanty by the Creek — listing photo 32 of 32" loading="lazy" /><span class="num">32 / 32</span></button>
       </div>
       </div>
     </div>
@@ -656,8 +711,9 @@
 
     <div class="req" id="request">
       <h3>Request these dates</h3>
-      <p class="sub">Ready to book your dates? Send your request on our booking page — the button joins this page as soon as the booking page is published.</p>
+      <p class="sub">Send your request on our booking page.</p>
       <div class="req-actions">
+        <a class="btn btn-pine" href="https://muse.ai/s/creekside-booking-request-xbv7jxtidjmtxf/5M8C_z59odDS5gmqXCGKbDgCQ1r760rEkbMgbNTERiY">Go to the booking page</a>
         <a class="btn btn-ghost" href="sms:+15136020096">Text Nicole — 513-602-0096</a>
         <a class="btn btn-ghost" href="sms:+16159247088">Text John — 615-924-7088</a>
       </div>
@@ -675,7 +731,7 @@
     </div>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Pick your dates</h3><p>Choose the Shanty, the Boathouse, or both — and the nights you want.</p><p style="margin-top:8px"><a href="#availability">Check the availability calendar</a> to see which nights are open.</p></div>
-      <div class="step"><div class="n">2</div><h3>Book your dates</h3><p><a href="#request" style="font-weight:800;font-size:1.25rem">Click here to book your dates</a> — fill out the request form and we'll confirm it's open and lock in your total.</p><p style="margin-top:8px">Please check the <a href="#availability">availability calendar</a> above to make sure your nights are open.</p></div>
+      <div class="step"><div class="n">2</div><h3>Book your dates</h3><p><a href="https://muse.ai/s/creekside-booking-request-xbv7jxtidjmtxf/5M8C_z59odDS5gmqXCGKbDgCQ1r760rEkbMgbNTERiY" style="font-weight:800;font-size:1.25rem">Click here to book your dates</a> — fill out the request form and we'll confirm it's open and lock in your total.</p><p style="margin-top:8px">Please check the <a href="#availability">availability calendar</a> above to make sure your nights are open.</p></div>
       <div class="step"><div class="n">3</div><h3>Pay the easy way</h3><ul class="step-list"><li>Zelle</li><li>Venmo</li><li>Cash App</li><li>Chime</li><li>Current</li><li>Google Pay</li><li>Card through Stripe</li></ul><p>Whatever you already use. Details just below.</p></div>
       <div class="step"><div class="n">4</div><h3>Get the guidebook</h3><p>You'll get the <a href="https://share.google/jUMi7SO4XzPHBfWPm" target="_blank" rel="noopener">Creekside Guidebook</a> and check-in instructions the day before you arrive.</p></div>
     </div>
@@ -700,7 +756,7 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="area">
-      <img src="assets/a-490cef3b466d637996.jpg" alt="The Boathouse by the Creek at dusk — its cover photo from Vrbo and Expedia: the glowing deck with string lights reflecting on the creek" />
+      <img src="assets/boathouse/boathouse-01.jpg" alt="The Boathouse by the Creek at dusk — its cover photo from Vrbo and Expedia: the glowing deck with string lights reflecting on the creek" />
       <div class="area-card">
         <h3>Collinwood, Tennessee</h3>
         <p style="color:var(--ink2);margin-top:0">A small town in Wayne County, in the hills of southern Middle Tennessee — the kind of place people come to slow down.</p>
@@ -893,6 +949,7 @@
   });
 
   // Live availability calendars (feed synced from Hospitable)
+  var BOOKING_URL='https://muse.ai/s/creekside-booking-request-xbv7jxtidjmtxf/5M8C_z59odDS5gmqXCGKbDgCQ1r760rEkbMgbNTERiY';
   var FEED_URLS=['https://calendar.bookcreekside.com/availability.json','https://cdn.jsdelivr.net/gh/Toddwolcott/creekside-calendar@main/availability.json','https://raw.githubusercontent.com/Toddwolcott/creekside-calendar/main/availability.json'];
   var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
   var MONTHS_S=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -932,6 +989,8 @@
       while(cur<sel.end && guard<400){ var dy=dayMaps[key]?dayMaps[key][cur]:null; var p=dy?Number(dy.price):NaN; if(!isNaN(p)) sum+=p; var nd=parseD(cur); nd.setDate(nd.getDate()+1); cur=dstr(nd.getFullYear(), nd.getMonth(), nd.getDate()); guard++; }
       var total=sum+50;
       hint.hidden=true;
+      var bookBtn=document.getElementById('pick-book-'+key);
+      if(bookBtn) bookBtn.href=BOOKING_URL+'?cabin='+key+'&checkin='+sel.start+'&checkout='+sel.end;
       line.innerHTML='';
       var strong=document.createElement('b'); strong.textContent=cabinFullNames[key]; line.appendChild(strong);
       line.appendChild(document.createTextNode(' — '+fmtLong(sel.start)+' to '+fmtLong(sel.end)+' · '+n+' night'+(n===1?'':'s')+' · '));
