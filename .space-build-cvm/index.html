@@ -315,6 +315,7 @@
     <nav class="nav-links" aria-label="Main">
       <a href="#cabins">The Cabins</a>
       <a href="#photos">Photos</a>
+      <a href="guest-photos">Guest Photos</a>
       <a href="#prices">Prices</a>
       <span class="nav-break" aria-hidden="true"></span>
       <a href="#book">Book Direct</a>
@@ -330,7 +331,7 @@
   <div class="wrap hero-in">
     <div class="loc">Collinwood · Tennessee · On the Creek</div>
     <h1>Two Cabins by a Year-Round Creek</h1>
-    <p class="lede">Two cozy cabins by the creek. Boathouse by the Creek and Shanty by the Creek.</p>
+    <p class="lede">Two cabins by the creek. Boathouse by the Creek and Shanty by the Creek.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="sms:+15136020096">💬 Text Nicole — 513-602-0096</a>
       <a class="btn btn-primary" href="sms:+16159247088">💬 Text John — 615-924-7088</a>
@@ -362,7 +363,7 @@
         </div>
         <div class="cabin-body">
           <h3>The Shanty by the Creek</h3>
-          <p class="tagline">The sunny one — lower deck right down by the water, and the creek close enough to hear from the porch.</p>
+          <p class="tagline">Lower deck right down by the water, and the creek close enough to hear from the porch.</p>
           <div class="rate-box" aria-label="Shanty rates">
             <div class="rate-row"><span>Weeknights (Sun–Thu)</span><b id="rate-shanty-week">$109 / night</b></div>
             <div class="rate-row"><span>Weekends (Fri–Sat)</span><b id="rate-shanty-wknd">$119 / night</b></div>
@@ -398,6 +399,7 @@
                 <li>BBQ with utensils</li>
                 <li>Hammock</li>
                 <li>Sun loungers</li>
+                <li>Slide</li>
                 <li>Patio with outdoor seating</li>
                 <li>TV</li>
                 <li>Free parking on the premises</li>
@@ -422,7 +424,7 @@
         <img data-hatch-src="assets/boathouse/boathouse-01.jpg" alt="The Boathouse by the Creek — its real cover photo from Vrbo and Expedia: the deck glowing at dusk with string lights reflecting on the creek" style="height:320px" />
         <div class="cabin-body">
           <h3>The Boathouse by the Creek</h3>
-          <p class="tagline">The cozy one — warm wood, a loft bed up top, and evenings that end around the fire with the creek running right past the deck.</p>
+          <p class="tagline">Warm wood, a loft bed up top, and evenings that end around the fire with the creek running right past the deck.</p>
           <div class="rate-box" aria-label="Boathouse rates">
             <div class="rate-row"><span>Weeknights (Sun–Thu)</span><b id="rate-boathouse-week">$99 / night</b></div>
             <div class="rate-row"><span>Weekends (Fri–Sat)</span><b id="rate-boathouse-wknd">$129 / night</b></div>
@@ -2716,8 +2718,19 @@ try {
       summary.hidden = true;
     }
   }
+  function clearOtherSelection(key) {
+    var other = key === 'shanty' ? 'boathouse' : 'shanty';
+    var osel = selections[other];
+    if (!osel.start && !osel.end) return;
+    osel.start = null;
+    osel.end = null;
+    showPickMsg(other, '');
+    updatePickUI(other);
+    renderCabin(other);
+  }
   function handleDayTap(key, s) {
     if (!isOpenNight(key, s)) return;
+    clearOtherSelection(key);
     var sel = selections[key];
     showPickMsg(key, '');
     if (sel.start && sel.end) {

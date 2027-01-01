@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<title>Guest Photos — Creekside Rentals · Collinwood, TN</title>
+<meta name="description" content="Guest photos and guest book pages from stays at The Shanty by the Creek and The Boathouse by the Creek in Collinwood, Tennessee." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,700;0,800;1,500&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f3ea; --bg2:#efe8d8; --card:#fffdf7; --ink:#1e2b22; --ink2:#435447; --muted:#4f6152;
+    --pine:#234434; --pine2:#2f5a43; --moss:#5a7d5f; --amber:#9c621c; --amber2:#e09a3a; --line:#ddd3bd;
+    --chip:#e9e1cd; --good:#2f6b3a; --shadow:0 10px 30px rgba(30,43,34,.12);
+    --radius:18px; --dim:#435447;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#121a15; --bg2:#18231c; --card:#1c2a21; --ink:#eef3ec; --ink2:#c6d2c6; --muted:#9db0a0;
+      --pine:#7fb08e; --pine2:#9cc3a6; --moss:#8fb295; --amber:#e8a94e; --amber2:#f0bc66; --line:#33443a;
+      --chip:#26372c; --good:#8fd09a; --shadow:0 10px 30px rgba(0,0,0,.35); --dim:#c6d2c6; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Karla",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  h1,h2,h3{font-family:"Bitter",Georgia,serif;line-height:1.12;margin:0}
+  a{color:var(--pine)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  /* Gate */
+  #creekside-gate{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+  html.gate-unlocked #creekside-gate{display:none}
+  .gate-card{max-width:340px;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 26px}
+  .gate-mark{font-size:2rem;color:var(--pine)}
+  @media (prefers-color-scheme: dark){ .gate-mark{color:#122016} }
+  .gate-name{font-family:"Bitter",Georgia,serif;font-weight:800;font-size:1.45rem;line-height:1.15;color:var(--ink)}
+  .gate-line{color:var(--ink2);font-size:1.02rem;margin:10px 0 20px}
+  .gate-form{display:flex;flex-direction:column;gap:12px}
+  .gate-input{width:100%;height:52px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1.1rem;text-align:center;letter-spacing:.08em}
+  .gate-input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .gate-btn{background:var(--pine);color:#fff;border:1px solid transparent;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;font-size:1rem;min-height:50px;cursor:pointer;width:100%}
+  @media (prefers-color-scheme: dark){ .gate-btn{color:#122016} }
+  .gate-error{margin:2px 0 0;color:#8a2a12;font-weight:700;font-size:.95rem}
+  @media (prefers-color-scheme: dark){ .gate-error{color:#f0bc66} }
+  /* Header */
+  .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;max-width:760px;margin:0 auto}
+  .brand{font-family:"Bitter",serif;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;display:flex;gap:10px;align-items:center}
+  .brand span.dot{width:34px;height:34px;border-radius:10px;background:var(--pine);color:#fff;display:grid;place-items:center;font-size:18px}
+  @media (prefers-color-scheme: dark){ .brand span.dot{background:var(--pine);color:#122016} }
+  .backlink{font-weight:700;color:var(--ink2);text-decoration:none;font-size:1.15rem;padding:8px 4px}
+  .backlink:hover{color:var(--ink)}
+  .refreshbtn{background:none;border:none;color:var(--ink2);font-size:1.25rem;cursor:pointer;padding:8px;line-height:1}
+  /* Title */
+  .titleblock{text-align:center;padding:34px 0 8px}
+  .titleblock h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:800}
+  .titleblock p{color:var(--ink2);font-size:1.05rem;margin:10px 0 0}
+  .titleblock .small{color:var(--muted);font-size:.92rem;margin-top:4px}
+  /* Cabin cards */
+  .cabq{font-weight:800;font-size:1.05rem;margin:26px 0 12px}
+  .cabins{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.cabins{grid-template-columns:1fr}}
+  .cabcard{position:relative;border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);cursor:pointer;padding:0;text-align:left;font:inherit;color:var(--ink);width:100%}
+  .cabcard img{width:100%;height:150px;object-fit:cover;display:block}
+  .cabcard .cabname{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-weight:800;font-size:1.02rem}
+  .cabcard .tick{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;font-size:1rem;background:var(--card)}
+  .cabcard.sel{border-color:var(--pine)}
+  .cabcard.sel .tick{background:var(--pine);border-color:var(--pine);color:#fff}
+  @media (prefers-color-scheme: dark){ .cabcard.sel .tick{color:#122016} }
+  /* Calendar */
+  .cal-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:18px}
+  .cal-status{color:var(--muted);font-size:.95rem;margin:0 0 14px;text-align:center}
+  .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .cal-navbtn{width:46px;height:46px;min-height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none;padding:0}
+  .cal-navbtn:disabled{opacity:.35;cursor:default}
+  .cal-month{font-family:"Bitter",serif;font-weight:800;font-size:1.2rem;text-align:center}
+  .cal-week,.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+  .cal-week span{text-align:center;font-weight:800;font-size:.78rem;color:var(--muted);padding:4px 0}
+  .day{min-height:58px;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:9px;padding:5px 6px;display:flex;flex-direction:column;gap:1px;background:var(--card)}
+  .day .dnum{font-weight:800;font-size:.85rem;line-height:1.15}
+  .day .dprice{font-weight:800;font-size:.92rem;color:var(--pine)}
+  .day .dmin{font-size:.68rem;color:var(--muted);font-weight:700;line-height:1.2}
+  .day.open{background:color-mix(in srgb, var(--good) 9%, var(--card))}
+  .day.booked{background:repeating-linear-gradient(-45deg, color-mix(in srgb, var(--muted) 26%, transparent) 0 7px, transparent 7px 14px), color-mix(in srgb, var(--muted) 30%, var(--card));border-color:color-mix(in srgb, var(--muted) 60%, var(--line));cursor:not-allowed}
+  .day.booked .dnum{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+  .day .dbooked{font-weight:800;font-size:.62rem;letter-spacing:.03em;text-transform:uppercase;color:var(--bg);background:var(--muted);border-radius:999px;padding:2px 4px;align-self:stretch;text-align:center;line-height:1.35;margin-top:2px}
+  .day.past{opacity:.45}
+  .day.today{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+  .day.blank{border-color:transparent;background:transparent}
+  @media(max-width:560px){.day{min-height:52px;padding:4px 2px}.day .dprice{font-size:.8rem}.day .dbooked{font-size:.5rem;padding:1px 2px;letter-spacing:0}.day .dmin{font-size:.6rem}}
+  .day.open.selectable{cursor:pointer}
+  .day.open.selectable:hover{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+  .day.open.selectable:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .day.in-range{background:color-mix(in srgb, var(--pine) 22%, var(--card));border-color:var(--pine)}
+  .day.sel-start,.day.sel-end{background:var(--pine);border-color:var(--pine);color:#fff}
+  .day.sel-start .dprice,.day.sel-end .dprice{color:#ffd98a}
+  .day.sel-start .dmin,.day.sel-end .dmin{color:#d7e4d8}
+  @media (prefers-color-scheme: dark){ .day.sel-start,.day.sel-end{color:#122016} .day.sel-start .dprice,.day.sel-end .dprice{color:#122016} .day.sel-start .dmin,.day.sel-end .dmin{color:#2a3d2f} }
+  .day .dtag{display:block;align-self:stretch;text-align:center;font-weight:800;font-size:.6rem;line-height:1.15;background:#ffd98a;color:#234434;border-radius:6px;padding:3px 2px;margin-top:3px;overflow-wrap:break-word}
+  @media(max-width:560px){.day .dtag{font-size:.54rem;padding:2px 1px;line-height:1.1}}
+  .pick-msg{margin:14px 0 0;color:#8a2a12;background:color-mix(in srgb, var(--amber) 18%, var(--card));border:1px solid var(--amber);border-radius:10px;padding:9px 12px;font-weight:700;font-size:.94rem;text-align:center}
+  @media (prefers-color-scheme: dark){ .pick-msg{color:#f0bc66} }
+  .pick-hint{margin:14px 0 0;color:var(--muted);font-size:.92rem;font-weight:600;text-align:center;scroll-margin-top:84px}
+  /* Total panel */
+  .totalpanel{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .totalpanel .tline{display:flex;justify-content:space-between;gap:12px;font-size:.98rem;padding:2px 0}
+  .totalpanel .tline span:first-child{color:var(--ink2)}
+  .totalpanel .nline{font-weight:700}
+  .totalpanel .nline span:first-child{color:var(--ink)}
+  .totalpanel .grand{font-family:"Bitter",serif;font-size:1.3rem;font-weight:800;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+  .petnote{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+  /* Form */
+  .formcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:18px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;min-height:50px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem}
+  .field textarea{min-height:84px;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:var(--dim);opacity:1}
+  .field .hintline{color:var(--muted);font-size:.88rem;margin-top:5px}
+  .formerr{color:#8a2a12;font-weight:700;font-size:.95rem;margin:0 0 12px}
+  @media (prefers-color-scheme: dark){ .formerr{color:#f0bc66} }
+  .sendbtn{width:100%;background:var(--pine);color:#fff;border:1px solid transparent;border-radius:999px;padding:14px 20px;font:inherit;font-weight:800;font-size:1.05rem;min-height:54px;cursor:pointer}
+  @media (prefers-color-scheme: dark){ .sendbtn{color:#122016} }
+  .sendbtn.sent{background:#ea580c;color:#fff}
+  .sendbtn:disabled{opacity:.65;cursor:default}
+  .dateboxes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.dateboxes{grid-template-columns:1fr}}
+  footer{padding:30px 0 44px;text-align:center;color:var(--muted);font-size:.9rem}
+  .stripepop{position:fixed;inset:0;z-index:9000;background:rgba(10,20,14,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+  .stripepop[hidden]{display:none}
+  .stripepop .popcard{background:var(--card);color:var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;max-width:340px;width:100%;text-align:center}
+  .stripepop p{font-size:1.05rem;font-weight:700;margin:0 0 16px}
+</style>
+<script>try{if(window.localStorage&&localStorage.getItem('creekside-gate-code')==='9988'){document.documentElement.classList.add('gate-unlocked');}}catch(e){}</script>
+
+<style>
+  .gp-head{padding:34px 0 6px;text-align:center}
+  .gp-head h1{font-size:2rem}
+  .gp-head p{color:var(--ink2);margin:10px auto 0;max-width:520px}
+  .gp-count{color:var(--muted);font-size:.95rem;margin-top:8px}
+  .gp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:22px 0 10px}
+  @media(min-width:640px){.gp-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}}
+  .gp{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer}
+  .gp img{width:100%;height:170px;object-fit:cover;display:block}
+  @media(min-width:640px){.gp img{height:210px}}
+  .gp figcaption{padding:9px 11px 11px;display:flex;flex-direction:column;gap:1px}
+  .gp figcaption strong{font-size:.92rem;line-height:1.25}
+  .gp figcaption span{color:var(--muted);font-size:.82rem}
+  .viewer{position:fixed;inset:0;z-index:9500;background:rgba(8,14,10,.94);display:flex;align-items:center;justify-content:center}
+  .viewer[hidden]{display:none}
+  .viewer img{max-width:100vw;max-height:100vh;object-fit:contain}
+  .viewer .vclose{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.25rem;cursor:pointer}
+  .viewer .vnav{position:fixed;right:16px;bottom:20px;display:flex;gap:10px}
+  .viewer .vnav button{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.5rem;cursor:pointer;box-shadow:var(--shadow)}
+  .gp-foot{padding:26px 0 40px;text-align:center;color:var(--muted);font-size:.9rem}
+</style>
+
+</head>
+<body>
+
+
+<div id="creekside-gate" role="dialog" aria-modal="true" aria-label="Creekside Rentals">
+  <div class="gate-card">
+    <div class="gate-mark" aria-hidden="true">⌂</div>
+    <div class="gate-name">Creekside Rentals</div>
+    <p class="gate-line">Enter the code to come in</p>
+    <form class="gate-form" id="gate-form" novalidate>
+      <label for="gate-code" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Code</label>
+      <input class="gate-input" id="gate-code" name="gate-code" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code" />
+      <p class="gate-error" id="gate-error" hidden>That code didn't work — try again</p>
+      <button class="gate-btn" type="submit">Enter</button>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var gate=document.getElementById('creekside-gate');
+  if(!gate) return;
+  if(document.documentElement.classList.contains('gate-unlocked')){ gate.remove(); return; }
+  var form=document.getElementById('gate-form');
+  var input=document.getElementById('gate-code');
+  var err=document.getElementById('gate-error');
+  if(input){ try{ input.focus(); }catch(e){} }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var val=(input.value||'').trim();
+    if(val==='9988'){
+      try{ localStorage.setItem('creekside-gate-code','9988'); }catch(e){}
+      document.documentElement.classList.add('gate-unlocked');
+      gate.remove();
+    }else{
+      err.hidden=false;
+      input.value='';
+      try{ input.focus(); }catch(e){}
+    }
+  });
+})();
+</script>
+
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/"><span class="dot">⌂</span> Creekside Rentals</a>
+    <span style="display:flex;align-items:center;gap:6px">
+      <a class="backlink" href="/">← Back to the cabins</a>
+      <button class="refreshbtn" type="button" aria-label="Refresh" onclick="location.reload()">↻</button>
+    </span>
+  </div>
+</header>
+<main class="wrap" style="max-width:1060px">
+  <div class="gp-head">
+    <h1>Guest Photos</h1>
+    <p>Guest book pages and photos from folks who stayed at the Shanty and the Boathouse, going back to 2023.</p>
+    <div class="gp-count">408 photos — tap one to see it full size</div>
+  </div>
+  <div class="gp-grid">
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-12-13-chelsey-and-pete-guestbook-1.jpg" alt="Guest photo — Chelsey and Pete"><figcaption><strong>Chelsey and Pete</strong><span>December 13, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-12-03-austin-and-andrea-guestbook-1.jpg" alt="Guest photo — Austin and Andrea"><figcaption><strong>Austin and Andrea</strong><span>December 3, 2026 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-11-26-bridgette-and-jimi-guestbook-1.jpg" alt="Guest photo — Bridgette and Jimi"><figcaption><strong>Bridgette and Jimi</strong><span>November 26, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-11-25-anne-guestbook-1.jpg" alt="Guest photo — Anne"><figcaption><strong>Anne</strong><span>November 25, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-11-25-angela-edwards-guestbook-1.jpg" alt="Guest photo — Angela Edwards"><figcaption><strong>Angela Edwards</strong><span>November 25, 2026 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-11-15-josh-heather-and-brenden-guestbook-1.jpg" alt="Guest photo — Josh, Heather and Brenden"><figcaption><strong>Josh, Heather and Brenden</strong><span>November 15, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-11-12-sam-and-angela-guestbook-1.jpg" alt="Guest photo — Sam and Angela"><figcaption><strong>Sam and Angela</strong><span>November 12, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-11-08-sam-and-angela-guestbook-1.jpg" alt="Guest photo — Sam and Angela"><figcaption><strong>Sam and Angela</strong><span>November 8, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-11-08-nathaniel-and-andrea-guestbook-1.jpg" alt="Guest photo — Nathaniel and Andrea"><figcaption><strong>Nathaniel and Andrea</strong><span>November 8, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-10-25-joey-and-roxanne-guestbook-1.jpg" alt="Guest photo — Joey and Roxanne"><figcaption><strong>Joey and Roxanne</strong><span>October 25, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-10-19-doug-and-kayla-guestbook-1.jpg" alt="Guest photo — Doug and Kayla"><figcaption><strong>Doug and Kayla</strong><span>October 19, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-10-19-daniel-ginger-biff-and-cosmo-guestbook-1.jpg" alt="Guest photo — Daniel, Ginger, Biff and Cosmo"><figcaption><strong>Daniel, Ginger, Biff and Cosmo</strong><span>October 19, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-10-17-spencer-jen-jett-and-all-your-puppers-guestbook-1.jpg" alt="Guest photo — Spencer, Jen, Jett and all your puppers"><figcaption><strong>Spencer, Jen, Jett and all your puppers</strong><span>October 17, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-10-16-walter-and-lynda-guestbook-1.jpg" alt="Guest photo — Walter and Lynda"><figcaption><strong>Walter and Lynda</strong><span>October 16, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-10-09-genesis-guestbook-1.jpg" alt="Guest photo — Genesis"><figcaption><strong>Genesis</strong><span>October 9, 2026 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-10-05-kristal-lindsey-and-collins-guestbook-1.jpg" alt="Guest photo — Kristal, Lindsey and Collins"><figcaption><strong>Kristal, Lindsey and Collins</strong><span>October 5, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-10-05-again-bess-family-guestbook-1.jpg" alt="Guest photo — again, Bess family"><figcaption><strong>again, Bess family</strong><span>October 5, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-10-04-lindsey-akers-guestbook-1.jpg" alt="Guest photo — Lindsey Akers"><figcaption><strong>Lindsey Akers</strong><span>October 4, 2026 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-10-04-heather-lee-hitchcock-guestphoto-1.jpg" alt="Guest photo — Heather Lee Hitchcock"><figcaption><strong>Heather Lee Hitchcock</strong><span>October 4, 2026 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-09-11-noah-and-alexandria-guestbook-1.jpg" alt="Guest photo — Noah and Alexandria"><figcaption><strong>Noah and Alexandria</strong><span>September 11, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-09-08-hannah-morgan-guestbook-1.jpg" alt="Guest photo — Hannah Morgan"><figcaption><strong>Hannah Morgan</strong><span>September 8, 2026 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-09-08-christina-and-wayne-guestbook-1.jpg" alt="Guest photo — Christina and Wayne"><figcaption><strong>Christina and Wayne</strong><span>September 8, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-09-07-wayne-christina-houston-guestphoto-1.jpg" alt="Guest photo — Wayne-Christina Houston"><figcaption><strong>Wayne-Christina Houston</strong><span>September 7, 2026 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-30-shelby-and-sam-guestbook-1.jpg" alt="Guest photo — Shelby and Sam"><figcaption><strong>Shelby and Sam</strong><span>August 30, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-30-manns-family-guestbook-1.jpg" alt="Guest photo — Manns family"><figcaption><strong>Manns family</strong><span>August 30, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-30-leah-becky-sadie-and-bruce-guestbook-1.jpg" alt="Guest photo — Leah, Becky, Sadie and Bruce"><figcaption><strong>Leah, Becky, Sadie and Bruce</strong><span>August 30, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-30-kelsey-guestbook-1.jpg" alt="Guest photo — Kelsey"><figcaption><strong>Kelsey</strong><span>August 30, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-30-daniel-and-brandi-and-congrats-on-10-yea-guestbook-1.jpg" alt="Guest photo — Daniel and Brandi and congrats on 10 years"><figcaption><strong>Daniel and Brandi and congrats on 10 years</strong><span>August 30, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-30-brandi-morrison-guestphoto-1.jpg" alt="Guest photo — Brandi Morrison"><figcaption><strong>Brandi Morrison</strong><span>August 30, 2026 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-25-barry-and-kimberley-guestbook-1.jpg" alt="Guest photo — Barry and Kimberley"><figcaption><strong>Barry and Kimberley</strong><span>August 25, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-21-shelby-lynn-halladay-guestphoto-1.jpg" alt="Guest photo — Shelby Lynn Halladay"><figcaption><strong>Shelby Lynn Halladay</strong><span>August 21, 2026 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-16-doug-megan-and-fritzi-guestbook-1.jpg" alt="Guest photo — Doug, Megan and Fritzi"><figcaption><strong>Doug, Megan and Fritzi</strong><span>August 16, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-16-desiree-and-axton-guestbook-1.jpg" alt="Guest photo — Desiree and Axton"><figcaption><strong>Desiree and Axton</strong><span>August 16, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-13-steve-and-lorna-guestbook-1.jpg" alt="Guest photo — Steve and Lorna"><figcaption><strong>Steve and Lorna</strong><span>August 13, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-13-brittany-guestbook-1.jpg" alt="Guest photo — Brittany"><figcaption><strong>Brittany</strong><span>August 13, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-08-02-landon-and-addison-and-congratulations-guestbook-1.jpg" alt="Guest photo — Landon and Addison and congratulations"><figcaption><strong>Landon and Addison and congratulations</strong><span>August 2, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-30-thank-you-guestbook-1.jpg" alt="Guest photo — Thank you"><figcaption><strong>Thank you</strong><span>July 30, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-30-jason-and-melissa-guestbook-1.jpg" alt="Guest photo — Jason and Melissa"><figcaption><strong>Jason and Melissa</strong><span>July 30, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-30-galloway-family-guestbook-1.jpg" alt="Guest photo — Galloway family"><figcaption><strong>Galloway family</strong><span>July 30, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-25-jason-and-deysi-guestbook-1.jpg" alt="Guest photo — Jason and Deysi"><figcaption><strong>Jason and Deysi</strong><span>July 25, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-19-will-and-lanice-guestbook-1.jpg" alt="Guest photo — Will and Lanice"><figcaption><strong>Will and Lanice</strong><span>July 19, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-19-tori-and-blake-guestbook-1.jpg" alt="Guest photo — Tori and Blake"><figcaption><strong>Tori and Blake</strong><span>July 19, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-19-thank-you-guestbook-1.jpg" alt="Guest photo — Thank you"><figcaption><strong>Thank you</strong><span>July 19, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-19-amanda-and-hank-guestbook-1.jpg" alt="Guest photo — Amanda and Hank"><figcaption><strong>Amanda and Hank</strong><span>July 19, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-17-thank-you-guestbook-1.jpg" alt="Guest photo — Thank you"><figcaption><strong>Thank you</strong><span>July 17, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-16-roseline-ducatel-torres-guestphoto-1.jpg" alt="Guest photo — Roseline Ducatel Torres"><figcaption><strong>Roseline Ducatel Torres</strong><span>July 16, 2026 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-12-jody-jess-and-thomas-guestbook-1.jpg" alt="Guest photo — Jody, Jess and Thomas"><figcaption><strong>Jody, Jess and Thomas</strong><span>July 12, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-06-walker-megan-sweet-aubrey-and-hank-guestbook-1.jpg" alt="Guest photo — Walker, Megan, sweet Aubrey and Hank"><figcaption><strong>Walker, Megan, sweet Aubrey and Hank</strong><span>July 6, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-06-cameron-and-kateri-guestbook-1.jpg" alt="Guest photo — Cameron and Kateri"><figcaption><strong>Cameron and Kateri</strong><span>July 6, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-05-jordon-bratcher-guestphoto-1.jpg" alt="Guest photo — Jordon Bratcher"><figcaption><strong>Jordon Bratcher</strong><span>July 5, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-02-will-and-gabbie-guestbook-1.jpg" alt="Guest photo — Will and Gabbie"><figcaption><strong>Will and Gabbie</strong><span>July 2, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-07-02-kevin-and-shae-guestbook-1.jpg" alt="Guest photo — Kevin and Shae"><figcaption><strong>Kevin and Shae</strong><span>July 2, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-06-29-nick-martha-charlie-addeline-and-smokey-guestbook-1.jpg" alt="Guest photo — Nick, Martha, Charlie, Addeline and Smokey"><figcaption><strong>Nick, Martha, Charlie, Addeline and Smokey</strong><span>June 29, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-06-29-nick-martha-charlie-addeline-and-smokey-guestbook-1-3.jpg" alt="Guest photo — Nick, Martha, Charlie, Addeline and Smokey"><figcaption><strong>Nick, Martha, Charlie, Addeline and Smokey</strong><span>June 29, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-06-29-nick-martha-charlie-addeline-and-smokey-guestbook-1-2.jpg" alt="Guest photo — Nick, Martha, Charlie, Addeline and Smokey"><figcaption><strong>Nick, Martha, Charlie, Addeline and Smokey</strong><span>June 29, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-06-29-douglas-and-lily-guestbook-1.jpg" alt="Guest photo — Douglas and Lily"><figcaption><strong>Douglas and Lily</strong><span>June 29, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-06-28-they-will-miss-you-jessica-guestbook-1.jpg" alt="Guest photo — They will miss you, Jessica"><figcaption><strong>They will miss you, Jessica</strong><span>June 28, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-06-28-katysue-guestbook-1.jpg" alt="Guest photo — KatySue"><figcaption><strong>KatySue</strong><span>June 28, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-06-25-katysue-pillsbury-guestphoto-1.jpg" alt="Guest photo — KatySue Pillsbury"><figcaption><strong>KatySue Pillsbury</strong><span>June 25, 2026 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-06-21-billy-joe-and-alina-guestbook-1.jpg" alt="Guest photo — Billy Joe and Alina"><figcaption><strong>Billy Joe and Alina</strong><span>June 21, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-06-18-michelle-and-molly-guestbook-1.jpg" alt="Guest photo — Michelle and Molly"><figcaption><strong>Michelle and Molly</strong><span>June 18, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-06-14-owen-sarah-and-rugby-guestbook-1.jpg" alt="Guest photo — Owen, Sarah and Rugby"><figcaption><strong>Owen, Sarah and Rugby</strong><span>June 14, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-06-14-lesley-and-anna-guestbook-1.jpg" alt="Guest photo — Lesley and Anna"><figcaption><strong>Lesley and Anna</strong><span>June 14, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-06-05-mason-and-christin-guestbook-1.jpg" alt="Guest photo — Mason and Christin"><figcaption><strong>Mason and Christin</strong><span>June 5, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-05-28-nathan-and-brianna-guestbook-1.jpg" alt="Guest photo — Nathan and Brianna"><figcaption><strong>Nathan and Brianna</strong><span>May 28, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-05-25-l-joanna-coop-and-jesus-guestbook-1.jpg" alt="Guest photo — l, Joanna, Coop and Jesus"><figcaption><strong>l, Joanna, Coop and Jesus</strong><span>May 25, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-05-22-brayden-and-laney-guestbook-1.jpg" alt="Guest photo — Brayden and Laney"><figcaption><strong>Brayden and Laney</strong><span>May 22, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-05-20-dwayne-and-leslie-guestbook-1.jpg" alt="Guest photo — Dwayne and Leslie"><figcaption><strong>Dwayne and Leslie</strong><span>May 20, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-05-18-kelly-beth-and-kimberley-guestbook-1.jpg" alt="Guest photo — Kelly, Beth and Kimberley"><figcaption><strong>Kelly, Beth and Kimberley</strong><span>May 18, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-05-15-so-much-tom-and-kim-guestbook-1.jpg" alt="Guest photo — so much, Tom  and Kim"><figcaption><strong>so much, Tom  and Kim</strong><span>May 15, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-05-13-marshall-lucy-and-lilah-guestbook-1.jpg" alt="Guest photo — Marshall, Lucy and Lilah"><figcaption><strong>Marshall, Lucy and Lilah</strong><span>May 13, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-05-11-we-are-so-glad-you-enjoyed-your-stay-guestbook-1.jpg" alt="Guest photo — We are so glad you enjoyed your stay"><figcaption><strong>We are so glad you enjoyed your stay</strong><span>May 11, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-05-09-riley-and-faith-it-sure-does-guestbook-1.jpg" alt="Guest photo — Riley and Faith, it sure does"><figcaption><strong>Riley and Faith, it sure does</strong><span>May 9, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-05-09-justin-and-jessica-guestbook-1.jpg" alt="Guest photo — Justin and Jessica"><figcaption><strong>Justin and Jessica</strong><span>May 9, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-05-06-cleo-and-stephanie-it-was-great-meeting--guestbook-1.jpg" alt="Guest photo — Cleo and Stephanie, it was great meeting you both"><figcaption><strong>Cleo and Stephanie, it was great meeting you both</strong><span>May 6, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-05-05-cleo-and-stephanie-guestbook-1.jpg" alt="Guest photo — Cleo and Stephanie"><figcaption><strong>Cleo and Stephanie</strong><span>May 5, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-04-28-jimmy-and-koty-guestbook-1.jpg" alt="Guest photo — Jimmy and Koty"><figcaption><strong>Jimmy and Koty</strong><span>April 28, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-04-28-ashley-and-louise-guestbook-1.jpg" alt="Guest photo — Ashley and Louise"><figcaption><strong>Ashley and Louise</strong><span>April 28, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-04-25-dewitt-ramona-and-daisy-guestbook-1.jpg" alt="Guest photo — Dewitt, Ramona and Daisy"><figcaption><strong>Dewitt, Ramona and Daisy</strong><span>April 25, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-04-13-for-the-painted-rock-guestbook-1.jpg" alt="Guest photo — for the painted rock"><figcaption><strong>for the painted rock</strong><span>April 13, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-04-11-scott-and-christy-guestbook-1.jpg" alt="Guest photo — Scott and Christy"><figcaption><strong>Scott and Christy</strong><span>April 11, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-04-05-wilmer-destiny-amaya-and-luna-guestbook-1.jpg" alt="Guest photo — Wilmer, Destiny, Amaya and Luna"><figcaption><strong>Wilmer, Destiny, Amaya and Luna</strong><span>April 5, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-04-05-daniel-ashley-noah-and-cayden-guestbook-1.jpg" alt="Guest photo — Daniel, Ashley, Noah and Cayden"><figcaption><strong>Daniel, Ashley, Noah and Cayden</strong><span>April 5, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-04-03-caribe-lesley-and-nova-guestbook-1.jpg" alt="Guest photo — Caribe, Lesley and Nova"><figcaption><strong>Caribe, Lesley and Nova</strong><span>April 3, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-04-02-adam-and-sarah-guestbook-1.jpg" alt="Guest photo — Adam and Sarah"><figcaption><strong>Adam and Sarah</strong><span>April 2, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-04-01-sam-blakeley-and-zoro-guestbook-1.jpg" alt="Guest photo — Sam, Blakeley and Zoro"><figcaption><strong>Sam, Blakeley and Zoro</strong><span>April 1, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-03-30-alexa-and-edith-guestbook-1.jpg" alt="Guest photo — Alexa and Edith"><figcaption><strong>Alexa and Edith</strong><span>March 30, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-03-29-shawn-and-alexis-guestbook-1.jpg" alt="Guest photo — Shawn and Alexis"><figcaption><strong>Shawn and Alexis</strong><span>March 29, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-03-20-michael-and-ashley-guestbook-1.jpg" alt="Guest photo — Michael and Ashley"><figcaption><strong>Michael and Ashley</strong><span>March 20, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-03-20-cynthia-guestbook-1.jpg" alt="Guest photo — Cynthia"><figcaption><strong>Cynthia</strong><span>March 20, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-03-17-michael-and-ashley-guestbook-1.jpg" alt="Guest photo — Michael and Ashley"><figcaption><strong>Michael and Ashley</strong><span>March 17, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-03-12-thank-you-guestbook-1.jpg" alt="Guest photo — Thank you"><figcaption><strong>Thank you</strong><span>March 12, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-03-11-andrew-celine-frances-maren-and-rainy-guestbook-1.jpg" alt="Guest photo — Andrew, Celine, Frances, Maren and Rainy"><figcaption><strong>Andrew, Celine, Frances, Maren and Rainy</strong><span>March 11, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-03-10-for-gracing-us-with-your-presence-once-m-guestbook-1.jpg" alt="Guest photo — for gracing us with your presence once more"><figcaption><strong>for gracing us with your presence once more</strong><span>March 10, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-03-08-melissa-josh-alivia-and-jamyse-guestbook-1.jpg" alt="Guest photo — Melissa, Josh, Alivia and Jamyse"><figcaption><strong>Melissa, Josh, Alivia and Jamyse</strong><span>March 8, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-03-04-roberto-blanca-and-isais-guestbook-1.jpg" alt="Guest photo — Roberto, Blanca and Isais"><figcaption><strong>Roberto, Blanca and Isais</strong><span>March 4, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-03-01-grayson-and-alexandria-guestbook-1.jpg" alt="Guest photo — Grayson and Alexandria"><figcaption><strong>Grayson and Alexandria</strong><span>March 1, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-02-27-thank-you-guestbook-1.jpg" alt="Guest photo — Thank you"><figcaption><strong>Thank you</strong><span>February 27, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-02-23-jason-and-sara-guestbook-1.jpg" alt="Guest photo — Jason and Sara"><figcaption><strong>Jason and Sara</strong><span>February 23, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-02-16-brianna-and-serenity-guestbook-1.jpg" alt="Guest photo — Brianna and Serenity"><figcaption><strong>Brianna and Serenity</strong><span>February 16, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-02-15-evan-guestbook-1.jpg" alt="Guest photo — Evan"><figcaption><strong>Evan</strong><span>February 15, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2026-01-24-thank-you-guestbook-1.jpg" alt="Guest photo — Thank you"><figcaption><strong>Thank you</strong><span>January 24, 2026</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-12-26-all-so-much-guestbook-1.jpg" alt="Guest photo — all so much"><figcaption><strong>all so much</strong><span>December 26, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-12-07-stephanie-and-woodford-guestbook-1.jpg" alt="Guest photo — Stephanie and Woodford"><figcaption><strong>Stephanie and Woodford</strong><span>December 7, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-11-30-alisha-guestbook-1.jpg" alt="Guest photo — Alisha"><figcaption><strong>Alisha</strong><span>November 30, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-11-29-jonathan-traci-and-sweet-odie-guestbook-1.jpg" alt="Guest photo — Jonathan, Traci and sweet Odie"><figcaption><strong>Jonathan, Traci and sweet Odie</strong><span>November 29, 2025 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-11-28-jonathan-mckinnon-guestbook-1.jpg" alt="Guest photo — Jonathan McKinnon"><figcaption><strong>Jonathan McKinnon</strong><span>November 28, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-11-27-shannon-and-benji-guestbook-1.jpg" alt="Guest photo — Shannon and Benji"><figcaption><strong>Shannon and Benji</strong><span>November 27, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-11-23-ronnie-and-gloria-guestbook-1.jpg" alt="Guest photo — Ronnie and Gloria"><figcaption><strong>Ronnie and Gloria</strong><span>November 23, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-11-23-edward-and-katia-guestbook-1.jpg" alt="Guest photo — Edward and Katia"><figcaption><strong>Edward and Katia</strong><span>November 23, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-11-09-richard-lynda-anna-kate-and-alexis-guestbook-1.jpg" alt="Guest photo — Richard, Lynda, Anna-Kate and Alexis"><figcaption><strong>Richard, Lynda, Anna-Kate and Alexis</strong><span>November 9, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-11-09-briar-jason-and-gumbo-guestbook-1.jpg" alt="Guest photo — Briar, Jason and Gumbo"><figcaption><strong>Briar, Jason and Gumbo</strong><span>November 9, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-11-08-sacheen-morgan-guestphoto-1.jpg" alt="Guest photo — Sacheen Morgan"><figcaption><strong>Sacheen Morgan</strong><span>November 8, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-28-billy-and-crystal-guestbook-1.jpg" alt="Guest photo — Billy and Crystal"><figcaption><strong>Billy and Crystal</strong><span>October 28, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-26-grishom-family-guestbook-1.jpg" alt="Guest photo — Grishom Family"><figcaption><strong>Grishom Family</strong><span>October 26, 2025 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-23-brian-and-whittney-guestbook-1.jpg" alt="Guest photo — Brian and Whittney"><figcaption><strong>Brian and Whittney</strong><span>October 23, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-21-tom-and-joann-guestbook-1.jpg" alt="Guest photo — Tom and JoAnn"><figcaption><strong>Tom and JoAnn</strong><span>October 21, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-20-taylor-and-allison-guestbook-1.jpg" alt="Guest photo — Taylor and Allison"><figcaption><strong>Taylor and Allison</strong><span>October 20, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-20-nikki-and-tom-guestbook-1.jpg" alt="Guest photo — Nikki and Tom"><figcaption><strong>Nikki and Tom</strong><span>October 20, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-17-chris-and-evelyn-guestbook-1.jpg" alt="Guest photo — Chris and Evelyn"><figcaption><strong>Chris and Evelyn</strong><span>October 17, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-14-so-much-allana-and-jennifer-guestbook-1.jpg" alt="Guest photo — so much Allana and Jennifer"><figcaption><strong>so much Allana and Jennifer</strong><span>October 14, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-13-stephen-jessica-daizey-and-jumper-guestbook-1.jpg" alt="Guest photo — Stephen, Jessica, Daizey and Jumper"><figcaption><strong>Stephen, Jessica, Daizey and Jumper</strong><span>October 13, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-12-rockwell-family-guestbook-1.jpg" alt="Guest photo — Rockwell family"><figcaption><strong>Rockwell family</strong><span>October 12, 2025 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-09-janee-and-toby-guestbook-1.jpg" alt="Guest photo — Janee and Toby"><figcaption><strong>Janee and Toby</strong><span>October 9, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-02-bob-cindy-and-watson-guestbook-1.jpg" alt="Guest photo — Bob, Cindy and Watson"><figcaption><strong>Bob, Cindy and Watson</strong><span>October 2, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-10-02-beau-carisa-beans-and-macks-guestbook-1.jpg" alt="Guest photo — Beau, Carisa, Beans and Macks"><figcaption><strong>Beau, Carisa, Beans and Macks</strong><span>October 2, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-09-30-chris-mary-claire-and-oakley-guestbook-1.jpg" alt="Guest photo — Chris, Mary Claire and Oakley"><figcaption><strong>Chris, Mary Claire and Oakley</strong><span>September 30, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-09-28-jeremy-and-caleb-guestbook-1.jpg" alt="Guest photo — Jeremy and Caleb"><figcaption><strong>Jeremy and Caleb</strong><span>September 28, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-09-28-ethan-and-tiffany-guestbook-1.jpg" alt="Guest photo — Ethan and Tiffany"><figcaption><strong>Ethan and Tiffany</strong><span>September 28, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-09-26-daniel-keld-and-anny-guestbook-1.jpg" alt="Guest photo — Daniel, Keld and Anny"><figcaption><strong>Daniel, Keld and Anny</strong><span>September 26, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-09-21-shane-and-kelsi-guestbook-1.jpg" alt="Guest photo — Shane and Kelsi"><figcaption><strong>Shane and Kelsi</strong><span>September 21, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-09-20-rusty-williams-guestphoto-1.jpg" alt="Guest photo — Rusty Williams"><figcaption><strong>Rusty Williams</strong><span>September 20, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-09-20-rusty-and-cindy-guestbook-1.jpg" alt="Guest photo — Rusty and Cindy"><figcaption><strong>Rusty and Cindy</strong><span>September 20, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-09-15-steve-and-erin-guestbook-1.jpg" alt="Guest photo — Steve and Erin"><figcaption><strong>Steve and Erin</strong><span>September 15, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-09-14-erin-faulkner-guestphoto-1.jpg" alt="Guest photo — Erin Faulkner"><figcaption><strong>Erin Faulkner</strong><span>September 14, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-09-11-jon-irene-zane-tanner-guestbook-1.jpg" alt="Guest photo — Jon, Irene, Zane, Tanner"><figcaption><strong>Jon, Irene, Zane, Tanner</strong><span>September 11, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-09-07-you-are-most-welcome-ryan-and-tori-guestbook-1.jpg" alt="Guest photo — You are most welcome, Ryan and Tori"><figcaption><strong>You are most welcome, Ryan and Tori</strong><span>September 7, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-09-02-sonya-isabella-and-cassie-guestbook-1.jpg" alt="Guest photo — Sonya, Isabella and Cassie"><figcaption><strong>Sonya, Isabella and Cassie</strong><span>September 2, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-27-maddy-and-claire-guestbook-1.jpg" alt="Guest photo — Maddy and Claire"><figcaption><strong>Maddy and Claire</strong><span>August 27, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-27-hugh-and-danielle-guestbook-1.jpg" alt="Guest photo — Hugh and Danielle"><figcaption><strong>Hugh and Danielle</strong><span>August 27, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-21-sierra-and-marissah-and-tonka-guestbook-1.jpg" alt="Guest photo — Sierra and Marissah and Tonka"><figcaption><strong>Sierra and Marissah and Tonka</strong><span>August 21, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-19-colin-carly-and-your-4-footed-crew-guestbook-1.jpg" alt="Guest photo — Colin, Carly and your 4 footed crew 🐕"><figcaption><strong>Colin, Carly and your 4 footed crew 🐕</strong><span>August 19, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-18-shawn-and-laura-guestbook-1.jpg" alt="Guest photo — Shawn and Laura"><figcaption><strong>Shawn and Laura</strong><span>August 18, 2025 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-18-luis-zoraima-koda-and-joy-guestbook-1.jpg" alt="Guest photo — Luis, Zoraima, Koda and Joy"><figcaption><strong>Luis, Zoraima, Koda and Joy</strong><span>August 18, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-17-nehemiah-and-brittany-guestbook-1.jpg" alt="Guest photo — Nehemiah and Brittany"><figcaption><strong>Nehemiah and Brittany</strong><span>August 17, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-15-carrisa-and-nick-guestbook-1.jpg" alt="Guest photo — Carrisa and Nick"><figcaption><strong>Carrisa and Nick</strong><span>August 15, 2025 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-10-justin-and-meredith-guestbook-1.jpg" alt="Guest photo — Justin and Meredith"><figcaption><strong>Justin and Meredith</strong><span>August 10, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-10-dyer-family-guestbook-1.jpg" alt="Guest photo — Dyer family"><figcaption><strong>Dyer family</strong><span>August 10, 2025 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-06-alisha-brianna-serenity-and-joplin-guestbook-1.jpg" alt="Guest photo — Alisha, Brianna, Serenity and Joplin"><figcaption><strong>Alisha, Brianna, Serenity and Joplin</strong><span>August 6, 2025 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-03-jon-samantha-kree-and-ryker-guestbook-1.jpg" alt="Guest photo — Jon, Samantha, Kree and Ryker"><figcaption><strong>Jon, Samantha, Kree and Ryker</strong><span>August 3, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-08-02-boice-family-guestbook-1.jpg" alt="Guest photo — Boice family"><figcaption><strong>Boice family</strong><span>August 2, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-31-jeff-tanya-jon-and-jake-guestbook-1.jpg" alt="Guest photo — Jeff, Tanya, Jon and Jake"><figcaption><strong>Jeff, Tanya, Jon and Jake</strong><span>July 31, 2025 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-27-rhett-april-dylan-and-robbie-guestbook-1.jpg" alt="Guest photo — Rhett, April, Dylan and Robbie"><figcaption><strong>Rhett, April, Dylan and Robbie</strong><span>July 27, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-27-gabriel-and-hannah-guestbook-1.jpg" alt="Guest photo — Gabriel and Hannah"><figcaption><strong>Gabriel and Hannah</strong><span>July 27, 2025 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-27-april-chrestman-hannaman-guestphoto-1.jpg" alt="Guest photo — April Chrestman Hannaman"><figcaption><strong>April Chrestman Hannaman</strong><span>July 27, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-26-chad-and-abby-guestbook-1.jpg" alt="Guest photo — Chad and Abby"><figcaption><strong>Chad and Abby</strong><span>July 26, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-24-kyle-sarah-asher-and-adella-guestbook-1.jpg" alt="Guest photo — Kyle, Sarah, Asher and Adella"><figcaption><strong>Kyle, Sarah, Asher and Adella</strong><span>July 24, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-22-so-much-etta-lynn-amy-and-aspen-guestbook-1.jpg" alt="Guest photo — so much Etta, Lynn, Amy and Aspen"><figcaption><strong>so much Etta, Lynn, Amy and Aspen</strong><span>July 22, 2025 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-17-donny-and-jessica-guestbook-1.jpg" alt="Guest photo — Donny and Jessica"><figcaption><strong>Donny and Jessica</strong><span>July 17, 2025 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-14-eric-kayla-and-family-guestbook-1.jpg" alt="Guest photo — Eric, Kayla and family"><figcaption><strong>Eric, Kayla and family</strong><span>July 14, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-10-rick-and-karen-guestbook-1.jpg" alt="Guest photo — Rick and Karen"><figcaption><strong>Rick and Karen</strong><span>July 10, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-10-rick-and-karen-guestbook-1-2.jpg" alt="Guest photo — Rick and Karen"><figcaption><strong>Rick and Karen</strong><span>July 10, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-10-chad-and-kelly-guestbook-1.jpg" alt="Guest photo — Chad and Kelly"><figcaption><strong>Chad and Kelly</strong><span>July 10, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-07-06-we-are-in-our-third-year-and-loving-all--guestbook-1.jpg" alt="Guest photo — We are in our third year and loving all the compliments and"><figcaption><strong>We are in our third year and loving all the compliments and</strong><span>July 6, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-06-25-lynn-parker-guestphoto-1.jpg" alt="Guest photo — Lynn Parker"><figcaption><strong>Lynn Parker</strong><span>June 25, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-06-15-sacheen-morgan-guestbook-1.jpg" alt="Guest photo — Sacheen Morgan"><figcaption><strong>Sacheen Morgan</strong><span>June 15, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-04-24-bonnie-guestbook-1.jpg" alt="Guest photo — Bonnie"><figcaption><strong>Bonnie</strong><span>April 24, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-04-21-steve-and-angela-guestbook-1.jpg" alt="Guest photo — Steve and Angela"><figcaption><strong>Steve and Angela</strong><span>April 21, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-04-20-it-makes-us-so-happy-to-provide-a-solace-guestbook-1.jpg" alt="Guest photo — It makes us so happy to provide a solace for guests"><figcaption><strong>It makes us so happy to provide a solace for guests</strong><span>April 20, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-03-30-jeff-and-april-guestbook-1.jpg" alt="Guest photo — Jeff and April"><figcaption><strong>Jeff and April</strong><span>March 30, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-03-28-for-such-kind-words-guestbook-1.jpg" alt="Guest photo — for such kind words"><figcaption><strong>for such kind words</strong><span>March 28, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-03-26-for-this-lovely-reminder-guestbook-1.jpg" alt="Guest photo — for this lovely reminder"><figcaption><strong>for this lovely reminder</strong><span>March 26, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-03-24-to-our-guests-over-the-weekend-guestbook-1.jpg" alt="Guest photo — to our guests over the weekend"><figcaption><strong>to our guests over the weekend</strong><span>March 24, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-03-22-aron-and-eliana-guestbook-1.jpg" alt="Guest photo — Aron and Eliana"><figcaption><strong>Aron and Eliana</strong><span>March 22, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-03-16-so-much-guestbook-1.jpg" alt="Guest photo — so much"><figcaption><strong>so much</strong><span>March 16, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-03-15-so-much-guestbook-1.jpg" alt="Guest photo — so much"><figcaption><strong>so much</strong><span>March 15, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-03-14-brandy-bond-guestphoto-1.jpg" alt="Guest photo — Brandy Bond"><figcaption><strong>Brandy Bond</strong><span>March 14, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-03-13-amy-brower-guestphoto-1.jpg" alt="Guest photo — Amy Brower"><figcaption><strong>Amy Brower</strong><span>March 13, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-03-09-jessica-laura-and-kaylee-guestbook-1.jpg" alt="Guest photo — Jessica, Laura and Kaylee"><figcaption><strong>Jessica, Laura and Kaylee</strong><span>March 9, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-02-17-jeremy-and-crystal-guestbook-1.jpg" alt="Guest photo — Jeremy and Crystal"><figcaption><strong>Jeremy and Crystal</strong><span>February 17, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-02-17-jason-jenny-and-owen-guestbook-1.jpg" alt="Guest photo — Jason, Jenny and Owen"><figcaption><strong>Jason, Jenny and Owen</strong><span>February 17, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-02-15-cole-and-caroline-guestbook-1.jpg" alt="Guest photo — Cole and Caroline"><figcaption><strong>Cole and Caroline</strong><span>February 15, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-02-09-dustin-zoey-and-frost-guestbook-1.jpg" alt="Guest photo — Dustin, Zoey and Frost"><figcaption><strong>Dustin, Zoey and Frost</strong><span>February 9, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-02-01-richard-chantel-joslin-and-baby-niko-guestbook-1.jpg" alt="Guest photo — Richard, Chantel, Joslin, and baby Niko"><figcaption><strong>Richard, Chantel, Joslin, and baby Niko</strong><span>February 1, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-01-05-darius-hannah-and-bo-guestbook-1.jpg" alt="Guest photo — Darius, Hannah and Bo"><figcaption><strong>Darius, Hannah and Bo</strong><span>January 5, 2025</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2025-01-02-for-the-kind-words-guestbook-1.jpg" alt="Guest photo — for the kind words"><figcaption><strong>for the kind words</strong><span>January 2, 2025 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-31-john-and-dawn-guestbook-1.jpg" alt="Guest photo — John and Dawn"><figcaption><strong>John and Dawn</strong><span>December 31, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-30-ethan-and-eryn-guestbook-1.jpg" alt="Guest photo — Ethan and Eryn"><figcaption><strong>Ethan and Eryn</strong><span>December 30, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-29-ali-and-ty-guestbook-1.jpg" alt="Guest photo — Ali and Ty"><figcaption><strong>Ali and Ty</strong><span>December 29, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-26-brianna-williams-guestphoto-1.jpg" alt="Guest photo — BriAnna Williams"><figcaption><strong>BriAnna Williams</strong><span>December 26, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-26-bri-dylan-and-levi-guestbook-1.jpg" alt="Guest photo — Bri, Dylan and Levi"><figcaption><strong>Bri, Dylan and Levi</strong><span>December 26, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-23-so-much-guestbook-1.jpg" alt="Guest photo — so much"><figcaption><strong>so much</strong><span>December 23, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-22-justin-natalie-nina-and-jude-guestbook-1.jpg" alt="Guest photo — Justin, Natalie, Nina and Jude"><figcaption><strong>Justin, Natalie, Nina and Jude</strong><span>December 22, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-15-david-ginger-allie-and-if-course-smokie--guestbook-1.jpg" alt="Guest photo — David, Ginger, Allie and if course, Smokie Knox"><figcaption><strong>David, Ginger, Allie and if course, Smokie Knox</strong><span>December 15, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-15-billy-and-lindsay-guestbook-1.jpg" alt="Guest photo — Billy and Lindsay"><figcaption><strong>Billy and Lindsay</strong><span>December 15, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-14-chase-and-madison-guestbook-1.jpg" alt="Guest photo — Chase and Madison"><figcaption><strong>Chase and Madison</strong><span>December 14, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-13-nicole-marie-guestbook-1.jpg" alt="Guest photo — Nicole Marie"><figcaption><strong>Nicole Marie</strong><span>December 13, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-13-and-congratulations-jesse-nicole-and-of--guestbook-1.jpg" alt="Guest photo — and congratulations, Jesse, Nicole and of course Sadie"><figcaption><strong>and congratulations, Jesse, Nicole and of course Sadie</strong><span>December 13, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-09-for-the-kind-words-scott-and-whitney-guestbook-1.jpg" alt="Guest photo — for the kind words, Scott and Whitney"><figcaption><strong>for the kind words, Scott and Whitney</strong><span>December 9, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-02-dalton-gilhousen-guestbook-1.jpg" alt="Guest photo — Dalton Gilhousen"><figcaption><strong>Dalton Gilhousen</strong><span>December 2, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-02-dalton-and-destiny-guestbook-1.jpg" alt="Guest photo — Dalton and Destiny"><figcaption><strong>Dalton and Destiny</strong><span>December 2, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-01-unknown-guestbook-1.jpg" alt="Guest photo — unknown"><figcaption><strong>unknown</strong><span>December 1, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-01-unknown-guestbook-1-3.jpg" alt="Guest photo — unknown"><figcaption><strong>unknown</strong><span>December 1, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-12-01-unknown-guestbook-1-2.jpg" alt="Guest photo — unknown"><figcaption><strong>unknown</strong><span>December 1, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-11-27-bric-and-emily-guestbook-1.jpg" alt="Guest photo — Bric and Emily"><figcaption><strong>Bric and Emily</strong><span>November 27, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-11-25-tony-and-tracy-guestbook-1.jpg" alt="Guest photo — Tony and Tracy"><figcaption><strong>Tony and Tracy</strong><span>November 25, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-11-24-kristin-guestbook-1.jpg" alt="Guest photo — Kristin"><figcaption><strong>Kristin</strong><span>November 24, 2024 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-11-18-doc-and-anita-guestbook-1.jpg" alt="Guest photo — Doc and Anita"><figcaption><strong>Doc and Anita</strong><span>November 18, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-11-13-shawn-and-julie-guestbook-1.jpg" alt="Guest photo — Shawn and Julie"><figcaption><strong>Shawn and Julie</strong><span>November 13, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-11-10-derek-and-heather-guestbook-1.jpg" alt="Guest photo — Derek and Heather"><figcaption><strong>Derek and Heather</strong><span>November 10, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-11-07-bobby-and-bonnie-guestbook-1.jpg" alt="Guest photo — Bobby and Bonnie"><figcaption><strong>Bobby and Bonnie</strong><span>November 7, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-11-06-matt-jessica-and-grayson-guestbook-1.jpg" alt="Guest photo — Matt Jessica and Grayson"><figcaption><strong>Matt Jessica and Grayson</strong><span>November 6, 2024 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-11-04-mike-and-sabrina-guestbook-1.jpg" alt="Guest photo — Mike and Sabrina"><figcaption><strong>Mike and Sabrina</strong><span>November 4, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-11-03-jennifer-and-allana-guestbook-1.jpg" alt="Guest photo — Jennifer and Allana"><figcaption><strong>Jennifer and Allana</strong><span>November 3, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-11-03-gerardo-julia-christo-and-jess-guestbook-1.jpg" alt="Guest photo — Gerardo, Julia, Christo and Jess"><figcaption><strong>Gerardo, Julia, Christo and Jess</strong><span>November 3, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-30-jency-and-antonio-guestbook-1.jpg" alt="Guest photo — Jency and Antonio"><figcaption><strong>Jency and Antonio</strong><span>October 30, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-27-richard-and-linda-guestbook-1.jpg" alt="Guest photo — Richard and Linda"><figcaption><strong>Richard and Linda</strong><span>October 27, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-25-mark-denise-and-your-sweet-pups-gunner-a-guestbook-1.jpg" alt="Guest photo — Mark, Denise and your sweet pups, Gunner and Maggie"><figcaption><strong>Mark, Denise and your sweet pups, Gunner and Maggie</strong><span>October 25, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-24-al-and-joy-guestbook-1.jpg" alt="Guest photo — Al and Joy"><figcaption><strong>Al and Joy</strong><span>October 24, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-23-michael-and-karen-guestbook-1.jpg" alt="Guest photo — Michael and Karen"><figcaption><strong>Michael and Karen</strong><span>October 23, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-22-ellie-guestbook-1.jpg" alt="Guest photo — Ellie"><figcaption><strong>Ellie</strong><span>October 22, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-20-billy-teresa-dotty-and-winston-guestbook-1.jpg" alt="Guest photo — Billy, Teresa, Dotty and Winston"><figcaption><strong>Billy, Teresa, Dotty and Winston</strong><span>October 20, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-19-rose-guestbook-1.jpg" alt="Guest photo — Rose"><figcaption><strong>Rose</strong><span>October 19, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-18-for-the-kind-words-guestbook-1.jpg" alt="Guest photo — for the kind words"><figcaption><strong>for the kind words</strong><span>October 18, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-15-alexis-liam-blakely-and-theo-guestbook-1.jpg" alt="Guest photo — Alexis, Liam, Blakely and Theo"><figcaption><strong>Alexis, Liam, Blakely and Theo</strong><span>October 15, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-13-kylee-bailey-sara-channon-tessa-and-anna-guestbook-1.jpg" alt="Guest photo — Kylee, Bailey, Sara, Channon, Tessa and Anna"><figcaption><strong>Kylee, Bailey, Sara, Channon, Tessa and Anna</strong><span>October 13, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-11-madison-guestbook-1.jpg" alt="Guest photo — Madison"><figcaption><strong>Madison</strong><span>October 11, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-11-leigh-guestbook-1.jpg" alt="Guest photo — Leigh"><figcaption><strong>Leigh</strong><span>October 11, 2024 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-10-lori-padberg-guestphoto-1.jpg" alt="Guest photo — Lori Padberg"><figcaption><strong>Lori Padberg</strong><span>October 10, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-10-lori-brad-brandy-and-blake-guestbook-1.jpg" alt="Guest photo — Lori, Brad, Brandy and Blake"><figcaption><strong>Lori, Brad, Brandy and Blake</strong><span>October 10, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-08-for-choosing-us-guestbook-1.jpg" alt="Guest photo — for choosing us"><figcaption><strong>for choosing us</strong><span>October 8, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-03-karl-and-melissa-guestbook-1.jpg" alt="Guest photo — Karl and Melissa"><figcaption><strong>Karl and Melissa</strong><span>October 3, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-02-we-are-so-glad-you-enjoyed-the-shanty-guestbook-1.jpg" alt="Guest photo — We are so glad you enjoyed the Shanty"><figcaption><strong>We are so glad you enjoyed the Shanty</strong><span>October 2, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-10-01-so-much-guestbook-1.jpg" alt="Guest photo — so much"><figcaption><strong>so much</strong><span>October 1, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-29-krystall-taylor-lindsay-guestbook-1.jpg" alt="Guest photo — Krystall Taylor Lindsay"><figcaption><strong>Krystall Taylor Lindsay</strong><span>September 29, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-29-keven-and-krystall-guestbook-1.jpg" alt="Guest photo — Keven and Krystall"><figcaption><strong>Keven and Krystall</strong><span>September 29, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-26-zachary-and-lexi-guestbook-1.jpg" alt="Guest photo — Zachary and Lexi"><figcaption><strong>Zachary and Lexi</strong><span>September 26, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-25-steven-and-shannon-guestbook-1.jpg" alt="Guest photo — Steven and Shannon"><figcaption><strong>Steven and Shannon</strong><span>September 25, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-23-charles-and-bekah-guestbook-1.jpg" alt="Guest photo — Charles and Bekah"><figcaption><strong>Charles and Bekah</strong><span>September 23, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-21-carter-and-horn-family-guestbook-1.jpg" alt="Guest photo — Carter and Horn family"><figcaption><strong>Carter and Horn family</strong><span>September 21, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-20-ambrose-and-christy-guestbook-1.jpg" alt="Guest photo — Ambrose and Christy"><figcaption><strong>Ambrose and Christy</strong><span>September 20, 2024 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-17-tom-and-nina-guestbook-1.jpg" alt="Guest photo — Tom and Nina"><figcaption><strong>Tom and Nina</strong><span>September 17, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-15-luis-alina-alinas-and-ian-guestbook-1.jpg" alt="Guest photo — Luis, Alina, Alinas and Ian"><figcaption><strong>Luis, Alina, Alinas and Ian</strong><span>September 15, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-15-brandy-and-scotty-guestbook-1.jpg" alt="Guest photo — Brandy and Scotty"><figcaption><strong>Brandy and Scotty</strong><span>September 15, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-13-kevin-and-becky-guestbook-1.jpg" alt="Guest photo — Kevin and Becky"><figcaption><strong>Kevin and Becky</strong><span>September 13, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-10-donna-mask-garrett-guestphoto-1.jpg" alt="Guest photo — Donna Mask Garrett"><figcaption><strong>Donna Mask Garrett</strong><span>September 10, 2024 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-10-bryanna-guestbook-1.jpg" alt="Guest photo — Bryanna"><figcaption><strong>Bryanna</strong><span>September 10, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-08-richard-and-donna-guestbook-1.jpg" alt="Guest photo — Richard and Donna"><figcaption><strong>Richard and Donna</strong><span>September 8, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-08-lisa-and-denise-guestbook-1.jpg" alt="Guest photo — Lisa and Denise"><figcaption><strong>Lisa and Denise</strong><span>September 8, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-01-wilson-family-guestbook-1.jpg" alt="Guest photo — Wilson family"><figcaption><strong>Wilson family</strong><span>September 1, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-09-01-enough-guestbook-1.jpg" alt="Guest photo — enough"><figcaption><strong>enough</strong><span>September 1, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-31-kristie-butler-guestphoto-1.jpg" alt="Guest photo — Kristie Butler"><figcaption><strong>Kristie Butler</strong><span>August 31, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-30-kristie-butler-guestphoto-1.jpg" alt="Guest photo — Kristie Butler"><figcaption><strong>Kristie Butler</strong><span>August 30, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-27-john-lana-maryann-and-janice-guestbook-1.jpg" alt="Guest photo — John, Lana, Maryann and Janice"><figcaption><strong>John, Lana, Maryann and Janice</strong><span>August 27, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-25-so-much-guestbook-1.jpg" alt="Guest photo — so much"><figcaption><strong>so much</strong><span>August 25, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-25-beto-and-amanda-guestbook-1.jpg" alt="Guest photo — Beto and Amanda"><figcaption><strong>Beto and Amanda</strong><span>August 25, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-23-cheryl-david-and-of-course-charlie-higgi-guestbook-1.jpg" alt="Guest photo — Cheryl, David and of course Charlie Higgintoot"><figcaption><strong>Cheryl, David and of course Charlie Higgintoot</strong><span>August 23, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-22-so-much-guestbook-1.jpg" alt="Guest photo — so much"><figcaption><strong>so much</strong><span>August 22, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-19-fiona-guestbook-1.jpg" alt="Guest photo — Fiona"><figcaption><strong>Fiona</strong><span>August 19, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-18-perryon-and-catelyn-guestbook-1.jpg" alt="Guest photo — Perryon and Catelyn"><figcaption><strong>Perryon and Catelyn</strong><span>August 18, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-18-anna-guestbook-1.jpg" alt="Guest photo — Anna"><figcaption><strong>Anna</strong><span>August 18, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-15-eddie-and-aaron-guestbook-1.jpg" alt="Guest photo — Eddie and Aaron"><figcaption><strong>Eddie and Aaron</strong><span>August 15, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-15-anne-hemi-and-cuda-guestbook-1.jpg" alt="Guest photo — Anne, Hemi and Cuda"><figcaption><strong>Anne, Hemi and Cuda</strong><span>August 15, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-14-chelsea-and-luke-we-are-very-glad-you-en-guestbook-1.jpg" alt="Guest photo — Chelsea and Luke, we are very glad you enjoyed your short ti"><figcaption><strong>Chelsea and Luke, we are very glad you enjoyed your short ti</strong><span>August 14, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-13-alyssa-and-jeremy-guestbook-1.jpg" alt="Guest photo — Alyssa and Jeremy"><figcaption><strong>Alyssa and Jeremy</strong><span>August 13, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-11-bryan-gabby-and-pilar-guestbook-1.jpg" alt="Guest photo — Bryan, Gabby and Pilar"><figcaption><strong>Bryan, Gabby and Pilar</strong><span>August 11, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-08-04-emma-and-kevin-guestbook-1.jpg" alt="Guest photo — Emma and Kevin"><figcaption><strong>Emma and Kevin</strong><span>August 4, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-29-shana-and-nate-guestbook-1.jpg" alt="Guest photo — Shana and Nate"><figcaption><strong>Shana and Nate</strong><span>July 29, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-28-soooo-much-guestbook-1.jpg" alt="Guest photo — soooo much"><figcaption><strong>soooo much</strong><span>July 28, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-26-ariel-shawn-aurora-max-and-gus-guestbook-1.jpg" alt="Guest photo — Ariel, Shawn, Aurora, Max and Gus"><figcaption><strong>Ariel, Shawn, Aurora, Max and Gus</strong><span>July 26, 2024 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-23-michael-and-danna-guestbook-1.jpg" alt="Guest photo — Michael and Danna"><figcaption><strong>Michael and Danna</strong><span>July 23, 2024 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-22-maurice-sandra-jasper-and-danielle-guestbook-1.jpg" alt="Guest photo — Maurice, Sandra, Jasper, and Danielle"><figcaption><strong>Maurice, Sandra, Jasper, and Danielle</strong><span>July 22, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-21-britt-and-brandy-guestbook-1.jpg" alt="Guest photo — Britt and Brandy"><figcaption><strong>Britt and Brandy</strong><span>July 21, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-18-for-such-kind-words-guestbook-1.jpg" alt="Guest photo — for such kind words"><figcaption><strong>for such kind words</strong><span>July 18, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-17-michelle-we-are-so-glad-you-found-some-t-guestbook-1.jpg" alt="Guest photo — Michelle, we are so glad you found some time away for yourse"><figcaption><strong>Michelle, we are so glad you found some time away for yourse</strong><span>July 17, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-16-andrew-and-cindy-guestbook-1.jpg" alt="Guest photo — Andrew and Cindy"><figcaption><strong>Andrew and Cindy</strong><span>July 16, 2024 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-14-hunter-samantha-and-gonzo-guestbook-1.jpg" alt="Guest photo — Hunter, Samantha, and Gonzo"><figcaption><strong>Hunter, Samantha, and Gonzo</strong><span>July 14, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-14-chris-and-patti-guestbook-1.jpg" alt="Guest photo — Chris and Patti"><figcaption><strong>Chris and Patti</strong><span>July 14, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-12-crystal-guestbook-1.jpg" alt="Guest photo — Crystal"><figcaption><strong>Crystal</strong><span>July 12, 2024 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-11-we-hope-you-had-a-good-time-paul-griffin-guestbook-1.jpg" alt="Guest photo — We hope you had a good time Paul, Griffin and Lucas"><figcaption><strong>We hope you had a good time Paul, Griffin and Lucas</strong><span>July 11, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-11-so-much-toby-april-and-lincoln-guestbook-1.jpg" alt="Guest photo — so much Toby, April and Lincoln"><figcaption><strong>so much Toby, April and Lincoln</strong><span>July 11, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-10-mariah-jay-ryder-theo-and-westlyn-guestbook-1.jpg" alt="Guest photo — Mariah, Jay, Ryder, Theo and Westlyn"><figcaption><strong>Mariah, Jay, Ryder, Theo and Westlyn</strong><span>July 10, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-08-so-much-guestbook-1.jpg" alt="Guest photo — so much"><figcaption><strong>so much</strong><span>July 8, 2024 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-07-steve-and-marcia-guestbook-1.jpg" alt="Guest photo — Steve and Marcia"><figcaption><strong>Steve and Marcia</strong><span>July 7, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-07-dusty-lindsay-and-isla-guestbook-1.jpg" alt="Guest photo — Dusty, Lindsay and Isla"><figcaption><strong>Dusty, Lindsay and Isla</strong><span>July 7, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-05-dan-hope-cash-and-avery-guestbook-1.jpg" alt="Guest photo — Dan, Hope, Cash and Avery"><figcaption><strong>Dan, Hope, Cash and Avery</strong><span>July 5, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-05-bob-and-bonnie-guestbook-1.jpg" alt="Guest photo — Bob and Bonnie"><figcaption><strong>Bob and Bonnie</strong><span>July 5, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-07-01-so-much-guestbook-1.jpg" alt="Guest photo — so much"><figcaption><strong>so much</strong><span>July 1, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-30-liz-charles-ricky-chelsie-and-devon-guestbook-1.jpg" alt="Guest photo — Liz, Charles, Ricky, Chelsie and Devon"><figcaption><strong>Liz, Charles, Ricky, Chelsie and Devon</strong><span>June 30, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-29-kristan-rebecca-guestbook-1.jpg" alt="Guest photo — Kristan, Rebecca"><figcaption><strong>Kristan, Rebecca</strong><span>June 29, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-23-we-are-glad-you-had-a-great-birthday-cel-guestbook-1.jpg" alt="Guest photo — We are glad you had a great birthday celebration"><figcaption><strong>We are glad you had a great birthday celebration</strong><span>June 23, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-23-happy-5th-anniversary-david-and-jessica-guestbook-1.jpg" alt="Guest photo — Happy 5th anniversary David and Jessica"><figcaption><strong>Happy 5th anniversary David and Jessica</strong><span>June 23, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-22-tucker-and-michaela-guestbook-1.jpg" alt="Guest photo — Tucker and Michaela"><figcaption><strong>Tucker and Michaela</strong><span>June 22, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-19-it-was-great-having-you-kale-and-kyra-guestbook-1.jpg" alt="Guest photo — It was great having you Kale and Kyra"><figcaption><strong>It was great having you Kale and Kyra</strong><span>June 19, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-18-robert-and-efje-guestbook-1.jpg" alt="Guest photo — Robert and Efje"><figcaption><strong>Robert and Efje</strong><span>June 18, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-16-it-was-great-meeting-you-victoria-and-ch-guestbook-1.jpg" alt="Guest photo — It was great meeting you Victoria and Chris"><figcaption><strong>It was great meeting you Victoria and Chris</strong><span>June 16, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-14-lol-jess-guestbook-1.jpg" alt="Guest photo — Lol, Jess"><figcaption><strong>Lol, Jess</strong><span>June 14, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-13-jaron-and-brandi-guestbook-1.jpg" alt="Guest photo — Jaron and Brandi"><figcaption><strong>Jaron and Brandi</strong><span>June 13, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-09-yusel-freddy-and-claudio-guestbook-1.jpg" alt="Guest photo — Yusel, Freddy and Claudio"><figcaption><strong>Yusel, Freddy and Claudio</strong><span>June 9, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-09-davis-and-shannon-guestbook-1.jpg" alt="Guest photo — Davis and Shannon"><figcaption><strong>Davis and Shannon</strong><span>June 9, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-07-alex-guestbook-1.jpg" alt="Guest photo — Alex"><figcaption><strong>Alex</strong><span>June 7, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-06-alex-emma-and-simba-guestbook-1.jpg" alt="Guest photo — Alex, Emma and Simba"><figcaption><strong>Alex, Emma and Simba</strong><span>June 6, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-04-sacheen-morgan-guestphoto-1.jpg" alt="Guest photo — Sacheen Morgan"><figcaption><strong>Sacheen Morgan</strong><span>June 4, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-02-guys-guestbook-1.jpg" alt="Guest photo — guys"><figcaption><strong>guys</strong><span>June 2, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-06-01-so-much-daniel-and-pamela-guestbook-1.jpg" alt="Guest photo — so much Daniel and Pamela"><figcaption><strong>so much Daniel and Pamela</strong><span>June 1, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-31-it-was-great-meeting-you-dennis-and-caro-guestbook-1.jpg" alt="Guest photo — It was great meeting you Dennis and Carol"><figcaption><strong>It was great meeting you Dennis and Carol</strong><span>May 31, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-29-cory-gina-and-lola-guestbook-1.jpg" alt="Guest photo — Cory, Gina and Lola"><figcaption><strong>Cory, Gina and Lola</strong><span>May 29, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-27-taylor-and-olivia-guestbook-1.jpg" alt="Guest photo — Taylor and Olivia"><figcaption><strong>Taylor and Olivia</strong><span>May 27, 2024 · The Boathouse</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-26-olivia-watkins-akins-guestphoto-1.jpg" alt="Guest photo — Olivia Watkins Akins"><figcaption><strong>Olivia Watkins Akins</strong><span>May 26, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-24-emily-guestbook-1.jpg" alt="Guest photo — Emily"><figcaption><strong>Emily</strong><span>May 24, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-22-tony-and-ashley-guestbook-1.jpg" alt="Guest photo — Tony and Ashley"><figcaption><strong>Tony and Ashley</strong><span>May 22, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-19-spencer-cayla-dolly-and-benji-guestbook-1.jpg" alt="Guest photo — Spencer, Cayla, Dolly and Benji"><figcaption><strong>Spencer, Cayla, Dolly and Benji</strong><span>May 19, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-19-so-much-guestbook-1.jpg" alt="Guest photo — so much"><figcaption><strong>so much</strong><span>May 19, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-18-mandi-roberts-steele-guestphoto-1.jpg" alt="Guest photo — Mandi Roberts Steele"><figcaption><strong>Mandi Roberts Steele</strong><span>May 18, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-18-kerry-mandi-and-chase-guestbook-1.jpg" alt="Guest photo — Kerry, Mandi and Chase"><figcaption><strong>Kerry, Mandi and Chase</strong><span>May 18, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-13-susan-and-kevin-guestbook-1.jpg" alt="Guest photo — Susan and Kevin"><figcaption><strong>Susan and Kevin</strong><span>May 13, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-13-for-the-kind-words-guestbook-1.jpg" alt="Guest photo — for the kind words"><figcaption><strong>for the kind words</strong><span>May 13, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-09-israel-cassie-and-boone-guestbook-1.jpg" alt="Guest photo — Israel, Cassie and Boone"><figcaption><strong>Israel, Cassie and Boone</strong><span>May 9, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-06-eddie-guestbook-1.jpg" alt="Guest photo — Eddie"><figcaption><strong>Eddie</strong><span>May 6, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-06-daniel-and-haleigh-guestbook-1.jpg" alt="Guest photo — Daniel and Haleigh"><figcaption><strong>Daniel and Haleigh</strong><span>May 6, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-05-bill-we-enjoyed-having-your-family-with--guestbook-1.jpg" alt="Guest photo — Bill, We enjoyed having your family with us for a few days"><figcaption><strong>Bill, We enjoyed having your family with us for a few days</strong><span>May 5, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-05-03-so-much-pat-guestbook-1.jpg" alt="Guest photo — so much Pat"><figcaption><strong>so much Pat</strong><span>May 3, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-30-brant-guestbook-1.jpg" alt="Guest photo — Brant"><figcaption><strong>Brant</strong><span>April 30, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-28-joe-and-linda-guestbook-1.jpg" alt="Guest photo — Joe and Linda"><figcaption><strong>Joe and Linda</strong><span>April 28, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-28-cody-and-stephanie-guestbook-1.jpg" alt="Guest photo — Cody and Stephanie"><figcaption><strong>Cody and Stephanie</strong><span>April 28, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-22-marco-and-your-beautiful-family-guestbook-1.jpg" alt="Guest photo — Marco and your beautiful family"><figcaption><strong>Marco and your beautiful family</strong><span>April 22, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-18-paul-and-beth-guestbook-1.jpg" alt="Guest photo — Paul and Beth"><figcaption><strong>Paul and Beth</strong><span>April 18, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-17-rachel-kristy-and-molly-guestbook-1.jpg" alt="Guest photo — Rachel, Kristy and Molly"><figcaption><strong>Rachel, Kristy and Molly</strong><span>April 17, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-14-jake-and-kristen-guestbook-1.jpg" alt="Guest photo — Jake and Kristen"><figcaption><strong>Jake and Kristen</strong><span>April 14, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-09-thor-and-kathleen-guestbook-1.jpg" alt="Guest photo — Thor and Kathleen"><figcaption><strong>Thor and Kathleen</strong><span>April 9, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-08-john-and-erica-guestbook-1.jpg" alt="Guest photo — John and Erica"><figcaption><strong>John and Erica</strong><span>April 8, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-07-natalie-shan-and-tucker-guestbook-1.jpg" alt="Guest photo — Natalie, Shan and Tucker"><figcaption><strong>Natalie, Shan and Tucker</strong><span>April 7, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-07-natalie-heater-guestphoto-1.jpg" alt="Guest photo — Natalie Heater"><figcaption><strong>Natalie Heater</strong><span>April 7, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-07-jason-and-danielle-guestbook-1.jpg" alt="Guest photo — Jason and Danielle"><figcaption><strong>Jason and Danielle</strong><span>April 7, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-04-07-jason-and-danielle-guestbook-1-2.jpg" alt="Guest photo — Jason and Danielle"><figcaption><strong>Jason and Danielle</strong><span>April 7, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-31-lacey-and-birdie-guestbook-1.jpg" alt="Guest photo — Lacey and Birdie"><figcaption><strong>Lacey and Birdie</strong><span>March 31, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-30-tori-guestbook-1.jpg" alt="Guest photo — Tori"><figcaption><strong>Tori</strong><span>March 30, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-27-colin-raleigh-and-gemma-guestbook-1.jpg" alt="Guest photo — Colin, Raleigh and Gemma"><figcaption><strong>Colin, Raleigh and Gemma</strong><span>March 27, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-25-so-much-guestbook-1.jpg" alt="Guest photo — so much"><figcaption><strong>so much</strong><span>March 25, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-25-robert-and-laura-guestbook-1.jpg" alt="Guest photo — Robert and Laura"><figcaption><strong>Robert and Laura</strong><span>March 25, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-23-we-are-so-glad-you-enjoyed-your-stay-der-guestbook-1.jpg" alt="Guest photo — We are so glad you enjoyed your stay, Derrek and Danyel"><figcaption><strong>We are so glad you enjoyed your stay, Derrek and Danyel</strong><span>March 23, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-21-brittney-gigi-and-jojo-guestbook-1.jpg" alt="Guest photo — Brittney, Gigi and Jojo"><figcaption><strong>Brittney, Gigi and Jojo</strong><span>March 21, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-20-jessica-and-ricky-guestbook-1.jpg" alt="Guest photo — Jessica and Ricky"><figcaption><strong>Jessica and Ricky</strong><span>March 20, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-17-it-was-great-having-you-luke-and-charlia-guestbook-1.jpg" alt="Guest photo — It was great having you Luke and Charlia"><figcaption><strong>It was great having you Luke and Charlia</strong><span>March 17, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-17-for-the-picture-madi-and-jackson-guestbook-1.jpg" alt="Guest photo — for the picture Madi and Jackson"><figcaption><strong>for the picture Madi and Jackson</strong><span>March 17, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-15-jacob-and-lorena-guestbook-1.jpg" alt="Guest photo — Jacob and Lorena"><figcaption><strong>Jacob and Lorena</strong><span>March 15, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-14-kirsten-and-bo-guestbook-1.jpg" alt="Guest photo — Kirsten and Bo"><figcaption><strong>Kirsten and Bo</strong><span>March 14, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-12-thank-you-guestbook-1.jpg" alt="Guest photo — Thank you"><figcaption><strong>Thank you</strong><span>March 12, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-12-samantha-guestbook-1.jpg" alt="Guest photo — Samantha"><figcaption><strong>Samantha</strong><span>March 12, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-11-magon-guestbook-1.jpg" alt="Guest photo — Magon"><figcaption><strong>Magon</strong><span>March 11, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-10-jake-and-lacy-guestbook-1.jpg" alt="Guest photo — Jake and Lacy"><figcaption><strong>Jake and Lacy</strong><span>March 10, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-05-brian-and-emily-guestbook-1.jpg" alt="Guest photo — Brian and Emily"><figcaption><strong>Brian and Emily</strong><span>March 5, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-03-03-we-are-happy-you-enjoyed-your-8th-annive-guestbook-1.jpg" alt="Guest photo — We are happy you enjoyed your 8th anniversary with us  Marlo"><figcaption><strong>We are happy you enjoyed your 8th anniversary with us  Marlo</strong><span>March 3, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-02-22-lisa-guestbook-1.jpg" alt="Guest photo — Lisa"><figcaption><strong>Lisa</strong><span>February 22, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-02-17-lucero-elmer-and-your-miniture-cow-zoey--guestbook-1.jpg" alt="Guest photo — Lucero, Elmer and your miniture cow Zoey lol"><figcaption><strong>Lucero, Elmer and your miniture cow Zoey lol</strong><span>February 17, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-02-17-lucero-elmer-and-your-little-cow-zoey-guestbook-1.jpg" alt="Guest photo — Lucero, Elmer and your little cow, Zoey"><figcaption><strong>Lucero, Elmer and your little cow, Zoey</strong><span>February 17, 2024 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-02-13-shelly-and-cory-guestbook-1.jpg" alt="Guest photo — Shelly and Cory"><figcaption><strong>Shelly and Cory</strong><span>February 13, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-02-11-for-the-kind-words-carolyn-and-nick-guestbook-1.jpg" alt="Guest photo — for the kind words Carolyn and Nick"><figcaption><strong>for the kind words Carolyn and Nick</strong><span>February 11, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-02-11-diana-and-alex-guestbook-1.jpg" alt="Guest photo — Diana and Alex"><figcaption><strong>Diana and Alex</strong><span>February 11, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-02-11-diana-and-alex-guestbook-1-2.jpg" alt="Guest photo — Diana and Alex"><figcaption><strong>Diana and Alex</strong><span>February 11, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-02-04-sully-family-guestbook-1.jpg" alt="Guest photo — Sully family"><figcaption><strong>Sully family</strong><span>February 4, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-02-04-ashley-sullivan-guestphoto-1.jpg" alt="Guest photo — Ashley Sullivan"><figcaption><strong>Ashley Sullivan</strong><span>February 4, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2024-01-01-devin-travis-rosie-and-desi-guestbook-1.jpg" alt="Guest photo — Devin, Travis, Rosie and Desi"><figcaption><strong>Devin, Travis, Rosie and Desi</strong><span>January 1, 2024</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-12-17-thank-you-guestbook-1.jpg" alt="Guest photo — Thank you"><figcaption><strong>Thank you</strong><span>December 17, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-12-11-nicole-guestbook-1.jpg" alt="Guest photo — Nicole"><figcaption><strong>Nicole</strong><span>December 11, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-12-04-suzanne-jones-dillard-guestphoto-1.jpg" alt="Guest photo — Suzanne Jones Dillard"><figcaption><strong>Suzanne Jones Dillard</strong><span>December 4, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-11-21-travia-martin-guestphoto-1.jpg" alt="Guest photo — Travia Martin"><figcaption><strong>Travia Martin</strong><span>November 21, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-11-19-james-shoops-guestbook-1.jpg" alt="Guest photo — James Shoops"><figcaption><strong>James Shoops</strong><span>November 19, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-11-18-travia-guestbook-1.jpg" alt="Guest photo — Travia"><figcaption><strong>Travia</strong><span>November 18, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-11-04-happy-harvest-from-the-shanty-guestbook-1.jpg" alt="Guest photo — Happy harvest from the Shanty"><figcaption><strong>Happy harvest from the Shanty</strong><span>November 4, 2023 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-10-27-beth-guestbook-1.jpg" alt="Guest photo — Beth"><figcaption><strong>Beth</strong><span>October 27, 2023 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-10-27-beth-dickson-thomas-guestbook-1.jpg" alt="Guest photo — Beth Dickson Thomas"><figcaption><strong>Beth Dickson Thomas</strong><span>October 27, 2023 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-10-26-suzanne-jones-dillard-guestbook-1.jpg" alt="Guest photo — Suzanne Jones Dillard"><figcaption><strong>Suzanne Jones Dillard</strong><span>October 26, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-10-15-mitzi-baecher-guestphoto-1.jpg" alt="Guest photo — Mitzi Baecher"><figcaption><strong>Mitzi Baecher</strong><span>October 15, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-10-15-mitzi-baecher-guestphoto-1-2.jpg" alt="Guest photo — Mitzi Baecher"><figcaption><strong>Mitzi Baecher</strong><span>October 15, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-10-15-leah-parker-guestbook-1.jpg" alt="Guest photo — Leah Parker"><figcaption><strong>Leah Parker</strong><span>October 15, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-10-15-jenny-mercado-reynolds-guestphoto-1.jpg" alt="Guest photo — Jenny Mercado Reynolds"><figcaption><strong>Jenny Mercado Reynolds</strong><span>October 15, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-10-01-aaron-spangle-guestphoto-1.jpg" alt="Guest photo — Aaron Spangle"><figcaption><strong>Aaron Spangle</strong><span>October 1, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-09-28-roseanne-reimer-mills-guestbook-1.jpg" alt="Guest photo — Roseanne Reimer Mills"><figcaption><strong>Roseanne Reimer Mills</strong><span>September 28, 2023 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-09-27-beautiful-jenny-guestbook-1.jpg" alt="Guest photo — Beautiful, Jenny"><figcaption><strong>Beautiful, Jenny</strong><span>September 27, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-09-18-cc-and-caitlyn-guestbook-1.jpg" alt="Guest photo — CC and Caitlyn"><figcaption><strong>CC and Caitlyn</strong><span>September 18, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-09-01-tora-and-christine-guestbook-1.jpg" alt="Guest photo — Tora and Christine"><figcaption><strong>Tora and Christine</strong><span>September 1, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-08-22-chloe-and-aaron-guestbook-1.jpg" alt="Guest photo — Chloe and Aaron"><figcaption><strong>Chloe and Aaron</strong><span>August 22, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-08-19-carrie-maier-guestbook-1.jpg" alt="Guest photo — Carrie Maier"><figcaption><strong>Carrie Maier</strong><span>August 19, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-08-19-caroline-matt-and-joey-guestbook-1.jpg" alt="Guest photo — Caroline, Matt and Joey"><figcaption><strong>Caroline, Matt and Joey</strong><span>August 19, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-08-09-juliana-guestbook-1.jpg" alt="Guest photo — Juliana"><figcaption><strong>Juliana</strong><span>August 9, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-08-06-for-giving-jordyn-her-own-adventure-guestbook-1.jpg" alt="Guest photo — for giving Jordyn her own adventure"><figcaption><strong>for giving Jordyn her own adventure</strong><span>August 6, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-07-30-thank-you-guestbook-1.jpg" alt="Guest photo — Thank you"><figcaption><strong>Thank you</strong><span>July 30, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-07-27-joye-farris-guestphoto-1.jpg" alt="Guest photo — Joye Farris"><figcaption><strong>Joye Farris</strong><span>July 27, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-07-27-amberly-nolder-guestphoto-1.jpg" alt="Guest photo — Amberly Nolder"><figcaption><strong>Amberly Nolder</strong><span>July 27, 2023 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-07-13-tina-martin-guestphoto-1.jpg" alt="Guest photo — Tina Martin"><figcaption><strong>Tina Martin</strong><span>July 13, 2023 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-07-09-lea-neal-guestphoto-1.jpg" alt="Guest photo — Lea Neal"><figcaption><strong>Lea Neal</strong><span>July 9, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-07-01-amanda-barnett-guestphoto-1.jpg" alt="Guest photo — Amanda Barnett"><figcaption><strong>Amanda Barnett</strong><span>July 1, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-06-29-amanda-barnett-guestphoto-1.jpg" alt="Guest photo — Amanda Barnett"><figcaption><strong>Amanda Barnett</strong><span>June 29, 2023 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-06-15-angela-edwards-guestbook-1.jpg" alt="Guest photo — Angela Edwards"><figcaption><strong>Angela Edwards</strong><span>June 15, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-06-14-ruby-hernandez-guestbook-1.jpg" alt="Guest photo — Ruby Hernandez"><figcaption><strong>Ruby Hernandez</strong><span>June 14, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-06-11-laura-beth-caver-guestbook-1.jpg" alt="Guest photo — Laura Beth Caver"><figcaption><strong>Laura Beth Caver</strong><span>June 11, 2023 · The Shanty</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-06-03-so-sweet-guestbook-1.jpg" alt="Guest photo — So sweet"><figcaption><strong>So sweet</strong><span>June 3, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-06-02-there-are-only-2-days-available-in-june-guestbook-1.jpg" alt="Guest photo — There are only 2 days available in June"><figcaption><strong>There are only 2 days available in June</strong><span>June 2, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-04-21-so-much-guestbook-1.jpg" alt="Guest photo — so much"><figcaption><strong>so much</strong><span>April 21, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-04-21-kendra-miller-guestphoto-1.jpg" alt="Guest photo — Kendra Miller"><figcaption><strong>Kendra Miller</strong><span>April 21, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-04-14-i-love-these-notes-from-our-guestbook-guestbook-1.jpg" alt="Guest photo — I love these notes from our guestbook"><figcaption><strong>I love these notes from our guestbook</strong><span>April 14, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-04-12-rachel-leigh-guestbook-1.jpg" alt="Guest photo — Rachel Leigh"><figcaption><strong>Rachel Leigh</strong><span>April 12, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-04-09-we-have-now-reached-super-host-status-th-guestbook-1.jpg" alt="Guest photo — We have now reached “super host” status thanks to our amazin"><figcaption><strong>We have now reached “super host” status thanks to our amazin</strong><span>April 9, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-04-09-a-rainy-day-didnt-stop-these-sweet-dogs--guestbook-1.jpg" alt="Guest photo — A rainy day didn’t stop these sweet dogs from enjoying their"><figcaption><strong>A rainy day didn’t stop these sweet dogs from enjoying their</strong><span>April 9, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-04-04-mike-churchill-guestbook-1.jpg" alt="Guest photo — Mike Churchill"><figcaption><strong>Mike Churchill</strong><span>April 4, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-04-04-jolene-rappeport-guestbook-1.jpg" alt="Guest photo — Jolene Rappeport"><figcaption><strong>Jolene Rappeport</strong><span>April 4, 2023</span></figcaption></figure>
+<figure class="gp"><img loading="lazy" src="assets/guest-photos/2023-04-02-sweetest-gift-from-a-guest-guestbook-1.jpg" alt="Guest photo — Sweetest gift from a guest"><figcaption><strong>Sweetest gift from a guest</strong><span>April 2, 2023</span></figcaption></figure>
+  </div>
+  <div class="gp-foot">Built January 1, 2027</div>
+</main>
+<div class="viewer" id="viewer" hidden>
+  <img id="viewer-img" alt="">
+  <button class="vclose" id="v-close" type="button" aria-label="Close">✕</button>
+  <div class="vnav">
+    <button id="v-prev" type="button" aria-label="Previous photo">‹</button>
+    <button id="v-next" type="button" aria-label="Next photo">›</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('.gp img'));
+  var viewer=document.getElementById('viewer');
+  var vimg=document.getElementById('viewer-img');
+  var idx=0;
+  function show(i){
+    idx=(i+figs.length)%figs.length;
+    vimg.src=figs[idx].src;
+    vimg.alt=figs[idx].alt;
+    viewer.hidden=false;
+  }
+  figs.forEach(function(img,i){ img.addEventListener('click',function(){ show(i); }); });
+  document.getElementById('v-prev').addEventListener('click',function(){ show(idx-1); });
+  document.getElementById('v-next').addEventListener('click',function(){ show(idx+1); });
+  document.getElementById('v-close').addEventListener('click',function(){ viewer.hidden=true; });
+  viewer.addEventListener('click',function(e){ if(e.target===viewer){ viewer.hidden=true; } });
+  document.addEventListener('keydown',function(e){
+    if(viewer.hidden) return;
+    if(e.key==='ArrowRight') show(idx+1);
+    if(e.key==='ArrowLeft') show(idx-1);
+    if(e.key==='Escape') viewer.hidden=true;
+  });
+})();
+</script>
+
+</body>
+</html>
