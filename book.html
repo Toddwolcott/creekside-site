@@ -495,7 +495,9 @@
         monthOffset=(cd.getFullYear()-baseY)*12+(cd.getMonth()-baseM);
         if(monthOffset<0) monthOffset=0; if(monthOffset>5) monthOffset=5;
         renderCal(); updateHint();
-        setTimeout(function(){ pickHint.scrollIntoView({block:'start'}); window.scrollBy(0,70); }, 60);
+        var landOnTotal=function(){ pickHint.scrollIntoView({block:'start'}); window.scrollBy(0,70); };
+        setTimeout(landOnTotal, 60); setTimeout(landOnTotal, 500); setTimeout(landOnTotal, 1200);
+        if(document.readyState==='complete'){ setTimeout(landOnTotal, 250); } else { window.addEventListener('load', function(){ setTimeout(landOnTotal, 250); }); }
       } else {
         selStart=null; selEnd=null; renderCal(); updateHint();
         showMsg('Those nights are no longer open — please pick fresh dates.');
