@@ -1014,8 +1014,19 @@
       summary.hidden=true;
     }
   }
+  function clearOtherSelection(key){
+    var other=key==='shanty'?'boathouse':'shanty';
+    var osel=selections[other];
+    if(!osel.start && !osel.end) return;
+    osel.start=null; osel.end=null;
+    showPickMsg(other,'');
+    updatePickUI(other);
+    renderCabin(other);
+  }
   function handleDayTap(key,s){
     if(!isOpenNight(key,s)) return;
+    // Picking dates on one cabin clears any dates picked on the other cabin.
+    clearOtherSelection(key);
     var sel=selections[key];
     showPickMsg(key,'');
     // A complete range is showing: any new tap clears it and restarts the pick here.
