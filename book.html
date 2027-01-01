@@ -353,7 +353,7 @@
     totalLines.innerHTML='';
     var nrow=document.createElement('div'); nrow.className='tline nline';
     var na=document.createElement('span');
-    na.textContent = t.nights===1 ? '1 night — '+fmtShort(t.lines[0].date) : t.nights+' nights — '+fmtShort(t.lines[0].date)+' to '+fmtShort(t.lines[t.lines.length-1].date);
+    na.textContent = t.nights===1 ? '1 night — '+fmtShort(selStart) : t.nights+' nights — '+fmtShort(selStart)+' to '+fmtShort(selEnd);
     var nb=document.createElement('span'); nb.textContent='';
     nrow.appendChild(na); nrow.appendChild(nb); totalLines.appendChild(nrow);
     t.lines.forEach(function(l){
